@@ -228,6 +228,7 @@ export const routes = {
   adminrhDemandeParcours: '/adminrh/adminrh-demande-parcours',
   adminrhDemandeCatalogue: '/adminrh/adminrh-demande-catalogue',
   adminrhSession: '/adminrh/adminrh-session',  // ✅ lead
+  adminrhImport: '/adminrh/adminrh-import',
   adminrhDirection: '/adminrh/adminrh-direction',
   adminrhOrganigramme: '/adminrh/adminrh-organigramme',
   adminrhCourse: '/adminrh/adminrh-course',

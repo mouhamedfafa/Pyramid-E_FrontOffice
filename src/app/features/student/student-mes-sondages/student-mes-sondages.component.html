@@ -94,7 +94,7 @@
   <div class="sms-section-header sms-section-header--secondary">
     <div class="sms-section-header__left">
       <h5 class="sms-section-title">Déjà répondus</h5>
-      <span class="sms-count-badge sms-count-badge--muted">{{ repondus }} clôturé</span>
+      <span class="sms-count-badge sms-count-badge--muted">{{ repondus }} répondu{{ repondus > 1 ? 's' : '' }}</span>
     </div>
   </div>
 
@@ -118,6 +118,7 @@
         <p class="sms-card__desc" *ngIf="s.description">{{ s.description }}</p>
         <div class="sms-card__meta">
           <span><i class="isax isax-note-21"></i> {{ s.nombre_questions }} question{{ s.nombre_questions !== 1 ? 's' : '' }}</span>
+          <span *ngIf="s.repondu_le"><i class="isax isax-calendar-tick"></i> Répondu le {{ s.repondu_le | date:'dd/MM/yyyy' }}</span>
         </div>
       </div>
     </div>

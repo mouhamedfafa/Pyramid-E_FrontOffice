@@ -89,6 +89,30 @@ td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: to
 tr:last-child td { border-bottom: 0; }
 .empty { padding: 26px; text-align: center; color: var(--mute); }
 
-.note { background: var(--blue-soft); border-radius: 10px; padding: 10px 12px; font-size: 13px; &.warn { background: var(--amber-soft); } }
+.note { background: var(--blue-soft); border-radius: 10px; padding: 10px 12px; font-size: 13px;
+  &.warn { background: var(--amber-soft); } &.ok { background: var(--green-soft); } }
+.mb16 { margin-bottom: 16px; }
+
+/* Choix de l'option : fichier unique / deux fichiers */
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .options { grid-template-columns: 1fr; } }
+.opt { font: inherit; text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; cursor: pointer;
+  border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); transition: .15s;
+  &:hover { border-color: var(--green); }
+  &.on { border-color: var(--green); background: var(--green-soft); .radio { border-color: var(--green); &::after { opacity: 1; } } }
+  &.off { cursor: not-allowed; opacity: .6; &:hover { border-color: var(--line); } }
+}
+.opt-t { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; i { color: var(--green); } }
+.opt-d { color: var(--mute); font-size: 13px; }
+.opt-x { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; color: var(--amber); background: var(--amber-soft);
+  border-radius: 8px; padding: 6px 8px; }
+.radio { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); display: inline-grid; place-items: center; flex: none;
+  &::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green); opacity: 0; } }
+
+/* Option 2 : un bloc par fichier */
+.fichier { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+  b { font-size: 14px; } .h { margin-top: 4px; font-size: 13px; }
+  &.off { opacity: .6; }
+}
 label.ck { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; cursor: pointer; font-size: 14px;
   input { margin-top: 4px; accent-color: var(--green); } }

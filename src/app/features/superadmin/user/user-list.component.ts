@@ -11,11 +11,12 @@ import { CustomPaginationComponent } from '../../../shared/service/custom-pagina
 import { UserAddComponent } from '../user-add/user-add.component';
 import { SuperadminRoleComponent } from '../superadmin-role/superadmin-role.component';
 import { pageSelection } from '../../../shared/models/model';
+import { ImportUtilisateursExistantsComponent } from '../../../shared/components/import-utilisateurs-existants/import-utilisateurs-existants.component';
 
 @Component({
   selector: 'app-user-list',
   standalone: true,
-  imports: [RouterLink, FormsModule, CommonModule, CustomPaginationComponent, UserAddComponent, SuperadminRoleComponent],
+  imports: [RouterLink, FormsModule, CommonModule, CustomPaginationComponent, UserAddComponent, SuperadminRoleComponent, ImportUtilisateursExistantsComponent],
   templateUrl: './user-list.component.html',
   styleUrls: ['./user-list.component.scss']
 })
@@ -78,8 +79,13 @@ export class UserListComponent implements OnInit {
     totalProcessed: number;
     totalCreated: number;
     totalErrors: number;
+    /** Utilisateurs déjà présents (même matricule) : à mettre à jour / identiques */
+    totalAMettreAJour: number;
+    totalIdentiques: number;
     headerErrors: string[];
     rowErrors: { line: number; errors: string[] }[];
+    /** Réponse brute, transmise au rapport des utilisateurs existants */
+    reponse: any;
   } | null = null;
 
   // ── Matrice des habilitations ──────────────
@@ -461,24 +467,31 @@ export class UserListComponent implements OnInit {
         this.isImporting    = false;
         this.importProgress = 100;
         this.importResult = {
-          done:           true,
-          totalProcessed: res.total_processed ?? 0,
-          totalCreated:   res.total_created   ?? 0,
-          totalErrors:    res.total_errors    ?? 0,
-          headerErrors:   res.header_errors   ?? [],
-          rowErrors:      (res.errors ?? []).map((e: any) => ({ line: e.line, errors: e.errors })),
+          done:              true,
+          totalProcessed:    res.total_processed ?? 0,
+          totalCreated:      res.total_created   ?? 0,
+          totalErrors:       res.total_errors    ?? 0,
+          totalAMettreAJour: res.total_a_mettre_a_jour ?? 0,
+          totalIdentiques:   res.total_identiques ?? 0,
+          headerErrors:      res.header_errors   ?? [],
+          rowErrors:         (res.errors ?? []).map((e: any) => ({ line: e.line, errors: e.errors }))
+                               .sort((a: any, b: any) => a.line - b.line),
+          reponse:           res,
         };
         if (res.total_created > 0) this.refreshData();
       },
       error: (err) => {
         this.isImporting  = false;
         this.importResult = {
-          done:           true,
-          totalProcessed: 0,
-          totalCreated:   0,
-          totalErrors:    1,
-          headerErrors:   [err.error?.message ?? 'Erreur serveur lors de l\'import'],
-          rowErrors:      [],
+          done:              true,
+          totalProcessed:    0,
+          totalCreated:      0,
+          totalErrors:       1,
+          totalAMettreAJour: 0,
+          totalIdentiques:   0,
+          headerErrors:      [err.error?.message ?? 'Erreur serveur lors de l\'import'],
+          rowErrors:         [],
+          reponse:           null,
         };
       }
     });

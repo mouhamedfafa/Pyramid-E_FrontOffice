@@ -25,6 +25,9 @@ export class StudentSondageComponent implements OnInit {
   currentStep = 0;
   reponses: Record<number, any> = {};
 
+  /** Déjà répondu (connu à l'ouverture ou signalé par le serveur à l'envoi) : le questionnaire n'est plus proposé. */
+  dejaRepondu = false;
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -37,6 +40,7 @@ export class StudentSondageComponent implements OnInit {
     this.sondageService.getSondage(id).subscribe({
       next: (res) => {
         this.sondage = res.sondage;
+        this.dejaRepondu = !!res.sondage?.deja_repondu;
         this.loading = false;
       },
       error: (err: any) => { this.error = messageErreurApi(err, 'Impossible de charger le sondage.'); this.loading = false; },
@@ -66,8 +70,8 @@ export class StudentSondageComponent implements OnInit {
   isEchelle(type: string): boolean { return ['echelle', 'notation'].includes(type); }
 
   echelleValues(q: QuestionSondage): number[] {
-    const min = q.valeur_min ?? 1;
-    const max = q.valeur_max ?? (q.type === 'notation' ? 5 : 10);
+    const min = Number(q.valeur_min ?? 1); // valeur décimale reçue en texte (« 1.00 ») : sans conversion, min + i concatène
+    const max = Number(q.valeur_max ?? (q.type === 'notation' ? 5 : 10));
     return Array.from({ length: max - min + 1 }, (_, i) => min + i);
   }
 
@@ -96,6 +100,7 @@ export class StudentSondageComponent implements OnInit {
       },
       error: (err: any) => {
         this.submitting = false;
+        if (err?.error?.deja_repondu) { this.dejaRepondu = true; return; }
         this.submitError = err?.error?.message ?? 'Une erreur est survenue.';
       },
     });

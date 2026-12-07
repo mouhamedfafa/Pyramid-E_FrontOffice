@@ -55,6 +55,11 @@ export interface Sondage {
   formation?: { id: number; titre: string };
   created_at?: string;
   updated_at?: string;
+  /** Statut de l'utilisateur connecté (listes « mes sondages » et fiche) : plus aucune réponse possible */
+  deja_repondu?: boolean;
+  /** Nombre de réponses déjà envoyées par l'utilisateur connecté, et date de la dernière */
+  mes_reponses?: number;
+  repondu_le?: string | null;
 }
 
 export interface SondageFilters {

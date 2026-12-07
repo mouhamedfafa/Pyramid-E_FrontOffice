@@ -102,7 +102,7 @@ export const routes: Routes = [
                 {path:'instructor-session',loadComponent:()=>import ('./features/instructor/instructor-session/instructor-session.component').then((m)=>m.InstructorSessionComponent)},
                 {path:'instructor-mes-sondages',loadComponent:()=>import ('./features/instructor/instructor-mes-sondages/instructor-mes-sondages.component').then((m)=>m.InstructorMesSondagesComponent)},
                 {path:'video-ressources',loadComponent:()=>import ('./features/instructor/video-ressources/video-ressources.component').then((m)=>m.VideoRessourcesComponent)},
-                {path:'import-formations',loadComponent:()=>import ('./features/instructor/import-formations/import-formations.component').then((m)=>m.ImportFormationsComponent), canActivate: [PermissionGuard], data: { permission: 'importer formations' }},
+                {path:'import-formations',loadComponent:()=>import ('./features/instructor/import-formations/import-formations.component').then((m)=>m.ImportFormationsComponent), canActivate: [PermissionGuard], data: { permission: ['importer formations', 'importer catalogues parcours sessions'] }},
 
                 {path:'guide-utilisation',loadComponent:()=>import ('./shared/components/help-center/guide-utilisation.component').then((m)=>m.GuideUtilisationComponent)},
                 {path:'tutoriels-video',loadComponent:()=>import ('./shared/components/help-center/tutoriels-video.component').then((m)=>m.TutorielsVideoComponent)},
@@ -243,6 +243,8 @@ export const routes: Routes = [
                 {path:'adminrh-course',loadComponent:()=>import ('./features/adminrh/adminrh-course/adminrh-course.component').then((m)=>m.AdminrhCourseComponent)},
                 {path:'adminrh-course-grid',loadComponent:()=>import ('./features/adminrh/adminrh-course-grid/adminrh-course-grid.component').then((m)=>m.AdminrhCourseGridComponent)},
                 {path:'adminrh-session',loadComponent:()=>import ('./features/adminrh/adminrh-session/adminrh-session.component').then((m)=>m.AdminrhSessionComponent)},
+                // Import Excel : catalogues, parcours, sessions (fichier 2) et, selon les droits, formations / fichier unique
+                {path:'adminrh-import',loadComponent:()=>import ('./features/instructor/import-formations/import-formations.component').then((m)=>m.ImportFormationsComponent), canActivate: [PermissionGuard], data: { permission: ['importer formations', 'importer catalogues parcours sessions'] }},
 
                 {path:'guide-utilisation',loadComponent:()=>import ('./shared/components/help-center/guide-utilisation.component').then((m)=>m.GuideUtilisationComponent)},
                 {path:'tutoriels-video',loadComponent:()=>import ('./shared/components/help-center/tutoriels-video.component').then((m)=>m.TutorielsVideoComponent)},

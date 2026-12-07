@@ -241,6 +241,8 @@ export class LectureFormationComponent implements OnInit, OnChanges, OnDestroy {
 
       if (res?.est_termine && !res?.quiz_final) {
         console.log(`🎉 [LectureFormation] Formation TERMINÉE — pas de quiz final`);
+        // Évaluation à chaud : proposée tout de suite (elle est aussi envoyée par e-mail et listée dans « Mes sondages »)
+        if (res?.sondage_a_chaud) setTimeout(() => this._ouvrirModalSondage(res.sondage_a_chaud), 600);
       }
     });
   }
@@ -309,6 +311,8 @@ export class LectureFormationComponent implements OnInit, OnChanges, OnDestroy {
         if (res?.est_termine && res?.quiz_final) {
           console.log(`🏆 [LectureFormation] Formation TERMINÉE via quiz — quiz final:`, res.quiz_final);
           setTimeout(() => this._ouvrirModalQuizFinal(res.quiz_final), 600);
+        } else if (res?.est_termine && res?.sondage_a_chaud) {
+          setTimeout(() => this._ouvrirModalSondage(res.sondage_a_chaud), 600);
         }
       });
     } else {

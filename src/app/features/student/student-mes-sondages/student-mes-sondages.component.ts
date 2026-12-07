@@ -38,6 +38,7 @@ export class StudentMesSondagesComponent implements OnInit {
   get clotures(): number { return 0; }
 
   openSondage(s: Sondage): void {
+    if (s.deja_repondu) return;
     this.router.navigate(['/student/student-sondage', s.id]);
   }
 

@@ -12,14 +12,16 @@ export class PermissionGuard implements CanActivate {
     private router: Router
   ) {}
 
+  /** data.permission : une permission, ou une liste dont l'une suffit. */
   canActivate(route: ActivatedRouteSnapshot): boolean {
-    const requiredPermission = route.data['permission'] as string;
-    
-    if (!requiredPermission) {
+    const requiredPermission = route.data['permission'] as string | string[] | undefined;
+
+    if (!requiredPermission || (Array.isArray(requiredPermission) && !requiredPermission.length)) {
       return true;
     }
 
-    if (this.permissionService.hasPermission(requiredPermission)) {
+    const permissions = Array.isArray(requiredPermission) ? requiredPermission : [requiredPermission];
+    if (permissions.some(p => this.permissionService.hasPermission(p))) {
       return true;
     }
 

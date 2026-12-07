@@ -148,6 +148,13 @@
         <span *ngIf="sessionsAVenirCount > 0" class="sb-badge sb-badge--amber">{{ sessionsAVenirCount }} à venir</span>
       </a>
 
+      <!-- Import Excel : catalogues, parcours et sessions (et formations selon les droits) -->
+      <a *appHasPermission="'importer catalogues parcours sessions'"
+         [routerLink]="routes.adminrhImport" routerLinkActive="active" class="sb-item">
+        <i class="isax isax-document-upload"></i>
+        <span class="sb-item-label">Import Excel</span>
+      </a>
+
       <!-- Demandes avec sous-items -->
       <div *appHasPermission="'lister demandes formation'" class="sb-group">
         <div class="sb-group-header" [class.open]="openGroups['demandes']"

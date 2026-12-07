@@ -25,8 +25,21 @@
   </button>
 </div>
 
+<!-- Déjà répondu : le questionnaire n'est plus proposé -->
+<div *ngIf="!loading && !error && !submitted && dejaRepondu" class="ss-success-screen">
+  <div class="ss-success-icon"><i class="isax isax-clipboard-tick"></i></div>
+  <h4 class="ss-success-title">Déjà répondu</h4>
+  <p class="ss-success-msg">
+    Vous avez déjà répondu à ce sondage<span *ngIf="sondage?.repondu_le as reponduLe"> le {{ reponduLe | date:'dd/MM/yyyy' }}</span>.
+    Il se trouve dans « Déjà répondus ».
+  </p>
+  <button class="ss-btn ss-btn--ghost" (click)="goBack()">
+    <i class="isax isax-arrow-left-2"></i> Retour aux sondages
+  </button>
+</div>
+
 <!-- Sondage -->
-<ng-container *ngIf="!loading && !error && !submitted && sondage">
+<ng-container *ngIf="!loading && !error && !submitted && !dejaRepondu && sondage">
 
   <!-- Header -->
   <div class="ss-rep-header">
@@ -136,8 +149,8 @@
         </button>
       </div>
       <div class="ss-scale-labels" *ngIf="currentQuestion.type === 'echelle'">
-        <span>{{ currentQuestion.valeur_min ?? 1 }} — Min</span>
-        <span>{{ currentQuestion.valeur_max ?? 10 }} — Max</span>
+        <span>{{ +(currentQuestion.valeur_min ?? 1) }} — Min</span>
+        <span>{{ +(currentQuestion.valeur_max ?? 10) }} — Max</span>
       </div>
     </ng-container>
   </div>

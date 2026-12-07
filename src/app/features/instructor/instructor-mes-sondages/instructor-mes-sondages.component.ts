@@ -34,6 +34,7 @@ export class InstructorMesSondagesComponent implements OnInit {
 
   load(): void {
     this.loading = true;
+    this.error = '';
     this.sondageService.getMesSondagesRecus().subscribe({
       next: (res: any) => {
         const all: Sondage[] = res.sondages ?? [];
@@ -49,16 +50,21 @@ export class InstructorMesSondagesComponent implements OnInit {
   get repondus(): number { return this.sondagesRepondus.length; }
   get clotures(): number { return 0; }
 
+  /** Le serveur a refusé la réponse : l'utilisateur a déjà répondu à ce sondage. */
+  dejaRepondu = false;
+
   ouvrir(s: Sondage): void {
+    if (s.deja_repondu) return;
     this.selected = s;
     this.reponses = {};
     this.currentStep = 0;
     this.submitSuccess = '';
     this.submitError = '';
+    this.dejaRepondu = false;
     this.vue = 'repondre';
   }
 
-  retour(): void { this.vue = 'liste'; this.selected = null; }
+  retour(): void { this.vue = 'liste'; this.selected = null; this.dejaRepondu = false; }
 
   get questions(): QuestionSondage[] { return this.selected?.questions ?? []; }
   get currentQuestion(): QuestionSondage | null { return this.questions[this.currentStep] ?? null; }
@@ -93,8 +99,21 @@ export class InstructorMesSondagesComponent implements OnInit {
       };
     });
     this.sondageService.respondSondage(this.selected.id, reponses).subscribe({
-      next: (res: any) => { this.submitting = false; this.submitSuccess = res.message ?? 'Merci pour votre réponse !'; },
-      error: (err: any) => { this.submitting = false; this.submitError = err?.error?.message ?? 'Une erreur est survenue.'; },
+      next: (res: any) => {
+        this.submitting = false;
+        this.submitSuccess = res.message ?? 'Merci pour votre réponse !';
+        // Le sondage passe dans « Déjà répondus » (liste rechargée derrière l'écran de remerciement)
+        this.load();
+      },
+      error: (err: any) => {
+        this.submitting = false;
+        if (err?.error?.deja_repondu) {
+          this.dejaRepondu = true;
+          this.load();
+          return;
+        }
+        this.submitError = err?.error?.message ?? 'Une erreur est survenue.';
+      },
     });
   }
 
@@ -102,8 +121,8 @@ export class InstructorMesSondagesComponent implements OnInit {
   typeLabel(type: string): string { return this.sondageService.getTypeLabel(type); }
   isEchelle(type: string): boolean { return ['echelle', 'notation'].includes(type); }
   echelleValues(q: QuestionSondage): number[] {
-    const min = q.valeur_min ?? 1;
-    const max = q.valeur_max ?? (q.type === 'notation' ? 5 : 10);
+    const min = Number(q.valeur_min ?? 1); // valeur décimale reçue en texte (« 1.00 ») : sans conversion, min + i concatène
+    const max = Number(q.valeur_max ?? (q.type === 'notation' ? 5 : 10));
     return Array.from({ length: max - min + 1 }, (_, i) => min + i);
   }
 }

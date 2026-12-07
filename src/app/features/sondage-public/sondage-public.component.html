@@ -114,7 +114,7 @@
 
         <!-- ECHELLE -->
         <div *ngIf="q.type === 'echelle'" class="sp-echelle">
-          <span class="sp-echelle-label">{{ q.valeur_min ?? 1 }}</span>
+          <span class="sp-echelle-label">{{ +(q.valeur_min ?? 1) }}</span>
           <div class="sp-echelle-btns">
             <button *ngFor="let n of getEtoiles(+(q.valeur_max ?? 10) - +(q.valeur_min ?? 1) + 1)"
               type="button"
@@ -124,7 +124,7 @@
               {{ +(q.valeur_min ?? 1) + n - 1 }}
             </button>
           </div>
-          <span class="sp-echelle-label">{{ q.valeur_max ?? 10 }}</span>
+          <span class="sp-echelle-label">{{ +(q.valeur_max ?? 10) }}</span>
         </div>
 
         <!-- NOTATION (étoiles) -->
@@ -137,7 +137,7 @@
             [attr.aria-label]="star + ' étoile(s)'">
             ★
           </button>
-          <span *ngIf="reponses[q.id!]" class="sp-star-label">{{ reponses[q.id!] }} / {{ q.valeur_max ?? 5 }}</span>
+          <span *ngIf="reponses[q.id!]" class="sp-star-label">{{ reponses[q.id!] }} / {{ +(q.valeur_max ?? 5) }}</span>
         </div>
 
       </div>

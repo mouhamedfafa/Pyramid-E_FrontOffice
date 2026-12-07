@@ -404,7 +404,8 @@
 
 <!-- ── MODAL IMPORT ── -->
 <div class="ul-import-overlay" *ngIf="showImportDialog" (click)="closeImportDialog()">
-  <div class="ul-import-modal" (click)="$event.stopPropagation()">
+  <div class="ul-import-modal" (click)="$event.stopPropagation()"
+       [class.ul-import-modal--rapport]="!!importResult?.totalAMettreAJour || !!importResult?.totalIdentiques">
     <div class="ul-import-modal__head">
       <div class="ul-import-modal__title">
         <i class="isax isax-import"></i> Importer des utilisateurs
@@ -445,6 +446,7 @@
             <li>Colonnes obligatoires : <strong>nom, prenom, email</strong></li>
             <li>Colonnes optionnelles : <strong>matricule, direction, role, entreprise</strong></li>
             <li>Matricule et numéro de téléphone doivent être uniques</li>
+            <li>Un utilisateur déjà présent (même matricule) n'est pas recréé : si ses informations diffèrent, la mise à jour vous est proposée</li>
           </ul>
         </div>
       </ng-container>
@@ -469,15 +471,24 @@
             <strong>{{ importResult.totalCreated }}</strong> utilisateur(s) créé(s) sur {{ importResult.totalProcessed }} traité(s)
           </div>
 
-          <div class="ul-import-report ul-import-report--warn" *ngIf="importResult.totalCreated === 0 && importResult.totalErrors === 0">
+          <div class="ul-import-report ul-import-report--warn"
+               *ngIf="importResult.totalCreated === 0 && importResult.totalErrors === 0 && importResult.totalAMettreAJour === 0 && importResult.totalIdentiques === 0">
             <i class="isax isax-info-circle"></i> Aucune ligne à traiter dans le fichier.
           </div>
+
+          <div class="ul-import-report ul-import-report--warn"
+               *ngIf="importResult.totalCreated === 0 && (importResult.totalAMettreAJour > 0 || importResult.totalIdentiques > 0)">
+            <i class="isax isax-info-circle"></i> Aucun nouvel utilisateur créé.
+          </div>
+
+          <!-- Utilisateurs déjà présents (même matricule) : différences et mise à jour à confirmer -->
+          <app-import-utilisateurs-existants [reponse]="importResult.reponse" (misAJour)="refreshData()"></app-import-utilisateurs-existants>
 
           <!-- Détail des erreurs par ligne -->
           <div class="ul-import-report ul-import-report--error" *ngIf="importResult.rowErrors.length">
             <div class="ul-import-report__title">
               <i class="isax isax-warning-2"></i>
-              {{ importResult.rowErrors.length }} ligne(s) en erreur
+              {{ importResult.rowErrors.length }} ligne(s) non importée(s)
             </div>
             <div class="ul-import-report__rows">
               <div class="ul-import-report__row" *ngFor="let e of importResult.rowErrors">

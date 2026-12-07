@@ -1,0 +1,210 @@
+:host { display: block; }
+
+.iue-bloc {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 12px;
+  background: #fff;
+  font-size: 13px;
+  color: #374151;
+
+  &--maj       { border-color: #bfdbfe; background: #f8fbff; }
+  &--identique { border-color: #d1fae5; background: #f6fdf9; }
+  &--info      { border-color: #fde68a; background: #fffcf0; }
+}
+
+.iue-titre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #111827;
+
+  i { font-size: 18px; }
+  .iue-bloc--maj & i       { color: #2563eb; }
+  .iue-bloc--identique & i { color: #059669; }
+  .iue-bloc--info & i      { color: #d97706; }
+}
+
+.iue-intro {
+  margin: 6px 0 10px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.iue-tout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.iue-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.iue-carte {
+  border: 1px solid #dbe4f0;
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px 12px;
+  transition: opacity .15s;
+
+  &--off { opacity: .55; }
+  &--ok  { border-color: #6ee7b7; background: #f0fdf7; }
+  &--ko  { border-color: #fca5a5; background: #fef6f6; }
+
+  &__tete {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-bottom: 8px;
+  }
+
+  &__nom {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    cursor: pointer;
+    strong { color: #111827; }
+  }
+
+  &__erreur {
+    margin-top: 8px;
+    color: #b91c1c;
+    font-weight: 600;
+  }
+}
+
+.iue-meta { color: #6b7280; font-size: 12px; }
+
+.iue-statut {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 12px;
+  &--ok { color: #047857; }
+  &--ko { color: #b91c1c; }
+}
+
+.iue-diff {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  th, td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #eef2f7;
+    text-align: left;
+    vertical-align: top;
+    word-break: break-word;
+  }
+  th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: #6b7280;
+    font-weight: 700;
+  }
+  th:first-child, &__champ { width: 26%; }
+  &__champ { font-weight: 600; color: #374151; }
+  &__avant { color: #9f1239; text-decoration: line-through; text-decoration-color: rgba(159, 18, 57, .4); }
+  &__apres { color: #065f46; font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+}
+
+.iue-notes {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  color: #92400e;
+  font-size: 12px;
+  li { display: flex; gap: 6px; align-items: flex-start; }
+}
+
+.iue-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.iue-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+
+  &:disabled { opacity: .55; cursor: not-allowed; }
+  &--primaire {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+    &:hover:not(:disabled) { background: #1d4ed8; }
+  }
+}
+
+.iue-aide { color: #6b7280; font-size: 12px; }
+
+.iue-bilan, .iue-erreur {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+.iue-bilan  { color: #1e40af; }
+.iue-erreur { color: #b91c1c; }
+
+.iue-details {
+  margin-top: 6px;
+  summary { cursor: pointer; color: #047857; font-weight: 600; }
+  ul { margin: 6px 0 0; padding-left: 18px; max-height: 160px; overflow-y: auto; }
+}
+.iue-note { color: #92400e; }
+
+.iue-liste-simple {
+  margin: 8px 0 0;
+  padding-left: 0;
+  list-style: none;
+  max-height: 160px;
+  overflow-y: auto;
+  li { padding: 3px 0; }
+}
+.iue-ligne {
+  display: inline-block;
+  min-width: 64px;
+  font-weight: 700;
+  color: #92400e;
+}
+
+.iue-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, .5);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: iue-rot .7s linear infinite;
+}
+@keyframes iue-rot { to { transform: rotate(360deg); } }

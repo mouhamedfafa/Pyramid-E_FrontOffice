@@ -317,7 +317,12 @@ $radius-lg: 12px;
     display: flex;
     flex-direction: column;
     gap: 14px;
+    max-height: calc(100vh - 170px);
+    overflow-y: auto;
   }
+
+  // Rapport avec utilisateurs existants : place pour le tableau des différences
+  &--rapport { width: 760px; }
 
   &__foot {
     display: flex;

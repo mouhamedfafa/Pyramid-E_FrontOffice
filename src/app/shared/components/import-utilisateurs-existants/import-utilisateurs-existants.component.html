@@ -1,0 +1,98 @@
+<!-- ── Utilisateurs existants aux informations différentes : mise à jour à confirmer ── -->
+<div class="iue-bloc iue-bloc--maj" *ngIf="propositions.length">
+  <div class="iue-titre">
+    <i class="isax isax-refresh-2"></i>
+    {{ propositions.length }} utilisateur(s) déjà présent(s) avec des informations différentes
+  </div>
+  <p class="iue-intro">
+    Ces lignes correspondent à des utilisateurs qui existent déjà (même matricule) : ils n'ont pas été recréés.
+    Vérifiez les différences ci-dessous, puis confirmez la mise à jour des utilisateurs cochés.
+    Une cellule vide dans le fichier ne modifie rien, et le mot de passe n'est jamais modifié par un import.
+  </p>
+
+  <label class="iue-tout" *ngIf="!termine && peutMettreAJour && propositions.length > 1">
+    <input type="checkbox" [checked]="toutSelectionne" (change)="basculerTout()"> Tout sélectionner
+  </label>
+
+  <div class="iue-liste">
+    <div class="iue-carte" *ngFor="let p of propositions"
+         [class.iue-carte--off]="!termine && peutMettreAJour && !selection.has(p.line)"
+         [class.iue-carte--ok]="resultat(p.line)?.ok"
+         [class.iue-carte--ko]="resultat(p.line) && !resultat(p.line)?.ok">
+      <div class="iue-carte__tete">
+        <label class="iue-carte__nom">
+          <input type="checkbox" *ngIf="!termine && peutMettreAJour"
+                 [checked]="selection.has(p.line)" (change)="basculer(p.line)">
+          <strong>{{ p.user.nom }}</strong>
+        </label>
+        <span class="iue-meta">Matricule {{ p.user.matricule }} · ligne {{ p.line }}</span>
+        <span class="iue-statut iue-statut--ok" *ngIf="resultat(p.line)?.ok"><i class="isax isax-tick-circle"></i> Mis à jour</span>
+        <span class="iue-statut iue-statut--ko" *ngIf="resultat(p.line) && !resultat(p.line)?.ok"><i class="isax isax-close-circle"></i> Non mis à jour</span>
+      </div>
+
+      <table class="iue-diff">
+        <thead>
+          <tr><th>Information</th><th>Actuellement</th><th>Dans le fichier</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of p.changements">
+            <td class="iue-diff__champ">{{ c.libelle }}</td>
+            <td class="iue-diff__avant">{{ c.actuel }}</td>
+            <td class="iue-diff__apres">{{ c.nouveau }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul class="iue-notes" *ngIf="p.avertissements?.length">
+        <li *ngFor="let a of p.avertissements"><i class="isax isax-info-circle"></i> {{ a }}</li>
+      </ul>
+      <div class="iue-carte__erreur" *ngIf="resultat(p.line) && !resultat(p.line)?.ok">{{ resultat(p.line)?.message }}</div>
+    </div>
+  </div>
+
+  <div class="iue-actions" *ngIf="!termine">
+    <ng-container *ngIf="peutMettreAJour; else sansDroit">
+      <button type="button" class="iue-btn iue-btn--primaire" (click)="appliquer()" [disabled]="!selection.size || enCours">
+        <span *ngIf="enCours" class="iue-spinner"></span>
+        <i *ngIf="!enCours" class="isax isax-tick-circle"></i>
+        {{ enCours ? 'Mise à jour…' : 'Mettre à jour ' + selection.size + ' utilisateur(s)' }}
+      </button>
+      <button type="button" class="iue-btn" (click)="ignorer()" [disabled]="enCours">Ne rien modifier</button>
+      <span class="iue-aide" *ngIf="selection.size < propositions.length">Les utilisateurs non cochés restent inchangés.</span>
+    </ng-container>
+    <ng-template #sansDroit>
+      <span class="iue-aide">Vous n'avez pas le droit de modifier des utilisateurs : ces différences sont affichées pour information.</span>
+    </ng-template>
+  </div>
+
+  <div class="iue-bilan" *ngIf="bilan"><i class="isax isax-info-circle"></i> {{ bilan }}</div>
+  <div class="iue-erreur" *ngIf="erreur"><i class="isax isax-warning-2"></i> {{ erreur }}</div>
+</div>
+
+<!-- ── Utilisateurs existants identiques : rien à faire ── -->
+<div class="iue-bloc iue-bloc--identique" *ngIf="identiques.length">
+  <div class="iue-titre">
+    <i class="isax isax-tick-square"></i>
+    {{ identiques.length }} utilisateur(s) déjà présent(s) et à jour : aucune modification
+  </div>
+  <details class="iue-details">
+    <summary>Voir la liste</summary>
+    <ul>
+      <li *ngFor="let i of identiques">
+        Ligne {{ i.line }} — <strong>{{ i.user.nom }}</strong> (matricule {{ i.user.matricule }})
+        <span class="iue-note" *ngFor="let a of i.avertissements"> · {{ a }}</span>
+      </li>
+    </ul>
+  </details>
+</div>
+
+<!-- ── Avertissements des utilisateurs créés ── -->
+<div class="iue-bloc iue-bloc--info" *ngIf="avertissements.length">
+  <div class="iue-titre">
+    <i class="isax isax-info-circle"></i>
+    {{ avertissements.length }} avertissement(s) sur les utilisateurs créés
+  </div>
+  <ul class="iue-liste-simple">
+    <li *ngFor="let a of avertissements"><span class="iue-ligne">Ligne {{ a.line }}</span> {{ a.message }}</li>
+  </ul>
+</div>

@@ -704,7 +704,7 @@
 
       <div *ngIf="q.moyenne !== undefined" class="ip-stat-moyenne">
         <span class="ip-stat-moy-label">Moyenne</span>
-        <span class="ip-stat-moy-val">{{ q.moyenne }}<span class="ip-stat-moy-max"> / {{ q.type === 'notation' ? 5 : 10 }}</span></span>
+        <span class="ip-stat-moy-val">{{ q.moyenne }}<span class="ip-stat-moy-max"> / {{ q.max ?? (q.type === 'notation' ? 5 : 10) }}</span></span>
       </div>
 
       <div *ngIf="q.reponses_texte" class="ip-stat-textes">
@@ -801,7 +801,8 @@
         </div>
         <div class="ip-field-hint">
           <i class="isax isax-info-circle"></i>
-          L'email sera envoyé à tous les employés des entreprises sélectionnées.
+          L'e-mail est envoyé aux responsables RH (Admin RH, Responsable RH, Administrateur entreprise…) des entreprises
+          sélectionnées ; l'enquête apparaît aussi dans leur espace RH, rubrique « Mes enquêtes reçues ».
         </div>
       </div>
     </ng-container>

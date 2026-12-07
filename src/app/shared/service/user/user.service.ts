@@ -75,6 +75,13 @@ export class UserService {
     });
   }
   
+  // Confirme la mise à jour des utilisateurs déjà présents (même matricule) proposée par l'import
+  appliquerMisesAJourImport(importId: string, lignes: number[]): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/users/import/mises-a-jour`, { import_id: importId, lignes }, {
+      headers: this.getHeaders()
+    });
+  }
+
   // Télécharger le template d'import
   downloadTemplate(): Observable<Blob> {
     return this.http.get(`${this.baseUrl}/import-template/users`, {

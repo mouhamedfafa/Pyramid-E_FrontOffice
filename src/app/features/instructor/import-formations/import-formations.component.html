@@ -2,8 +2,8 @@
   <div class="ph">
     <div class="ph-icon"><i class="isax isax-document-upload"></i></div>
     <div>
-      <div class="ph-title">Importer des formations</div>
-      <div class="ph-sub">Formations, modules et sections en un seul classeur Excel.</div>
+      <div class="ph-title">{{ titre }}</div>
+      <div class="ph-sub">{{ sousTitre }}</div>
     </div>
   </div>
 
@@ -17,45 +17,124 @@
 
   <!-- ═════════ ÉTAPE 1 : FICHIER ═════════ -->
   @if (etape === 1) {
-    <div class="grid2">
-      <div class="card">
-        <h2>1. Télécharger le modèle</h2>
-        <p class="h">Un classeur, 3 feuilles, avec des listes déroulantes alimentées par vos catégories et votre vidéothèque.</p>
-        <button class="btn p" (click)="telechargerModele()" [disabled]="telechargement">
-          <i class="isax isax-document-download"></i> {{ telechargement ? 'Préparation…' : 'Modèle vierge (.xlsx)' }}
-        </button>
-        <div class="chips">
-          @for (f of feuilles; track f.nom) {
-            <span class="chip gr"><i class="isax" [class]="f.icone"></i> {{ f.nom }}</span>
+    @if (erreurOptions) {
+      <div class="note warn mb16">{{ erreurOptions }}</div>
+    } @else if (!options) {
+      <div class="card"><h2>Chargement…</h2><div class="bar"><div class="indet"></div></div></div>
+    } @else {
+
+      <!-- Choix de l'option (profils autorisés à importer catalogues, parcours et sessions) -->
+      @if (choixVisible) {
+        <div class="card">
+          <h2>1. Choisissez votre mode d'import</h2>
+          <p class="h">Les deux options créent les mêmes éléments ; vous pouvez en changer à tout moment.</p>
+          <div class="options">
+            <button type="button" class="opt" [class.on]="mode === 'unique'" [class.off]="!options.complet"
+                    [attr.aria-pressed]="mode === 'unique'" [attr.aria-disabled]="!options.complet" (click)="choisir('unique')">
+              <span class="opt-t"><span class="radio"></span><i class="isax isax-document-1"></i> Option 1 — Fichier unique</span>
+              <span class="opt-d">Importez en une fois vos formations, catalogues, parcours et sessions. Idéal pour un premier chargement complet.</span>
+              @if (!options.complet) {
+                <span class="opt-x"><i class="isax isax-info-circle"></i> Non disponible pour votre profil : cette option demande aussi le droit d'importer des formations. Contactez votre administrateur.</span>
+              }
+            </button>
+            <button type="button" class="opt" [class.on]="mode === 'deux'" [attr.aria-pressed]="mode === 'deux'" (click)="choisir('deux')">
+              <span class="opt-t"><span class="radio"></span><i class="isax isax-document-copy"></i> Option 2 — Deux fichiers</span>
+              <span class="opt-d">Fichier 1 : vos formations. Fichier 2 : catalogues, parcours et sessions, reliés aux formations déjà présentes. Idéal pour ajouter des sessions au fil de l'année.</span>
+            </button>
+          </div>
+        </div>
+      }
+
+      <div class="grid2">
+        <div class="card">
+          <h2>{{ choixVisible ? '2.' : '1.' }} Télécharger le modèle</h2>
+
+          @if (!choixVisible) {
+            <!-- Fichier 1 seul (droit « importer formations ») -->
+            <p class="h">Un classeur, 3 feuilles, avec des listes déroulantes alimentées par vos catégories et votre vidéothèque.</p>
+            <button class="btn p" (click)="telechargerModele('formations')" [disabled]="telechargement">
+              <i class="isax isax-document-download"></i> {{ telechargement ? 'Préparation…' : 'Modèle vierge (.xlsx)' }}
+            </button>
+            <div class="chips">
+              @for (f of feuillesModele.formations; track f) { <span class="chip gr"><i class="isax" [class]="icone(f)"></i> {{ f }}</span> }
+            </div>
+            <p class="h mt">Ordre de remplissage : Formation → Module → Section.</p>
+
+          } @else if (mode === 'unique') {
+            <p class="h">Un seul classeur de 9 feuilles. Dans les feuilles Catalogue, Parcours et Session, la liste « Formation » propose vos formations existantes et celles saisies dans ce fichier (<span class="mono">FOR-IMP-001</span>…).</p>
+            <button class="btn p" (click)="telechargerModele('complet')" [disabled]="telechargement || !options.complet">
+              <i class="isax isax-document-download"></i> {{ telechargement === 'complet' ? 'Préparation…' : 'Fichier unique (.xlsx)' }}
+            </button>
+            <div class="chips">
+              @for (f of feuillesModele.complet; track f) { <span class="chip gr"><i class="isax" [class]="icone(f)"></i> {{ f }}</span> }
+            </div>
+            <p class="h mt">Ordre de remplissage : Formation → Module → Section, puis Catalogue, Parcours, Session et Participants.</p>
+
+          } @else {
+            <div class="fichier" [class.off]="!options.formations">
+              <div class="row">
+                <b>Fichier 1 — Formations</b><span class="sp"></span>
+                <button class="btn" (click)="telechargerModele('formations')" [disabled]="telechargement || !options.formations">
+                  <i class="isax isax-document-download"></i> {{ telechargement === 'formations' ? 'Préparation…' : 'Télécharger' }}
+                </button>
+              </div>
+              <p class="h m0">Formations, modules et sections.</p>
+              @if (!options.formations) {
+                <p class="mute small mt4">Réservé aux profils autorisés à importer des formations.</p>
+              }
+            </div>
+            <div class="fichier">
+              <div class="row">
+                <b>Fichier 2 — Catalogues, parcours et sessions</b><span class="sp"></span>
+                <button class="btn p" (click)="telechargerModele('organisation')" [disabled]="telechargement">
+                  <i class="isax isax-document-download"></i> {{ telechargement === 'organisation' ? 'Préparation…' : 'Télécharger' }}
+                </button>
+              </div>
+              <p class="h m0">Catalogues, parcours, sessions et participants, avec les formations de chacun.</p>
+            </div>
+            @if (options.nb_formations === 0) {
+              <div class="note warn mt">
+                @if (options.formations) {
+                  Aucune formation n'est encore disponible pour votre entreprise. Importez d'abord le fichier 1 (formations), puis téléchargez le fichier 2 : ses listes contiendront vos formations.
+                } @else {
+                  Aucune formation n'est encore disponible pour votre entreprise. Faites d'abord créer ou importer vos formations, puis téléchargez le fichier 2 : ses listes contiendront vos formations.
+                }
+              </div>
+            } @else if (options.formations) {
+              <p class="h mt">Importez d'abord le fichier 1, puis téléchargez le fichier 2 : ses listes contiendront vos nouvelles formations.</p>
+            }
           }
         </div>
-        <p class="h mt">Ordre de remplissage : Formation → Module → Section.</p>
-      </div>
-      <div class="card">
-        <h2>Règles du fichier</h2>
-        <p class="h">Vérifiées avant toute écriture.</p>
-        <ul class="rules">
-          <li>Format <b>.xlsx</b> uniquement, 10 Mo maximum. Les fichiers avec macros (.xlsm) sont refusés.</li>
-          <li>1 000 lignes maximum par feuille. Ne renommez pas les feuilles et ne modifiez pas les lignes 1 à 5.</li>
-          <li>Les <b>ID sont automatiques</b> : saisissez un titre, l'ID apparaît (<span class="mono">FOR-IMP-001</span>…).</li>
-          <li>Dans Module et Section, le rattachement reprend la ligne du dessus ; choisissez un autre ID dans la liste pour changer de formation ou de module.</li>
-          <li>Les ID <span class="mono">…-IMP-…</span> sont provisoires : la plateforme attribue les ID définitifs.</li>
-        </ul>
-      </div>
-    </div>
 
-    <div class="card">
-      <h2>2. Déposer votre fichier</h2>
-      <p class="h">Le fichier n'est pas encore importé : un contrôle complet précède toute écriture.</p>
-      <label class="drop" [class.over]="survol"
-             (dragover)="$event.preventDefault(); survol = true" (dragleave)="survol = false" (drop)="surDepot($event)">
-        <i class="isax isax-document-upload ico"></i>
-        <b>Glissez votre fichier ici ou cliquez pour parcourir</b>
-        <small>.xlsx — 10 Mo max</small>
-        <input type="file" hidden accept=".xlsx,.xlsm" (change)="surChoix($event)">
-      </label>
-      @if (erreurFichier) { <div class="note warn mt">{{ erreurFichier }}</div> }
-    </div>
+        <div class="card">
+          <h2>Règles du fichier</h2>
+          <p class="h">Vérifiées avant toute écriture.</p>
+          <ul class="rules">
+            <li>Format <b>.xlsx</b> uniquement, 10 Mo maximum. Les fichiers avec macros (.xlsm) sont refusés.</li>
+            <li>1 000 lignes maximum par feuille. Ne renommez pas les feuilles et ne modifiez pas les lignes 1 à 5.</li>
+            <li>Les <b>ID sont automatiques</b> : saisissez un titre, l'ID apparaît (<span class="mono">FOR-IMP-001</span>, <span class="mono">CAT-IMP-001</span>…). Ils sont provisoires : la plateforme attribue les ID définitifs.</li>
+            <li>Les rattachements reprennent la ligne du dessus ; choisissez un autre ID dans la liste pour changer.</li>
+            @if (choixVisible) {
+              <li><b>Sessions</b> : dates à venir uniquement. Par défaut : 09:00 – 17:00, formateur de la formation, capacité égale au nombre de participants (100 maximum).</li>
+              <li><b>Participants</b> : une ligne par personne, par matricule ou e-mail ; le nom s'affiche pour vérification.</li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>{{ choixVisible ? '3.' : '2.' }} Déposer votre fichier</h2>
+        <p class="h">Le modèle est reconnu automatiquement. Le fichier n'est pas encore importé : un contrôle complet précède toute écriture.</p>
+        <label class="drop" [class.over]="survol"
+               (dragover)="$event.preventDefault(); survol = true" (dragleave)="survol = false" (drop)="surDepot($event)">
+          <i class="isax isax-document-upload ico"></i>
+          <b>Glissez votre fichier ici ou cliquez pour parcourir</b>
+          <small>.xlsx — 10 Mo max</small>
+          <input type="file" hidden accept=".xlsx,.xlsm" (change)="surChoix($event)">
+        </label>
+        @if (erreurFichier) { <div class="note warn mt">{{ erreurFichier }}</div> }
+      </div>
+    }
   }
 
   <!-- ═════════ ÉTAPE 2 : CONTRÔLE ═════════ -->
@@ -63,7 +142,7 @@
     @if (controleEnCours) {
       <div class="card">
         <h2>Contrôle en cours…</h2>
-        <p class="h">Lecture du fichier, vérification des formats, des rattachements et des doublons.</p>
+        <p class="h">Lecture du fichier, vérification des formats, des rattachements, des dates et des doublons.</p>
         <div class="bar"><div class="indet"></div></div>
       </div>
     } @else if (rapport) {
@@ -72,11 +151,15 @@
           <h2 class="m0">{{ rapport.fichier.nom }}</h2><span class="sp"></span>
           <span class="chip gr">{{ taille(rapport.fichier.taille) }} · {{ totaux.lues }} lignes</span>
         </div>
-        <p class="h mt4">Rien n'a encore été écrit sur la plateforme.</p>
+        @if (!rapport.bloquant) {
+          <p class="h mt4">Fichier reconnu : <b>{{ rapport.libelle_modele }}</b>.</p>
+        }
+        @if (messageModele) { <div class="note mb16">{{ messageModele }}</div> }
 
         @if (rapport.bloquant) {
           <div class="note warn">Le fichier ne peut pas être importé en l'état : corrigez les points ci-dessous, puis déposez-le à nouveau.</div>
         } @else {
+          <div class="note ok mb16">{{ resumeControle }}</div>
           <div class="kpis">
             <div class="kpi"><small>Lignes lues</small><b>{{ totaux.lues }}</b></div>
             <div class="kpi g"><small>Lignes valides</small><b>{{ totaux.valides }}</b></div>
@@ -85,12 +168,19 @@
           </div>
           <div class="tabs">
             <button class="tab" [class.on]="filtreFeuille === 'toutes'" (click)="filtreFeuille = 'toutes'">Toutes les feuilles</button>
-            @for (f of feuilles; track f.nom) {
-              <button class="tab" [class.on]="filtreFeuille === f.nom" (click)="filtreFeuille = f.nom">
-                {{ f.nom }}
-                @if (compte(f.nom, 'E')) { <em>{{ compte(f.nom, 'E') }}</em> }
-                @if (compte(f.nom, 'W')) { <em class="w">{{ compte(f.nom, 'W') }}</em> }
-                @if (!compte(f.nom, 'E') && !compte(f.nom, 'W')) { <em class="k">✓</em> }
+            @for (f of feuillesRapport; track f) {
+              <button class="tab" [class.on]="filtreFeuille === f" (click)="filtreFeuille = f">
+                {{ f }}
+                @if (compte(f, 'E')) { <em>{{ compte(f, 'E') }}</em> }
+                @if (compte(f, 'W')) { <em class="w">{{ compte(f, 'W') }}</em> }
+                @if (!compte(f, 'E') && !compte(f, 'W')) { <em class="k">✓</em> }
+              </button>
+            }
+            @if (compte('Fichier', 'E') || compte('Fichier', 'W')) {
+              <button class="tab" [class.on]="filtreFeuille === 'Fichier'" (click)="filtreFeuille = 'Fichier'">
+                Fichier
+                @if (compte('Fichier', 'E')) { <em>{{ compte('Fichier', 'E') }}</em> }
+                @if (compte('Fichier', 'W')) { <em class="w">{{ compte('Fichier', 'W') }}</em> }
               </button>
             }
           </div>
@@ -128,15 +218,15 @@
         @if (rapport.executable && rapport.nb_erreurs > 0) {
           <label class="ck">
             <input type="checkbox" [(ngModel)]="seulementValides">
-            <span><b>Importer uniquement les lignes valides</b><br>
-              <span class="mute">Les lignes en erreur (et celles qui en dépendent) sont ignorées ; vous pourrez les corriger puis les importer à nouveau.</span></span>
+            <span><b>Importer uniquement les lignes valides ({{ totaux.valides }})</b><br>
+              <span class="mute">Les {{ pluriel(totaux.lignesEnErreur, 'ligne en erreur', 'lignes en erreur') }} (et celles qui en dépendent) sont ignorées ; vous pourrez les corriger puis les importer à nouveau.</span></span>
           </label>
         }
         @if (!rapport.executable && !rapport.bloquant) {
           <div class="note warn">Aucune ligne importable : corrigez le fichier puis déposez-le à nouveau.</div>
         }
         <div class="row mt">
-          <button class="btn" (click)="recommencer()"><i class="isax isax-arrow-left-2"></i> Corriger le fichier</button>
+          <button class="btn" (click)="recommencer()"><i class="isax isax-arrow-left-2"></i> Corriger mon fichier</button>
           <span class="sp"></span>
           <button class="btn p" [disabled]="!peutContinuer" (click)="confirmation = false; aller(3)">Continuer <i class="isax isax-arrow-right-3"></i></button>
         </div>
@@ -145,21 +235,23 @@
   }
 
   <!-- ═════════ ÉTAPE 3 : CONFIRMATION ═════════ -->
-  @if (etape === 3 && rapport?.stats; as stats) {
+  @if (etape === 3 && rapport?.stats) {
     <div class="card">
       <h2>Récapitulatif avant import</h2>
-      <p class="h">Ce qui sera créé, dans l'ordre. Les formations sont créées en brouillon et restent modifiables après l'import.</p>
+      <p class="h">Ce qui sera créé, dans l'ordre.
+        @if (feuillesRapport.includes('Formation')) { Les formations sont créées en brouillon et restent modifiables après l'import. }
+      </p>
       <div class="scroll">
         <table>
-          <thead><tr><th>#</th><th>Objet</th><th>À créer</th><th>Ignoré (erreurs)</th><th>Avertissements</th></tr></thead>
+          <thead><tr><th>#</th><th>Feuille</th><th>À créer</th><th>Ignoré (erreurs)</th><th>Avertissements</th></tr></thead>
           <tbody>
-            @for (f of feuilles; track f.nom; let i = $index) {
+            @for (f of feuillesRapport; track f; let i = $index) {
               <tr>
                 <td>{{ i + 1 }}</td>
-                <td>{{ f.nom }}<div class="mute small">{{ f.objet }}</div></td>
-                <td><b>{{ stats[f.nom].valides }}</b></td>
-                <td>@if (stats[f.nom].erreurs) { <span class="chip er">{{ stats[f.nom].erreurs }}</span> } @else { — }</td>
-                <td>@if (stats[f.nom].avertissements) { <span class="chip wa">{{ stats[f.nom].avertissements }}</span> } @else { — }</td>
+                <td>{{ f }}<div class="mute small">{{ objet(f) }}</div></td>
+                <td><b>{{ stat(f, 'valides') }}</b></td>
+                <td>@if (stat(f, 'erreurs') + stat(f, 'ignorees')) { <span class="chip er">{{ stat(f, 'erreurs') + stat(f, 'ignorees') }}</span> } @else { — }</td>
+                <td>@if (stat(f, 'avertissements')) { <span class="chip wa">{{ stat(f, 'avertissements') }}</span> } @else { — }</td>
               </tr>
             }
           </tbody>
@@ -167,10 +259,17 @@
       </div>
     </div>
     <div class="card">
-      <div class="note">Les ID provisoires <span class="mono">FOR-IMP-001</span>… sont remplacés par les ID définitifs. La correspondance vous est fournie à la fin.</div>
+      <div class="note">Les ID provisoires (<span class="mono">FOR-IMP-001</span>, <span class="mono">SES-IMP-001</span>…) sont remplacés par les ID définitifs. La correspondance vous est fournie à la fin.</div>
+      @if (participantsAInscrire > 0) {
+        <label class="ck mt">
+          <input type="checkbox" [(ngModel)]="notifier">
+          <span><b>Prévenir les participants par e-mail</b><br>
+            <span class="mute">Un e-mail d'inscription est envoyé à chacun des {{ pluriel(participantsAInscrire, 'participant', 'participants') }}. Sans cette case, aucun e-mail n'est envoyé.</span></span>
+        </label>
+      }
       <label class="ck mt">
         <input type="checkbox" [(ngModel)]="confirmation">
-        <span>Je confirme la création de ces formations sur la plateforme.</span>
+        <span>Je confirme la création de ces éléments sur la plateforme.</span>
       </label>
       <div class="row mt">
         <button class="btn" (click)="aller(2)"><i class="isax isax-arrow-left-2"></i> Retour au rapport</button>
@@ -185,30 +284,61 @@
     <div class="card">
       @if (importEnCours) {
         <h2>Import en cours…</h2>
-        <p class="h">Écriture dans l'ordre : formations, modules, sections.</p>
+        <p class="h">{{ ecritureEnCours }}</p>
         <div class="bar"><div class="indet"></div></div>
       } @else if (erreurImport) {
         <h2>Import non effectué</h2>
         <div class="note warn">{{ erreurImport }}</div>
-        <div class="row mt"><button class="btn" (click)="recommencer()">Nouvel import</button></div>
+        <div class="row mt">
+          @if (relancePossible) {
+            <button class="btn p" (click)="lancer()"><i class="isax isax-refresh"></i> Relancer l'import</button>
+          }
+          <span class="sp"></span>
+          <button class="btn" (click)="recommencer()">Nouvel import</button>
+        </div>
       } @else if (resultat) {
         <h2>Import terminé ✓</h2>
         <p class="h">
-          {{ resultat.compteurs.formations }} formation(s), {{ resultat.compteurs.modules }} module(s) et {{ resultat.compteurs.sections }} section(s) créés
-          · {{ resultat.compteurs.ignorees }} ligne(s) ignorée(s) · {{ resultat.avertissements }} avertissement(s).
-          @if (resultat.compteurs.modules_defaut || resultat.compteurs.sections_defaut) {
-            <br>Ajoutés par défaut : {{ resultat.compteurs.modules_defaut }} module(s) d'introduction, {{ resultat.compteurs.sections_defaut }} section(s).
+          {{ resumeResultat }}
+          @if (resultat.compteurs.ignorees || resultat.avertissements) {
+            <br>{{ pluriel(resultat.compteurs.ignorees, 'ligne ignorée', 'lignes ignorées') }} · {{ pluriel(resultat.avertissements, 'avertissement', 'avertissements') }}.
           }
+          @if (resultat.compteurs.formations) {
+            <br>Les formations importées sont en brouillon : publiez-les pour les rendre visibles.
+          }
+          @if (resultat.compteurs.modules_defaut || resultat.compteurs.sections_defaut) {
+            <br>Ajoutés par défaut : {{ pluriel(resultat.compteurs.modules_defaut, 'module d\'introduction', 'modules d\'introduction') }}, {{ pluriel(resultat.compteurs.sections_defaut, 'section', 'sections') }}.
+          }
+          @if (messageEmails) { <br>{{ messageEmails }} }
         </p>
+
+        @if (etapeSuivanteFichier2) {
+          <div class="note ok mb16">
+            Vos formations sont importées. Étape suivante : téléchargez le fichier 2 pour créer vos catalogues, parcours et sessions.
+            <div class="row mt">
+              <button class="btn p" (click)="telechargerModele('organisation')" [disabled]="telechargement">
+                <i class="isax isax-document-download"></i> {{ telechargement === 'organisation' ? 'Préparation…' : 'Télécharger le fichier 2' }}
+              </button>
+              <button class="btn" (click)="recommencer()">Déposer le fichier 2</button>
+            </div>
+            @if (erreurFichier) { <div class="note warn mt">{{ erreurFichier }}</div> }
+          </div>
+        }
+
         <div class="row">
-          <a class="btn p" [routerLink]="routes.instructorCourseGrid">Voir mes formations</a>
+          @if (resultat.compteurs.formations) {
+            <a class="btn p" [routerLink]="lienFormations">Voir les formations</a>
+          }
+          @if (espaceRh && resultat.compteurs.catalogues) { <a class="btn" [routerLink]="routes.adminrhCatalogue">Voir les catalogues</a> }
+          @if (espaceRh && resultat.compteurs.parcours) { <a class="btn" [routerLink]="routes.adminrhParcours">Voir les parcours</a> }
+          @if (espaceRh && resultat.compteurs.sessions) { <a class="btn" [routerLink]="routes.adminrhSession">Voir les sessions</a> }
           <span class="sp"></span>
           <button class="btn" (click)="recommencer()">Nouvel import</button>
         </div>
       }
     </div>
 
-    @if (resultat) {
+    @if (resultat?.correspondance?.length) {
       <div class="card">
         <div class="row">
           <h2 class="m0">Correspondance des ID</h2><span class="sp"></span>
@@ -219,7 +349,7 @@
           <table>
             <thead><tr><th>Objet</th><th>Libellé</th><th>ID du fichier</th><th></th><th>ID plateforme</th></tr></thead>
             <tbody>
-              @for (c of resultat.correspondance; track c.id_fichier) {
+              @for (c of resultat!.correspondance; track $index) {
                 <tr><td>{{ c.objet }}</td><td>{{ c.libelle }}</td><td class="mono">{{ c.id_fichier }}</td><td class="mute">→</td><td class="mono"><b>{{ c.id_plateforme }}</b></td></tr>
               }
             </tbody>
