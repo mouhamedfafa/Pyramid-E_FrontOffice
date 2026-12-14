@@ -81,6 +81,9 @@
           <option *ngFor="let e of getUniqueEntreprises()" [value]="e.id">{{ e.nom }}</option>
         </select>
       </div>
+      <div class="ip-filter-group">
+        <app-select-tri [tri]="tri" [options]="optionsTri" (trie)="trier()"></app-select-tri>
+      </div>
     </div>
   </div>
 
@@ -90,13 +93,13 @@
       <table class="table ip-table">
         <thead>
           <tr>
-            <th>Employé</th>
-            <th>Formation</th>
-            <th>Entreprise</th>
-            <th>Score</th>
-            <th>Délivré le</th>
-            <th>Expiration</th>
-            <th>Statut</th>
+            <th appTri="employe" [tri]="tri" (trie)="trier()">Employé</th>
+            <th appTri="formation" [tri]="tri" (trie)="trier()">Formation</th>
+            <th appTri="entreprise" [tri]="tri" (trie)="trier()">Entreprise</th>
+            <th appTri="score" [tri]="tri" (trie)="trier()">Score</th>
+            <th appTri="delivrance" [tri]="tri" (trie)="trier()">Délivré le</th>
+            <th appTri="expiration" [tri]="tri" (trie)="trier()">Expiration</th>
+            <th appTri="statut" [tri]="tri" (trie)="trier()">Statut</th>
             <th>Actions</th>
           </tr>
         </thead>

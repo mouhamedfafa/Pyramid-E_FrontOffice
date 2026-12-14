@@ -65,6 +65,7 @@
     <button type="button" class="ac-chip" (click)="clearFilters()" *ngIf="hasActiveFilters">
       <i class="isax isax-close-circle"></i>Effacer
     </button>
+    <app-select-tri [tri]="tri" [options]="optionsTri" (trie)="trier()"></app-select-tri>
     <span class="ac-spacer"></span>
     <span class="ac-result-count">{{ filteredCatalogues.length }} résultat(s)</span>
   </div>
@@ -90,13 +91,13 @@
       <table class="ac-table">
         <thead>
           <tr>
-            <th>Catalogue</th>
-            <th>Entreprise</th>
-            <th>Type</th>
-            <th>Formations</th>
-            <th>Durée</th>
-            <th>Statut</th>
-            <th>Créé le</th>
+            <th appTri="titre" [tri]="tri" (trie)="trier()">Catalogue</th>
+            <th appTri="entreprise" [tri]="tri" (trie)="trier()">Entreprise</th>
+            <th appTri="type" [tri]="tri" (trie)="trier()">Type</th>
+            <th appTri="formations" [tri]="tri" (trie)="trier()">Formations</th>
+            <th appTri="duree" [tri]="tri" (trie)="trier()">Durée</th>
+            <th appTri="statut" [tri]="tri" (trie)="trier()">Statut</th>
+            <th appTri="creation" [tri]="tri" (trie)="trier()">Créé le</th>
             <th>Actions</th>
           </tr>
         </thead>

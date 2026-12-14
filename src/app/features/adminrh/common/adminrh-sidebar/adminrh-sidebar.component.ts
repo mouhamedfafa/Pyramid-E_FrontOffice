@@ -16,6 +16,7 @@ import { HasPermissionDirective } from '../../../../directive/has-permission-dir
 import { ManagerService } from '../../../../shared/service/manager/manager.service';
 import { ManagerStatut } from '../../../../shared/models/manager.models';
 import { RoleRedirectService } from '../../../../core/services/role-redirect.service';
+import { KpiRoute } from '../../../../core/config/role-routing.config';
 
 @Component({
     selector: 'app-adminrh-sidebar',
@@ -26,7 +27,12 @@ import { RoleRedirectService } from '../../../../core/services/role-redirect.ser
 export class AdminrhSidebarComponent implements OnInit, OnDestroy {
   private refreshSub?: Subscription;
   private managerSub?: Subscription;
+  private permissionsSub?: Subscription;
   managerStatut: ManagerStatut | null = null;
+  // Dashboards KPI du menu : celui du rôle (tous ceux autorisés pour le Super Admin)
+  dashboards: KpiRoute[] = [];
+  // Import de données : l'un ou l'autre droit d'import (mêmes droits que la route)
+  peutImporter = false;
   public routes = routes;
   public base = '';
   public page = '';
@@ -128,6 +134,10 @@ export class AdminrhSidebarComponent implements OnInit, OnDestroy {
     this.loadBadgeCounts();
     this.managerSub = this.managerService.statut$.subscribe(s => this.managerStatut = s);
     this.managerService.getStatut(true).subscribe();
+    this.permissionsSub = this.authService.permissions$.subscribe(() => {
+      this.dashboards = this.redirectService.dashboardsEspace('/adminrh');
+      this.peutImporter = this.authService.hasAnyPermission(['importer formations', 'importer catalogues parcours sessions']);
+    });
     if (this.router.url.includes('demande')) {
       this.openGroups['demandes'] = true;
     }
@@ -146,6 +156,7 @@ export class AdminrhSidebarComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.refreshSub?.unsubscribe();
     this.managerSub?.unsubscribe();
+    this.permissionsSub?.unsubscribe();
   }
 
   loadSessionsBadge(): void {

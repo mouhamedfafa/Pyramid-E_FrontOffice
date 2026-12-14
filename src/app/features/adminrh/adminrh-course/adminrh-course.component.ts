@@ -16,6 +16,9 @@ import { ParcoursService, Parcours, ParcoursRequest } from '../../../shared/serv
 import { SessionFormationService, SessionFormation } from '../../../shared/service/session/session-formation.service';
 import { CatalogueService, Catalogue } from '../../../shared/service/catalogue/catalogue.service';
 import { HasPermissionDirective } from '../../../directive/has-permission-directive.directive';
+import { TriTableau, OptionTri, nomPersonne } from '../../../shared/components/tri/tri-tableau';
+import { ThTriComponent } from '../../../shared/components/tri/th-tri.component';
+import { SelectTriComponent } from '../../../shared/components/tri/select-tri.component';
 
 @Component({
   selector: 'app-adminrh-course',
@@ -27,8 +30,7 @@ import { HasPermissionDirective } from '../../../directive/has-permission-direct
     ReactiveFormsModule,
     MatSortModule,
     CustomPaginationComponent,
-    HasPermissionDirective
-  ],
+    HasPermissionDirective, ThTriComponent, SelectTriComponent],
   templateUrl: './adminrh-course.component.html',
   styleUrls: ['./adminrh-course.component.scss']
 })
@@ -38,6 +40,23 @@ export class AdminrhCourseComponent implements OnInit {
   allFormations: Formation[] = [];
   formations: Formation[] = [];
   tableData: Formation[] = [];
+
+  // Tri : en-têtes de colonnes (vue liste) et « Trier par » (vues liste et cartes)
+  readonly tri = new TriTableau<Formation>({
+    creation:  f => f.created_at,
+    createur:  f => nomPersonne(f.created_by) ?? nomPersonne((f as any).createdBy),
+    titre:     f => f.titre,
+    categorie: f => f.categorie?.nom,
+    formateur: f => f.formateur_nom,
+    employes:  f => (f as any).nb_participants ?? 0,
+    duree:     f => parseFloat(String(f.duree_totale ?? f.duree_estimee ?? '')),
+    statut:    f => this.getStatusText(f),
+  }, { cle: 'creation', sens: 'desc' });
+  readonly optionsTri: OptionTri[] = [
+    { cle: 'creation', libelle: 'Date de création' }, { cle: 'createur', libelle: 'Créé par' },
+    { cle: 'titre', libelle: 'Titre' }, { cle: 'categorie', libelle: 'Catégorie' }, { cle: 'formateur', libelle: 'Formateur' },
+    { cle: 'employes', libelle: 'Employés' }, { cle: 'duree', libelle: 'Durée' }, { cle: 'statut', libelle: 'Statut' },
+  ];
   searchDataValue = '';
   selectedStatus = '';
   loading = false;
@@ -771,6 +790,7 @@ canEditFormation(f: Formation): boolean {
       );
     }
 
+    filteredData = this.tri.appliquer(filteredData);
     this.totalData = filteredData.length;
     this.calculateTotalPages(this.totalData, this.pageSize);
 
@@ -820,6 +840,11 @@ canEditFormation(f: Formation): boolean {
       },
       error: () => { this.publishTarget = null; }
     });
+  }
+
+  trier(): void {
+    this.skip = 0;
+    this.getTableData(this.skip, this.limit);
   }
 
   searchData(searchValue: string): void {

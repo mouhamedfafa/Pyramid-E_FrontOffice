@@ -4,7 +4,7 @@
     <i class="isax isax-receipt-item"></i>
   </div>
   <div class="rp-header__info">
-    <div class="rp-header__title">Rapports pédagogiques — {{ getDisplayName() }}</div>
+    <div class="rp-header__title">Rapports de formation — {{ getDisplayName() }}</div>
     <div class="rp-header__sub">Suivi employés, scores quiz et complétion · données en temps réel</div>
   </div>
   <div class="rp-header__acts">
@@ -144,7 +144,7 @@
             <div class="spinner-border spinner-border-sm text-secondary"></div>
           </div>
         } @else {
-          <div class="rp-preview__title">Performance pédagogique</div>
+          <div class="rp-preview__title">Performance des formations</div>
           <!-- KPIs -->
           <div class="rp-kpi-row">
             <div class="rp-kpi">
@@ -188,7 +188,7 @@
     <div class="rp-card">
       <div class="rp-card__head">
         <i class="isax isax-lamp-on"></i>
-        <span class="rp-card__title">Insights pédagogiques</span>
+        <span class="rp-card__title">Insights des formations</span>
       </div>
       <div class="rp-insights">
         @for (ins of insights; track ins.text) {

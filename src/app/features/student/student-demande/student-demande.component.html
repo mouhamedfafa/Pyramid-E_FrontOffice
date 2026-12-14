@@ -494,8 +494,8 @@
               <div class="lms-info-item">
                 <i class="isax isax-note-2" style="color:#069b8f"></i>
                 <div>
-                  <small>Leçons</small>
-                  <strong>{{ demandeSelectionnee.formation.nombre_lecons }} leçon(s)</strong>
+                  <small>Sections</small>
+                  <strong>{{ demandeSelectionnee.formation.nombre_lecons }} section(s)</strong>
                 </div>
               </div>
             </div>
@@ -586,7 +586,7 @@
           </div>
           <div class="lms-formation-desc lms-formation-desc--objectifs mt-2"
                *ngIf="demandeSelectionnee.formation?.objectifs || demandeSelectionnee.formation?.objectifs_pedagogiques">
-            <div class="lms-formation-desc__label"><i class="isax isax-tick-square"></i>Objectifs pédagogiques</div>
+            <div class="lms-formation-desc__label"><i class="isax isax-tick-square"></i>Objectifs</div>
             <p class="lms-formation-desc__text">
               {{ demandeSelectionnee.formation.objectifs ?? demandeSelectionnee.formation.objectifs_pedagogiques }}
             </p>

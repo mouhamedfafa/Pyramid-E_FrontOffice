@@ -57,6 +57,7 @@
         <option value="pending">En attente</option>
         <option value="draft">Brouillons</option>
       </select>
+      <app-select-tri [tri]="tri" [options]="optionsTri" (trie)="trier()"></app-select-tri>
       <div class="ac-spacer"></div>
       <div class="ac-view-group">
         <button type="button" class="ac-view-toggle" [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">
@@ -87,10 +88,10 @@
     <table *ngIf="!loading && viewMode === 'list'" class="ac-table">
       <thead>
         <tr>
-          <th>Formation</th>
-          <th>Employés</th>
-          <th>Durée</th>
-          <th>Statut</th>
+          <th appTri="titre" [tri]="tri" (trie)="trier()">Formation</th>
+          <th appTri="employes" [tri]="tri" (trie)="trier()">Employés</th>
+          <th appTri="duree" [tri]="tri" (trie)="trier()">Durée</th>
+          <th appTri="statut" [tri]="tri" (trie)="trier()">Statut</th>
           <th>Actions</th>
         </tr>
       </thead>
@@ -675,7 +676,7 @@
         <div class="wz-field wz-field--full">
           <label class="wz-label">Description</label>
           <textarea class="wz-input wz-textarea" formControlName="description"
-                    placeholder="Décrivez l'objectif pédagogique de ce parcours..."
+                    placeholder="Décrivez l'objectif de ce parcours..."
                     [attr.readonly]="wizardMode === 'view' ? '' : null"></textarea>
           <span class="wz-hint">Visible par les employés inscrits</span>
         </div>
@@ -908,7 +909,7 @@
       <div class="cw-field">
         <label class="cw-label">Description complète</label>
         <textarea class="cw-input cw-textarea" formControlName="description"
-                  placeholder="Décrivez le contenu, les objectifs pédagogiques..."
+                  placeholder="Décrivez le contenu, les objectifs..."
                   [attr.readonly]="catWizardMode === 'view' ? '' : null"></textarea>
       </div>
 

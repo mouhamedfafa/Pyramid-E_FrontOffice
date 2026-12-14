@@ -596,13 +596,13 @@
 </div>
 <div class="row g-3 mb-4">
 
-  <!-- Cours publiés -->
+  <!-- Formations publiées -->
   <div class="col-md-6 col-xl-3">
     <div class="card border-0 shadow-sm h-100">
       <div class="card-body">
         <div class="d-flex align-items-center justify-content-between">
           <div>
-            <p class="text-muted mb-1 small fw-medium">Cours publiés (total)</p>
+            <p class="text-muted mb-1 small fw-medium">Formations publiées (total)</p>
             <div *ngIf="superStatsLoading" class="skeleton-loader"><div class="skeleton skeleton-text"></div></div>
             <h4 *ngIf="!superStatsLoading" class="fw-bold mb-0">{{ superStats?.total_formations_publiees ?? '—' }}</h4>
           </div>
@@ -620,7 +620,7 @@
       <div class="card-body">
         <div class="d-flex align-items-center justify-content-between">
           <div>
-            <p class="text-muted mb-1 small fw-medium">Cours actifs vs obsolètes</p>
+            <p class="text-muted mb-1 small fw-medium">Formations actives vs obsolètes</p>
             <div *ngIf="superStatsLoading" class="skeleton-loader"><div class="skeleton skeleton-text"></div></div>
             <h4 *ngIf="!superStatsLoading" class="fw-bold mb-0">
               {{ superStats?.pct_actifs_vs_obsoletes ?? '—' }}<span class="fs-14 text-muted ms-1">% actifs</span>

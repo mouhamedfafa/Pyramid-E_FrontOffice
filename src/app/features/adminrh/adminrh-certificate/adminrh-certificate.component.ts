@@ -7,18 +7,39 @@ import { CertificatService, Certificat, CertConfig, DEFAULT_CERT_CONFIG } from '
 import { httpErrorMessage } from '../../../shared/utils/http-error.utils';
 import { AuthService } from '../../../shared/service/authentification/auth.service';
 import { environment } from '../../../../environments/environment';
+import { TriTableau, OptionTri, nomPersonne } from '../../../shared/components/tri/tri-tableau';
+import { ThTriComponent } from '../../../shared/components/tri/th-tri.component';
+import { SelectTriComponent } from '../../../shared/components/tri/select-tri.component';
 
 const DEFAULT_CONFIG: CertConfig = { ...DEFAULT_CERT_CONFIG };
 
 @Component({
   selector: 'app-adminrh-certificate',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ThTriComponent, SelectTriComponent],
   templateUrl: './adminrh-certificate.component.html',
   styleUrl: './adminrh-certificate.component.scss'
 })
 export class AdminrhCertificateComponent implements OnInit {
   certificats: Certificat[] = [];
   filteredCertificats: Certificat[] = [];
+
+  // Tri : en-têtes de colonnes et « Trier par »
+  readonly tri = new TriTableau<Certificat>({
+    delivrance: c => c.date_delivrance,
+    // Créé par : utilisateur qui a délivré le certificat ; délivré automatiquement = sans créateur (en fin de liste)
+    createur:   c => nomPersonne((c as any).created_by),
+    employe:    c => nomPersonne(c.employe),
+    formation:  c => c.formation?.titre,
+    formateur:  c => nomPersonne(c.formateur),
+    expiration: c => c.date_expiration,
+    statut:     c => c.statut,
+  }, { cle: 'delivrance', sens: 'desc' });
+  readonly optionsTri: OptionTri[] = [
+    { cle: 'delivrance', libelle: 'Date de délivrance' }, { cle: 'createur', libelle: 'Créé par' },
+    { cle: 'employe', libelle: 'Employé' },
+    { cle: 'formation', libelle: 'Formation' }, { cle: 'formateur', libelle: 'Formateur' },
+    { cle: 'expiration', libelle: 'Expiration' }, { cle: 'statut', libelle: 'Statut' },
+  ];
   loading = false;
   error = '';
 
@@ -106,6 +127,12 @@ export class AdminrhCertificateComponent implements OnInit {
         || c.code_unique?.toLowerCase().includes(s);
       return matchStatut && matchSearch;
     });
+    this.filteredCertificats = this.tri.appliquer(this.filteredCertificats);
+    this.currentPage = 1;
+  }
+
+  trier(): void {
+    this.filteredCertificats = this.tri.appliquer(this.filteredCertificats);
     this.currentPage = 1;
   }
 

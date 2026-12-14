@@ -336,13 +336,13 @@ public testimonialSlider={
     slide.active = !slide.active;
   }
   directPath() {
-    this.router.navigate(['/pages/course/course-list']);
+    this.router.navigate([routes.studentMyCourses]);
   }
   iconSelect(index:number) : void{
 	this.isSelected[index]=!this.isSelected[index]
   }
   onSubmit():void{
-	this.router.navigate([routes.courseList]);
+	this.router.navigate([routes.studentMyCourses]);
   }
 
 

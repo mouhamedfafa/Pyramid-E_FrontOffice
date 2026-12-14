@@ -167,7 +167,7 @@ export class InstructorStatementsComponent implements OnInit {
         filename,
       );
     } else {
-      this.exportSvc.exportPdf(`Rapport pédagogique — ${this.getDisplayName()}`, [
+      this.exportSvc.exportPdf(`Rapport de formation — ${this.getDisplayName()}`, [
         { heading: 'Mes formations',   rows: fmtRows  },
         { heading: 'Certifications',   rows: certRows },
       ], filename);

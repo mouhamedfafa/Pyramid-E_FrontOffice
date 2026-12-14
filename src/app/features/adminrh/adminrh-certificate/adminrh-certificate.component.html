@@ -81,6 +81,9 @@
           <option value="révoqué">Révoqué</option>
         </select>
       </div>
+      <div class="ip-filter-group">
+        <app-select-tri [tri]="tri" [options]="optionsTri" (trie)="trier()"></app-select-tri>
+      </div>
     </div>
   </div>
 
@@ -90,12 +93,12 @@
       <table class="table ip-table">
         <thead>
           <tr>
-            <th>Employé</th>
-            <th>Formation</th>
-            <th>Formateur</th>
-            <th>Délivré le</th>
-            <th>Expiration</th>
-            <th>Statut</th>
+            <th appTri="employe" [tri]="tri" (trie)="trier()">Employé</th>
+            <th appTri="formation" [tri]="tri" (trie)="trier()">Formation</th>
+            <th appTri="formateur" [tri]="tri" (trie)="trier()">Formateur</th>
+            <th appTri="delivrance" [tri]="tri" (trie)="trier()">Délivré le</th>
+            <th appTri="expiration" [tri]="tri" (trie)="trier()">Expiration</th>
+            <th appTri="statut" [tri]="tri" (trie)="trier()">Statut</th>
             <th>Actions</th>
           </tr>
         </thead>

@@ -82,10 +82,11 @@
         <table class="table table-hover">
           <thead>
             <tr>
-              <th>ID</th>
-              <th>Nom de la Permission</th>
-              <th>Date de Création</th>
-              <th>Date de Modification</th>
+              <th appTri="id" [tri]="tri" (trie)="trier()">ID</th>
+              <th appTri="nom" [tri]="tri" (trie)="trier()">Nom de la Permission</th>
+              <th appTri="creation" [tri]="tri" (trie)="trier()">Date de Création</th>
+              <th appTri="modification" [tri]="tri" (trie)="trier()">Date de Modification</th>
+              <th appTri="createur" [tri]="tri" (trie)="trier()">Créé par</th>
               <th class="text-end">Actions</th>
             </tr>
           </thead>
@@ -113,6 +114,7 @@
               </td>
               <td>{{ permission.created_at | date:'dd/MM/yyyy HH:mm' }}</td>
               <td>{{ permission.updated_at | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ createurPermission(permission) }}</td>
               <td class="text-end">
                 <div class="dropdown">
                   <button 
@@ -246,7 +248,7 @@
               class="form-control"
               formControlName="name"
               [class.is-invalid]="f['name'].invalid && f['name'].touched"
-              placeholder="Ex: créer-utilisateur, modifier-cours...">
+              placeholder="Ex: créer-utilisateur, modifier-formation...">
             <div class="invalid-feedback" *ngIf="f['name'].invalid && f['name'].touched">
               <small *ngIf="f['name'].hasError('required')">Le nom est requis</small>
               <small *ngIf="f['name'].hasError('minlength')">Le nom doit contenir au moins 3 caractères</small>

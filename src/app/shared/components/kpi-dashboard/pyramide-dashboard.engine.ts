@@ -113,7 +113,7 @@ var GLOSSARY={
   /* ── Formateur ── */
   f_drop:"Étape d'une Formation où le plus grand nombre de participants abandonnent. C'est le contenu à retravailler en priorité.",
   f_prog:"Écart moyen entre le score obtenu au test avant la Formation et celui obtenu après.",
-  f_live:"Part des inscrits réellement présents aux sessions en direct (classe virtuelle ou présentiel).",
+  f_live:"Part des inscrits réellement présents aux sessions en direct (visioconférence ou présentiel).",
   /* ── Employé ── */
   e_streak:"Nombre de jours consécutifs avec une activité de Formation, et badges gagnés.",
   e_rank:"Votre position parmi les Employés de votre organisation. Information privée, visible de vous seul ; vous pouvez la masquer.",

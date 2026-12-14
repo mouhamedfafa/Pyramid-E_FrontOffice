@@ -330,7 +330,7 @@ export class DataService {
             },
             {
               menuValue: "Course List",
-              route: routes.courseList,
+              route: routes.studentMyCourses,
               page: 'course-list',
               hasSubRoute: false,
               showSubRoute: false,
@@ -500,7 +500,7 @@ export class DataService {
               subMenus: [],
             },
             {
-              menuValue: "Cours",
+              menuValue: "Formations",
               route: routes.superadminCourse,
               page: 'superadmin-course',
               hasSubRoute: false,
@@ -696,7 +696,7 @@ export class DataService {
               subMenus: [],
             },
             {
-              menuValue: "Cours",
+              menuValue: "Formations",
               route: routes.adminrhCourse,
               page: 'adminrh-course',
               hasSubRoute: false,

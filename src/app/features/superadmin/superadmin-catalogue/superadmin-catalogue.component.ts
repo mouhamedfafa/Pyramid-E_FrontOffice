@@ -4,13 +4,16 @@ import { FormsModule } from '@angular/forms';
 import { CatalogueService, Catalogue } from '../../../shared/service/catalogue/catalogue.service';
 import { ClientCompanyService } from '../../../shared/service/client/client-company.service';
 import { httpErrorMessage } from '../../../shared/utils/http-error.utils';
+import { TriTableau, OptionTri, nomPersonne } from '../../../shared/components/tri/tri-tableau';
+import { ThTriComponent } from '../../../shared/components/tri/th-tri.component';
+import { SelectTriComponent } from '../../../shared/components/tri/select-tri.component';
 
 declare var bootstrap: any;
 
 @Component({
   selector: 'app-superadmin-catalogue',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ThTriComponent, SelectTriComponent],
   templateUrl: './superadmin-catalogue.component.html',
   styleUrls: ['./superadmin-catalogue.component.scss']
 })
@@ -20,6 +23,26 @@ export class SuperadminCatalogueComponent implements OnInit {
   success = '';
 
   catalogues: Catalogue[] = [];
+
+  // Tri : en-têtes de colonnes et « Trier par » (date de création, créateur…)
+  readonly tri = new TriTableau<Catalogue>({
+    creation:   c => c.created_at,
+    createur:   c => nomPersonne((c as any).created_by) ?? nomPersonne((c as any).createdBy),
+    titre:      c => c.titre,
+    entreprise: c => this.getEntrepriseName(c),
+    type:       c => this.getTypeLabel(c.type),
+    formations: c => c.nombre_formations,
+    duree:      c => c.duree_totale,
+    statut:     c => c.est_publie ? 'Publié' : 'Brouillon',
+  }, { cle: 'creation', sens: 'desc' });
+  readonly optionsTri: OptionTri[] = [
+    { cle: 'creation', libelle: 'Date de création' }, { cle: 'createur', libelle: 'Créé par' },
+    { cle: 'titre', libelle: 'Catalogue' }, { cle: 'entreprise', libelle: 'Entreprise' }, { cle: 'type', libelle: 'Type' },
+    { cle: 'formations', libelle: 'Formations' }, { cle: 'duree', libelle: 'Durée' }, { cle: 'statut', libelle: 'Statut' },
+  ];
+
+  /** La liste filtrée est triée à l'affichage : rien d'autre à faire après un clic sur un en-tête. */
+  trier(): void {}
   entreprises: any[] = [];
   selectedCatalogue: Catalogue | null = null;
 
@@ -77,7 +100,7 @@ export class SuperadminCatalogueComponent implements OnInit {
   // ── Filtres ──
 
   get filteredCatalogues(): Catalogue[] {
-    return this.catalogues.filter(cat => {
+    return this.tri.appliquer(this.catalogues.filter(cat => {
       const matchesSearch = !this.searchTerm ||
         cat.titre.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
         cat.description?.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
@@ -93,7 +116,7 @@ export class SuperadminCatalogueComponent implements OnInit {
         (this.selectedStatus === 'inactive' && !cat.est_publie);
 
       return matchesSearch && matchesEntreprise && matchesType && matchesStatus;
-    });
+    }));
   }
 
   get uniqueEntreprises(): any[] {

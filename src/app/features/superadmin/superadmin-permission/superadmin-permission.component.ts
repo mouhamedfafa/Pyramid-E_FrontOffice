@@ -5,13 +5,15 @@ import { RouterModule } from '@angular/router';
 import { Permission } from '../../../shared/models/permission.models';
 import { PermissionService } from '../../../shared/service/permission/permission.service';
 import { routes } from '../../../shared/service/routes/routes';
+import { TriTableau, nomPersonne } from '../../../shared/components/tri/tri-tableau';
+import { ThTriComponent } from '../../../shared/components/tri/th-tri.component';
 
 @Component({
   selector: 'app-superadmin-permission',
   templateUrl: './superadmin-permission.component.html',
   styleUrls: ['./superadmin-permission.component.scss'],
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule, FormsModule]
+  imports: [CommonModule, ReactiveFormsModule, RouterModule, FormsModule, ThTriComponent]
 })
 export class SuperadminPermissionComponent implements OnInit {
   public routes = routes;
@@ -20,6 +22,15 @@ export class SuperadminPermissionComponent implements OnInit {
   permissions: Permission[] = [];
   filteredPermissions: Permission[] = [];
   paginatedPermissions: Permission[] = [];
+
+  // Tri des colonnes (par défaut : les plus récentes d'abord)
+  readonly tri = new TriTableau<Permission>({
+    id:           p => p.id,
+    nom:          p => p.name,
+    creation:     p => p.created_at,
+    modification: p => (p as any).updated_at,
+    createur:     p => nomPersonne((p as any).created_by),
+  }, { cle: 'creation', sens: 'desc' });
   
   // Formulaire et modal
   permissionForm!: FormGroup;
@@ -159,7 +170,17 @@ export class SuperadminPermissionComponent implements OnInit {
     // Calcul des éléments paginés
     const startIndex = (this.currentPage - 1) * this.itemsPerPage;
     const endIndex = startIndex + this.itemsPerPage;
-    this.paginatedPermissions = this.filteredPermissions.slice(startIndex, endIndex);
+    this.paginatedPermissions = this.tri.appliquer(this.filteredPermissions).slice(startIndex, endIndex);
+  }
+
+  /** Créé par : nom du créateur, « — » pour les permissions créées avant le suivi. */
+  createurPermission(p: Permission): string {
+    return nomPersonne((p as any).created_by) ?? '—';
+  }
+
+  trier(): void {
+    this.currentPage = 1;
+    this.updatePagination();
   }
 
   onPageChange(page: number): void {

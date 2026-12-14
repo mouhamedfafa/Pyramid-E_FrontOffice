@@ -9,11 +9,14 @@ import { ClientCompanyService } from '../../../shared/service/client/client-comp
 import { Company } from '../../../shared/models/client-company.models';
 import { CustomPaginationComponent } from '../../../shared/service/custom-pagination/custom-pagination.component';
 import { routes } from '../../../shared/service/routes/routes';
+import { TriTableau, OptionTri, nomPersonne } from '../../../shared/components/tri/tri-tableau';
+import { ThTriComponent } from '../../../shared/components/tri/th-tri.component';
+import { SelectTriComponent } from '../../../shared/components/tri/select-tri.component';
 
 @Component({
   selector: 'app-superadmin-session',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, CustomPaginationComponent],
+  imports: [CommonModule, FormsModule, RouterModule, CustomPaginationComponent, ThTriComponent, SelectTriComponent],
   templateUrl: './superadmin-session.component.html',
   styleUrls: ['./superadmin-session.component.scss']
 })
@@ -22,6 +25,30 @@ export class SuperadminSessionComponent implements OnInit {
 
   allSessions: SessionFormation[] = [];
   sessions: SessionFormation[] = [];
+
+  // Tri : en-têtes de colonnes et « Trier par » (date de création, organisateur…)
+  readonly tri = new TriTableau<SessionFormation>({
+    creation:   s => s.created_at,
+    createur:   s => nomPersonne((s as any).organisateur) ?? nomPersonne((s as any).created_by),
+    code:       s => s.code_session,
+    titre:      s => s.titre,
+    formation:  s => s.formation?.titre,
+    entreprise: s => this.getCompanyName(s.formation?.entreprise_id || (s as any).organisateur?.entreprise_id),
+    formateur:  s => nomPersonne(s.formateur),
+    type:       s => this.getTypeLabel(s.type),
+    lieu:       s => s.lieu,
+    debut:      s => s.date_debut,
+    fin:        s => s.date_fin,
+    places:     s => s.nombre_inscrits,
+    statut:     s => this.getStatutLabel(s.statut),
+  }, { cle: 'creation', sens: 'desc' });
+  readonly optionsTri: OptionTri[] = [
+    { cle: 'creation', libelle: 'Date de création' }, { cle: 'createur', libelle: 'Créé par' },
+    { cle: 'code', libelle: 'Code' }, { cle: 'titre', libelle: 'Titre' }, { cle: 'formation', libelle: 'Formation' },
+    { cle: 'entreprise', libelle: 'Entreprise' }, { cle: 'formateur', libelle: 'Formateur' }, { cle: 'type', libelle: 'Type' },
+    { cle: 'lieu', libelle: 'Lieu' }, { cle: 'debut', libelle: 'Date de début' }, { cle: 'fin', libelle: 'Date de fin' },
+    { cle: 'places', libelle: 'Places' }, { cle: 'statut', libelle: 'Statut' },
+  ];
   companies: Company[] = [];
 
   loading = false;
@@ -135,12 +162,18 @@ export class SuperadminSessionComponent implements OnInit {
       data = data.filter(s => new Date(s.date_debut) <= d);
     }
 
+    data = this.tri.appliquer(data);
     this.totalData = data.length;
     const start = (this.currentPage - 1) * this.pageSize;
     this.sessions = data.slice(start, start + this.pageSize);
   }
 
   onSearch(): void {
+    this.currentPage = 1;
+    this.applyFilters();
+  }
+
+  trier(): void {
     this.currentPage = 1;
     this.applyFilters();
   }

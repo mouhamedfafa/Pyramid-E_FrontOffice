@@ -125,7 +125,7 @@ export class Home6Component {
     },
   };
   directPath() {
-    this.router.navigate(['/pages/course/course-list']);
+    this.router.navigate([routes.studentMyCourses]);
   }
   ngOnDestroy(): void {
     this.renderer.removeClass(document.body, 'select-home-four');
@@ -134,6 +134,6 @@ export class Home6Component {
     this.isSelected[index]=!this.isSelected[index]
     }
     onSubmit():void{
-      this.router.navigate([routes.courseList]);
+      this.router.navigate([routes.studentMyCourses]);
       }
 }

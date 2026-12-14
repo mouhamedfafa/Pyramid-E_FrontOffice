@@ -4,6 +4,8 @@ import {
   ROLE_ROUTING,
   LAYOUT_ROUTE_PREFIXES,
   KPI_ROUTES,
+  DASHBOARD_DU_ROLE,
+  KpiRoute,
   LayoutType,
   ROLE_MANAGER,
   RoleRoutingConfig,
@@ -65,24 +67,61 @@ export class RoleRedirectService {
     }
   }
 
-  // Premier dashboard KPI autorisé (permission + layout). `avecManager` = false pour managerGuard,
-  // sinon un non-N+1 renvoyé vers /manager/dashboard-manager bouclerait.
+  // Dashboard KPI de la page d'accueil : celui du rôle, sinon le premier autorisé (permission + layout).
+  // `avecManager` = false pour managerGuard, sinon un non-N+1 renvoyé vers /manager/dashboard-manager bouclerait.
   private kpiRoute(layout: LayoutType, avecManager = true): string | null {
     const user = this.authService.getUser();
     const allowed = LAYOUT_ROUTE_PREFIXES[layout];
-    const kpi = KPI_ROUTES.find(k =>
+    const autorise = (k: KpiRoute) =>
       this.authService.hasPermission(k.permission)
       && (!k.manager || (avecManager && !!user?.['is_manager']))
-      && (layout === 'superadmin' || allowed.some(prefix => k.route.startsWith(prefix)))
-    );
-    return kpi?.route ?? null;
+      && (layout === 'superadmin' || allowed.some(prefix => k.route.startsWith(prefix)));
+
+    const propre = this.dashboardDuRole();
+    if (propre && autorise(propre)) return propre.route;
+    return KPI_ROUTES.find(autorise)?.route ?? null;
   }
 
-  // Dashboard KPI autorisé dans un espace donné ('/superadmin', '/adminrh', '/instructor', '/student', '/manager').
-  // Le statut N+1 n'est pas revérifié ici : dans l'espace /manager, managerGuard l'a déjà contrôlé côté serveur.
+  /**
+   * LE dashboard d'un espace ('/superadmin', '/adminrh', '/instructor', '/student', '/manager') : un seul par espace.
+   * Celui du rôle s'il est servi dans cet espace, sinon le premier autorisé de l'espace (mode apprenant,
+   * formateur ou manager d'un autre profil, rôle créé par un RH). Les dashboards hérités par la hiérarchie
+   * ne s'affichent donc pas. Le statut N+1 n'est pas revérifié : dans /manager, managerGuard l'a déjà contrôlé.
+   */
+  dashboardEspace(espace: string): KpiRoute | null {
+    const propre = this.dashboardDuRole();
+    if (propre?.route.startsWith(espace + '/')) return propre;
+    return KPI_ROUTES.find(k => k.route.startsWith(espace + '/') && this.authService.hasPermission(k.permission)) ?? null;
+  }
+
   kpiRouteEspace(espace: string): string | null {
-    const kpi = KPI_ROUTES.find(k => k.route.startsWith(espace + '/') && this.authService.hasPermission(k.permission));
-    return kpi?.route ?? null;
+    return this.dashboardEspace(espace)?.route ?? null;
+  }
+
+  /**
+   * Dashboards affichés dans le menu d'un espace : le seul dashboard du profil (dashboardEspace),
+   * sauf pour le Super Admin, qui voit tous ceux de l'espace auxquels il a droit (le sien en tête).
+   */
+  dashboardsEspace(espace: string): KpiRoute[] {
+    const principal = this.dashboardEspace(espace);
+    if (!principal) return [];
+    if (!this.estSuperAdmin()) return [principal];
+    return [principal, ...KPI_ROUTES.filter(k =>
+      k !== principal && k.route.startsWith(espace + '/') && this.authService.hasPermission(k.permission))];
+  }
+
+  private estSuperAdmin(): boolean {
+    return Number(this.authService.getUser()?.role_id) === 1;
+  }
+
+  /** Dashboard propre au rôle direct de l'utilisateur (DASHBOARD_DU_ROLE), s'il en détient la permission. */
+  private dashboardDuRole(): KpiRoute | null {
+    const user = this.authService.getUser();
+    if (!user) return null;
+    const nomRole: string | undefined = Number(user.role_id) === 1 ? 'Super Admin' : (user['role_name'] ?? user.roles?.[0]);
+    const permission = nomRole ? DASHBOARD_DU_ROLE[nomRole] : undefined;
+    const kpi = permission ? KPI_ROUTES.find(k => k.permission === permission) : undefined;
+    return kpi && this.authService.hasPermission(kpi.permission) ? kpi : null;
   }
 
   // Retourne le layout de l'utilisateur connecté

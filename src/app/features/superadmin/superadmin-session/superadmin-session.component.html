@@ -79,6 +79,7 @@
            [(ngModel)]="dateFin" (change)="onFilterChange()"
            style="width:130px;">
 
+    <app-select-tri [tri]="tri" [options]="optionsTri" (trie)="trier()"></app-select-tri>
     <span class="ac-spacer"></span>
 
     <!-- Reset -->
@@ -112,17 +113,17 @@
     <table class="ac-table" *ngIf="sessions.length > 0">
       <thead>
         <tr>
-          <th style="width:90px;">Code</th>
-          <th>Titre</th>
-          <th style="width:120px;">Formation</th>
-          <th style="width:120px;">Entreprise</th>
-          <th style="width:130px;">Formateur</th>
-          <th style="width:80px;text-align:center;">Type</th>
-          <th style="width:100px;">Lieu</th>
-          <th style="width:100px;">Date début</th>
-          <th style="width:100px;">Date fin</th>
-          <th style="width:80px;text-align:center;">Places</th>
-          <th style="width:88px;text-align:center;">Statut</th>
+          <th style="width:90px;" appTri="code" [tri]="tri" (trie)="trier()">Code</th>
+          <th appTri="titre" [tri]="tri" (trie)="trier()">Titre</th>
+          <th style="width:120px;" appTri="formation" [tri]="tri" (trie)="trier()">Formation</th>
+          <th style="width:120px;" appTri="entreprise" [tri]="tri" (trie)="trier()">Entreprise</th>
+          <th style="width:130px;" appTri="formateur" [tri]="tri" (trie)="trier()">Formateur</th>
+          <th style="width:80px;text-align:center;" appTri="type" [tri]="tri" (trie)="trier()">Type</th>
+          <th style="width:100px;" appTri="lieu" [tri]="tri" (trie)="trier()">Lieu</th>
+          <th style="width:100px;" appTri="debut" [tri]="tri" (trie)="trier()">Date début</th>
+          <th style="width:100px;" appTri="fin" [tri]="tri" (trie)="trier()">Date fin</th>
+          <th style="width:80px;text-align:center;" appTri="places" [tri]="tri" (trie)="trier()">Places</th>
+          <th style="width:88px;text-align:center;" appTri="statut" [tri]="tri" (trie)="trier()">Statut</th>
           <th style="width:70px;"></th>
         </tr>
       </thead>

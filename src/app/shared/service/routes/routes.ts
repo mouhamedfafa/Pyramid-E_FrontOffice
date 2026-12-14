@@ -307,7 +307,6 @@ export const routes = {
   // Courses Routes
   courses: '/courses',
   courseGrid: '/courses/course-grid',
-  courseList: '/courses/course-list',
   courseCategory: '/courses/course-category',
   courseCategory2: '/courses/course-category-2',
   courseCategory3: '/courses/course-category-3',

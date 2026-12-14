@@ -4,7 +4,7 @@ import { PermissionGuard } from './guards/permission-guard.guard';
 import { authGuard } from './guards/auth.guard';
 import { layoutGuard } from './guards/layout.guard';
 import { managerGuard } from './guards/manager.guard';
-import { kpiRedirectGuard } from './guards/kpi-redirect.guard';
+import { dashboardProfilGuard, kpiRedirectGuard } from './guards/kpi-redirect.guard';
 import { KPI_PLATEFORME, kpiPlateformePermission } from './core/config/role-routing.config';
 export const routes: Routes = [
     { path:'',
@@ -63,7 +63,8 @@ export const routes: Routes = [
                 {path:'add-course',loadComponent:()=>import ('./features/courses/add-course/add-course.component').then((m)=>m.AddCourseComponent)},
                 {path:'course-details/:id',loadComponent:()=>import ('./features/courses/course-details/course-details.component').then((m)=>m.CourseDetailsComponent)},
                 {path:'course-details-2',loadComponent:()=>import ('./features/courses/course-details-2/course-details-2.component').then((m)=>m.CourseDetails2Component)},
-                {path:'course-list',loadComponent:()=>import ('./features/courses/course-list/course-list.component').then((m)=>m.CourseListComponent)},
+                // Ancienne liste des formations (obsolète) : « Mes formations » de l'apprenant
+                {path:'course-list',redirectTo:'/student/mes-formations',pathMatch:'full'},
                 {path:'course-grid',loadComponent:()=>import ('./features/courses/course-grid/course-grid.component').then((m)=>m.CourseGridComponent)},
                 {path:'course-category',loadComponent:()=>import ('./features/courses/course-category/course-category.component').then((m)=>m.CourseCategoryComponent)},
                 {path:'course-category-2',loadComponent:()=>import ('./features/courses/course-category-2/course-category-2.component').then((m)=>m.CourseCategory2Component)},
@@ -84,8 +85,8 @@ export const routes: Routes = [
         {path : 'instructor',loadComponent:()=>import ('./features/instructor/instructor.component').then((m)=>m.InstructorComponent), canActivate: [layoutGuard],
             children:[
                 {path:'instructor-dashboard',loadComponent:()=>import ('./features/instructor/instructor-dashboard/instructor-dashboard.component').then((m)=>m.InstructorDashboardComponent), canActivate: [kpiRedirectGuard]},
-                {path:'dashboard-formateur',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard], data: { permission: 'voir dashboard formateur', dashboard: 'formateur' }},
-                {path:'dashboard-consultant',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard], data: { permission: 'voir dashboard consultant', dashboard: 'consultant' }},
+                {path:'dashboard-formateur',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard, dashboardProfilGuard], data: { permission: 'voir dashboard formateur', dashboard: 'formateur' }},
+                {path:'dashboard-consultant',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard, dashboardProfilGuard], data: { permission: 'voir dashboard consultant', dashboard: 'consultant' }},
                 {path:'instructor-profile',loadComponent:()=>import ('./features/instructor/instructor-profile/instructor-profile.component').then((m)=>m.InstructorProfileComponent)},
                 {path:'instructor-payouts',loadComponent:()=>import ('./features/instructor/instructor-payouts/instructor-payouts.component').then((m)=>m.InstructorPayoutsComponent)},
                 {path:'instructor-tickets',loadComponent:()=>import ('./features/instructor/instructor-tickets/instructor-tickets.component').then((m)=>m.InstructorTicketsComponent)},
@@ -130,7 +131,7 @@ export const routes: Routes = [
             children:[
                 {path:'superadmin-dashboard',loadComponent:()=>import ('./features/superadmin/superadmin-dashboard/superadmin-dashboard.component').then((m)=>m.SuperAdminDashboardComponent), canActivate: [kpiRedirectGuard]},
                 // Dashboards KPI de l'équipe Pyramide LMS : /superadmin/dashboard-<slug>, permission « voir dashboard <slug> »
-                ...KPI_PLATEFORME.map(k => ({path:'dashboard-' + k.slug,loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard], data: { permission: kpiPlateformePermission(k.slug), dashboard: k.slug }})),
+                ...KPI_PLATEFORME.map(k => ({path:'dashboard-' + k.slug,loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard, dashboardProfilGuard], data: { permission: kpiPlateformePermission(k.slug), dashboard: k.slug }})),
                 {path:'superadmin-profile',loadComponent:()=>import ('./features/superadmin/superadmin-profile/superadmin-profile.component').then((m)=>m.SuperadminProfileComponent)},
                 {path:'superadmin-payouts',loadComponent:()=>import ('./features/superadmin/superadmin-payouts/superadmin-payouts.component').then((m)=>m.SuperadminPayoutsComponent)},
                 {path:'superadmin-tickets',loadComponent:()=>import ('./features/superadmin/superadmin-tickets/superadmin-tickets.component').then((m)=>m.SuperadminTicketsComponent)},
@@ -191,10 +192,10 @@ export const routes: Routes = [
         {path : 'adminrh',loadComponent:()=>import ('./features/adminrh/adminrh.component').then((m)=>m.AdminrhComponent), canActivate: [layoutGuard],
             children:[
                 {path:'adminrh-dashboard',loadComponent:()=>import ('./features/adminrh/adminrh-dashboard/adminrh-dashboard.component').then((m)=>m.AdminrhDashboardComponent), canActivate: [kpiRedirectGuard]},
-                {path:'dashboard-admin-rh',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard], data: { permission: 'voir dashboard admin-rh', dashboard: 'admin-rh' }},
-                {path:'dashboard-direction',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard], data: { permission: 'voir dashboard direction', dashboard: 'direction' }},
-                {path:'dashboard-responsable-rh',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard], data: { permission: 'voir dashboard responsable-rh', dashboard: 'responsable-rh' }},
-                {path:'dashboard-dsi',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard], data: { permission: 'voir dashboard dsi', dashboard: 'dsi' }},
+                {path:'dashboard-admin-rh',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard, dashboardProfilGuard], data: { permission: 'voir dashboard admin-rh', dashboard: 'admin-rh' }},
+                {path:'dashboard-direction',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard, dashboardProfilGuard], data: { permission: 'voir dashboard direction', dashboard: 'direction' }},
+                {path:'dashboard-responsable-rh',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard, dashboardProfilGuard], data: { permission: 'voir dashboard responsable-rh', dashboard: 'responsable-rh' }},
+                {path:'dashboard-dsi',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard, dashboardProfilGuard], data: { permission: 'voir dashboard dsi', dashboard: 'dsi' }},
                 {path:'adminrh-profile',loadComponent:()=>import ('./features/adminrh/adminrh-profile/adminrh-profile.component').then((m)=>m.AdminrhProfileComponent)},
                 {path:'adminrh-payouts',loadComponent:()=>import ('./features/adminrh/adminrh-payouts/adminrh-payouts.component').then((m)=>m.AdminrhPayoutsComponent)},
                 {path:'adminrh-tickets',loadComponent:()=>import ('./features/adminrh/adminrh-tickets/adminrh-tickets.component').then((m)=>m.AdminrhTicketsComponent)},
@@ -243,7 +244,7 @@ export const routes: Routes = [
                 {path:'adminrh-course',loadComponent:()=>import ('./features/adminrh/adminrh-course/adminrh-course.component').then((m)=>m.AdminrhCourseComponent)},
                 {path:'adminrh-course-grid',loadComponent:()=>import ('./features/adminrh/adminrh-course-grid/adminrh-course-grid.component').then((m)=>m.AdminrhCourseGridComponent)},
                 {path:'adminrh-session',loadComponent:()=>import ('./features/adminrh/adminrh-session/adminrh-session.component').then((m)=>m.AdminrhSessionComponent)},
-                // Import Excel : catalogues, parcours, sessions (fichier 2) et, selon les droits, formations / fichier unique
+                // Import de données : catalogues, parcours, sessions (fichier 2) et, selon les droits, formations / fichier unique
                 {path:'adminrh-import',loadComponent:()=>import ('./features/instructor/import-formations/import-formations.component').then((m)=>m.ImportFormationsComponent), canActivate: [PermissionGuard], data: { permission: ['importer formations', 'importer catalogues parcours sessions'] }},
 
                 {path:'guide-utilisation',loadComponent:()=>import ('./shared/components/help-center/guide-utilisation.component').then((m)=>m.GuideUtilisationComponent)},
@@ -301,7 +302,7 @@ export const routes: Routes = [
         {path : 'student',loadComponent:()=>import ('./features/student/student.component').then((m)=>m.StudentComponent), canActivate: [layoutGuard],
     children:[
         {path:'student-dashboard',loadComponent:()=>import ('./features/student/student-dashboard/student-dashboard.component').then((m)=>m.StudentDashboardComponent), canActivate: [kpiRedirectGuard]},
-        {path:'dashboard-employe',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard], data: { permission: 'voir dashboard employe', dashboard: 'employe' }},
+        {path:'dashboard-employe',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard, dashboardProfilGuard], data: { permission: 'voir dashboard employe', dashboard: 'employe' }},
         {path:'student-profile',loadComponent:()=>import ('./features/student/student-profile/student-profile.component').then((m)=>m.StudentProfileComponent)},
 
         // RENOMMÉ : student-courses → mes-catalogues
@@ -380,7 +381,7 @@ export const routes: Routes = [
             children:[
                 {path:'',redirectTo:'manager-dashboard',pathMatch:'full'},
                 {path:'manager-dashboard',loadComponent:()=>import ('./features/manager/manager-dashboard/manager-dashboard.component').then((m)=>m.ManagerDashboardComponent), canActivate: [kpiRedirectGuard]},
-                {path:'dashboard-manager',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard], data: { permission: 'voir dashboard manager', dashboard: 'manager' }},
+                {path:'dashboard-manager',loadComponent:()=>import ('./shared/components/kpi-dashboard/kpi-dashboard-page.component').then((m)=>m.KpiDashboardPageComponent), canActivate: [PermissionGuard, dashboardProfilGuard], data: { permission: 'voir dashboard manager', dashboard: 'manager' }},
                 {path:'manager-equipe',loadComponent:()=>import ('./features/manager/manager-equipe/manager-equipe.component').then((m)=>m.ManagerEquipeComponent)},
                 {path:'manager-collaborateur/:id',loadComponent:()=>import ('./features/manager/manager-collaborateur-details/manager-collaborateur-details.component').then((m)=>m.ManagerCollaborateurDetailsComponent)},
                 {path:'manager-demandes',loadComponent:()=>import ('./features/manager/manager-demandes/manager-demandes.component').then((m)=>m.ManagerDemandesComponent)},

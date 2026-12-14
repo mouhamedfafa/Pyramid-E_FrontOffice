@@ -61,14 +61,13 @@
       <i class="isax isax-grid-3 icon"></i>
       <span class="sb-item-label">Tableau de bord</span>
     </a> -->
-    <a *appHasPermission="'voir dashboard formateur'" [routerLink]="routes.dashboardFormateur" routerLinkActive="active" class="sb-item">
-      <i class="isax isax-chart-2 icon"></i>
-      <span class="sb-item-label">Dashboard</span>
-    </a>
-    <a *appHasPermission="'voir dashboard consultant'" [routerLink]="routes.dashboardConsultant" routerLinkActive="active" class="sb-item">
-      <i class="isax isax-chart-2 icon"></i>
-      <span class="sb-item-label">Suivi de mission</span>
-    </a>
+    <!-- Le dashboard du rôle (Formateur, ou Suivi de mission du Consultant) ; le Super Admin voit tous ceux auxquels il a droit -->
+    @for (k of dashboards; track k.route) {
+      <a [routerLink]="k.route" routerLinkActive="active" class="sb-item">
+        <i class="isax icon" [ngClass]="k.icon"></i>
+        <span class="sb-item-label">{{ dashboards.length > 1 ? k.titre : k.label }}</span>
+      </a>
+    }
     <!-- <a [routerLink]="routes.instructorProfile" routerLinkActive="active" class="sb-item">
       <i class="isax isax-chart-2 icon"></i>
       <span class="sb-item-label">Mes performances</span>
@@ -76,7 +75,7 @@
 
     <div class="sb-divider"></div>
 
-    <!-- CONTENU PÉDAGOGIQUE -->
+    <!-- CONTENU DES FORMATIONS -->
     <div class="sb-section-label">Contenu des formations</div>
 
     <!-- Mes formations (accordion) -->
@@ -97,9 +96,10 @@
           <i class="isax isax-add-circle"></i>
           <span>Créer une formation</span>
         </a>
-        <a *appHasPermission="'importer formations'" [routerLink]="routes.instructorImportFormations" routerLinkActive="active" class="sb-sub-item">
+        <!-- Import de données : même écran que dans l'espace Admin RH -->
+        <a *ngIf="peutImporter" [routerLink]="routes.instructorImportFormations" routerLinkActive="active" class="sb-sub-item">
           <i class="isax isax-document-upload"></i>
-          <span>Importer des formations</span>
+          <span>Import de données</span>
         </a>
       </div>
     </div>

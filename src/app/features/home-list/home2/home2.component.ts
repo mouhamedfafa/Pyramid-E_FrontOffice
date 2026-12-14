@@ -178,7 +178,7 @@ export class Home2Component implements OnInit {
     slide.favourite = !slide.favourite;
   }
   directPath() {
-    this.router.navigate(['/pages/course/course-list']);
+    this.router.navigate([routes.studentMyCourses]);
   }
   
 }

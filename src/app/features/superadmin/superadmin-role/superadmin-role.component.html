@@ -41,13 +41,14 @@
   <table class="ul-table" *ngIf="!loading">
     <thead>
       <tr>
-        <th style="width:30%">Rôle</th>
-        <th style="width:13%">Type</th>
-        <th style="width:9%">Niveau</th>
-        <th style="width:12%">Permissions</th>
-        <th style="width:10%">Utilisateurs</th>
-        <th style="width:13%">Créé le</th>
-        <th style="width:13%">Actions</th>
+        <th style="width:24%" appTri="nom" [tri]="tri" (trie)="trier()">Rôle</th>
+        <th style="width:12%" appTri="type" [tri]="tri" (trie)="trier()">Type</th>
+        <th style="width:8%" appTri="niveau" [tri]="tri" (trie)="trier()">Niveau</th>
+        <th style="width:11%" appTri="permissions" [tri]="tri" (trie)="trier()">Permissions</th>
+        <th style="width:10%" appTri="utilisateurs" [tri]="tri" (trie)="trier()">Utilisateurs</th>
+        <th style="width:11%" appTri="creation" [tri]="tri" (trie)="trier()">Créé le</th>
+        <th style="width:14%" appTri="createur" [tri]="tri" (trie)="trier()">Créé par</th>
+        <th style="width:10%">Actions</th>
       </tr>
     </thead>
     <tbody>
@@ -88,6 +89,7 @@
           <span class="ul-count-badge">{{ role.users_count || 0 }}</span>
         </td>
         <td class="ul-date">{{ role.created_at | date:'dd/MM/yyyy' }}</td>
+        <td class="ul-date">{{ createurRole(role) }}</td>
         <td>
           <div class="ul-actions">
             <button type="button" class="ul-act" title="Voir permissions"
@@ -106,7 +108,7 @@
         </td>
       </tr>
       <tr *ngIf="!paginatedRoles.length">
-        <td colspan="7" class="ul-empty">
+        <td colspan="8" class="ul-empty">
           <i class="isax isax-user-tag d-block mb-2" style="font-size:2rem;"></i>
           {{ searchText ? 'Aucun rôle ne correspond à votre recherche' : 'Aucun rôle trouvé' }}
         </td>

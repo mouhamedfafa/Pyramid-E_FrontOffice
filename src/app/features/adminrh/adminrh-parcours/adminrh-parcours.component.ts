@@ -6,13 +6,15 @@ import { FormationService } from '../../../shared/service/formation/formation.se
 import { UserService } from '../../../shared/service/user/user.service';
 import { httpErrorMessage } from '../../../shared/utils/http-error.utils';
 import { HasPermissionDirective } from '../../../directive/has-permission-directive.directive';
+import { TriTableau, OptionTri, nomPersonne } from '../../../shared/components/tri/tri-tableau';
+import { SelectTriComponent } from '../../../shared/components/tri/select-tri.component';
 
 declare var bootstrap: any;
 
 @Component({
   selector: 'app-adminrh-parcours',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, HasPermissionDirective],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, HasPermissionDirective, SelectTriComponent],
   templateUrl: './adminrh-parcours.component.html',
   styleUrls: ['./adminrh-parcours.component.scss']
 })
@@ -25,6 +27,25 @@ export class AdminrhParcoursComponent implements OnInit {
 
   // Données
   parcours: Parcours[] = [];
+
+  // Tri des cartes : « Trier par » (date de création par défaut, la plus récente d'abord)
+  readonly tri = new TriTableau<Parcours>({
+    creation:   p => p.created_at,
+    createur:   p => nomPersonne((p as any).created_by),
+    nom:        p => p.nom,
+    niveau:     p => this.getNiveauLabel(p.niveau),
+    formations: p => p.formations?.length ?? 0,
+    duree:      p => p.duree_estimee,
+    statut:     p => p.actif ? 'Actif' : 'Inactif',
+  }, { cle: 'creation', sens: 'desc' });
+  readonly optionsTri: OptionTri[] = [
+    { cle: 'creation', libelle: 'Date de création' }, { cle: 'createur', libelle: 'Créé par' },
+    { cle: 'nom', libelle: 'Nom' }, { cle: 'niveau', libelle: 'Niveau' },
+    { cle: 'formations', libelle: 'Nombre de formations' }, { cle: 'duree', libelle: 'Durée' }, { cle: 'statut', libelle: 'Statut' },
+  ];
+
+  /** La liste filtrée est triée à l'affichage : rien d'autre à faire après un changement de tri. */
+  trier(): void {}
   selectedParcours: Parcours | null = null;
   formations: any[] = [];
   loadingFormations = false;
@@ -485,7 +506,7 @@ buildParcoursData(): ParcoursRequest {
   // ==================== FILTRES ====================
 
   get filteredParcours(): Parcours[] {
-    return this.parcours.filter(parcours => {
+    return this.tri.appliquer(this.parcours.filter(parcours => {
       const matchesSearch = !this.searchTerm || 
         parcours.nom.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
         parcours.description.toLowerCase().includes(this.searchTerm.toLowerCase());
@@ -497,7 +518,7 @@ buildParcoursData(): ParcoursRequest {
         (this.selectedStatut === 'inactif' && !parcours.actif);
 
       return matchesSearch && matchesNiveau && matchesStatut;
-    });
+    }));
   }
 
   clearFilters(): void {

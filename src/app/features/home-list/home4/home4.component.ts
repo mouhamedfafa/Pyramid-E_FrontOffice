@@ -109,9 +109,9 @@ public routes = routes;
     slide.favourite = !slide.favourite;
   }
   directPath() {
-    this.router.navigate(['/pages/course/course-list']);
+    this.router.navigate([routes.studentMyCourses]);
   }
   onSubmit():void{
-    this.router.navigate([routes.courseList]);
+    this.router.navigate([routes.studentMyCourses]);
     }
 }

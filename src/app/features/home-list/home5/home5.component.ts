@@ -251,7 +251,7 @@ selected = '1';
 // 	}
 //   }
   directPath() {
-	this.router.navigate(['/pages/course/course-list']);
+	this.router.navigate([routes.studentMyCourses]);
   }
   toggleClass(slide: data) {
 	slide.active = !slide.active;
@@ -287,6 +287,6 @@ selected = '1';
 // 	},
 //   };
   onSubmit():void{
-	this.router.navigate([routes.courseList]);
+	this.router.navigate([routes.studentMyCourses]);
   }
 }

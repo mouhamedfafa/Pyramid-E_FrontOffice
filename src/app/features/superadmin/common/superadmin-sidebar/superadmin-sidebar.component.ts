@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { CommonService } from '../../../../shared/service/common/common.service';
 import { routes } from '../../../../shared/service/routes/routes';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { HasPermissionDirective } from '../../../../directive/has-permission-directive.directive';
 import { AuthService } from '../../../../shared/service/authentification/auth.service';
-import { KPI_PLATEFORME, kpiPlateformePermission, kpiPlateformeRoute } from '../../../../core/config/role-routing.config';
+import { KpiRoute } from '../../../../core/config/role-routing.config';
+import { RoleRedirectService } from '../../../../core/services/role-redirect.service';
 import { ManagerService } from '../../../../shared/service/manager/manager.service';
 import { ManagerStatut } from '../../../../shared/models/manager.models';
 
@@ -15,12 +17,11 @@ import { ManagerStatut } from '../../../../shared/models/manager.models';
     styleUrl: './superadmin-sidebar.component.scss',
     imports: [CommonModule, RouterLink, RouterLinkActive, HasPermissionDirective]
 })
-export class SuperadminSidebarComponent implements OnInit {
+export class SuperadminSidebarComponent implements OnInit, OnDestroy {
   public routes = routes;
-  // Dashboards KPI de l'équipe Pyramide LMS : chaque lien n'apparaît qu'avec sa permission
-  public readonly indicateurs = KPI_PLATEFORME.map(k => ({
-    ...k, route: kpiPlateformeRoute(k.slug), permission: kpiPlateformePermission(k.slug),
-  }));
+  // Dashboards KPI du menu : celui du rôle (tous ceux autorisés pour le Super Admin)
+  public dashboards: KpiRoute[] = [];
+  private permissionsSub?: Subscription;
   public base = '';
   public page = '';
   public last = '';
@@ -59,6 +60,7 @@ export class SuperadminSidebarComponent implements OnInit {
     private common: CommonService,
     private auth: AuthService,
     private managerService: ManagerService,
+    private redirectService: RoleRedirectService,
   ) {
     this.common.base.subscribe((base: string) => { this.base = base; });
     this.common.page.subscribe((page: string) => { this.page = page; });
@@ -68,6 +70,12 @@ export class SuperadminSidebarComponent implements OnInit {
   ngOnInit(): void {
     this.currentUser = this.auth.getUser();
     this.managerService.getStatut(true).subscribe(s => this.managerStatut = s);
+    this.permissionsSub = this.auth.permissions$.subscribe(() =>
+      this.dashboards = this.redirectService.dashboardsEspace('/superadmin'));
+  }
+
+  ngOnDestroy(): void {
+    this.permissionsSub?.unsubscribe();
   }
 
   logout(): void {

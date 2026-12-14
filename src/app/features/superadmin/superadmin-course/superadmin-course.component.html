@@ -56,6 +56,7 @@
             (click)="filterByStatus('draft')">
       <i class="isax isax-document"></i>Brouillons
     </button>
+    <app-select-tri [tri]="tri" [options]="optionsTri" (trie)="trier()"></app-select-tri>
     <span class="ac-spacer"></span>
     <select class="ac-select" title="Taille de page" [(ngModel)]="pageSize" (change)="PageSize()">
       <option value="5">5 / page</option>
@@ -82,14 +83,14 @@
       <thead>
         <tr>
           <th style="width:136px;">Formation</th>
-          <th>Titre</th>
-          <th style="width:110px;">Catégorie</th>
-          <th style="width:150px;">Formateur</th>
-          <th style="width:130px;">Entreprise</th>
-          <th style="width:80px;text-align:center;">Participants</th>
-          <th style="width:90px;text-align:center;">Coût</th>
-          <th style="width:72px;text-align:center;">Durée</th>
-          <th style="width:88px;text-align:center;">Statut</th>
+          <th appTri="titre" [tri]="tri" (trie)="trier()">Titre</th>
+          <th style="width:110px;" appTri="categorie" [tri]="tri" (trie)="trier()">Catégorie</th>
+          <th style="width:150px;" appTri="formateur" [tri]="tri" (trie)="trier()">Formateur</th>
+          <th style="width:130px;" appTri="entreprise" [tri]="tri" (trie)="trier()">Entreprise</th>
+          <th style="width:80px;text-align:center;" appTri="participants" [tri]="tri" (trie)="trier()">Participants</th>
+          <th style="width:90px;text-align:center;" appTri="cout" [tri]="tri" (trie)="trier()">Coût</th>
+          <th style="width:72px;text-align:center;" appTri="duree" [tri]="tri" (trie)="trier()">Durée</th>
+          <th style="width:88px;text-align:center;" appTri="statut" [tri]="tri" (trie)="trier()">Statut</th>
           <th style="width:80px;"></th>
         </tr>
       </thead>

@@ -44,11 +44,12 @@
   <table class="ul-table" *ngIf="!loading">
     <thead>
       <tr>
-        <th style="width:32%">Rôle</th>
-        <th style="width:14%">Type</th>
-        <th style="width:10%">Niveau</th>
-        <th style="width:12%">Permissions</th>
-        <th style="width:10%">Utilisateurs</th>
+        <th style="width:28%" appTri="nom" [tri]="tri" (trie)="trier()">Rôle</th>
+        <th style="width:13%" appTri="type" [tri]="tri" (trie)="trier()">Type</th>
+        <th style="width:9%" appTri="niveau" [tri]="tri" (trie)="trier()">Niveau</th>
+        <th style="width:12%" appTri="permissions" [tri]="tri" (trie)="trier()">Permissions</th>
+        <th style="width:10%" appTri="utilisateurs" [tri]="tri" (trie)="trier()">Utilisateurs</th>
+        <th style="width:15%" appTri="createur" [tri]="tri" (trie)="trier()">Créé par</th>
         <th style="width:9%">Actions</th>
       </tr>
     </thead>
@@ -89,6 +90,7 @@
         <td>
           <span class="ul-count-badge">{{ role.users_count || 0 }}</span>
         </td>
+        <td class="ul-date">{{ createurRole(role) }}</td>
         <td>
           <div class="ul-actions">
             <button type="button" class="ul-act" title="Voir permissions"

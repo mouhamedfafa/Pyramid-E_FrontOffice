@@ -12,6 +12,8 @@ import { SondageService } from '../../../../shared/service/sondage/sondage.servi
 import { routes } from '../../../../shared/service/routes/routes';
 import { InstructorThemeService, InstructorTheme } from '../instructor-theme.service';
 import { HasPermissionDirective } from '../../../../directive/has-permission-directive.directive';
+import { RoleRedirectService } from '../../../../core/services/role-redirect.service';
+import { KpiRoute } from '../../../../core/config/role-routing.config';
 
 interface ProgressBar { name: string; pct: number; }
 
@@ -25,6 +27,11 @@ export class InstructorSidebarComponent implements OnInit, OnDestroy {
   public routes = routes;
   managerStatut: ManagerStatut | null = null;
   private managerSub?: Subscription;
+  private permissionsSub?: Subscription;
+  // Dashboards KPI du menu de l'espace formateur : celui du rôle (tous ceux autorisés pour le Super Admin)
+  dashboards: KpiRoute[] = [];
+  // Import de données : formations, et/ou catalogues, parcours et sessions (mêmes droits que la route)
+  peutImporter = false;
   public base = '';
   public page = '';
   public last = '';
@@ -54,6 +61,7 @@ export class InstructorSidebarComponent implements OnInit, OnDestroy {
     private sondageService: SondageService,
     private themeService: InstructorThemeService,
     private managerService: ManagerService,
+    private redirectService: RoleRedirectService,
   ) {
     this.common.base.subscribe((v: string) => this.base = v);
     this.common.page.subscribe((v: string) => this.page = v);
@@ -72,6 +80,10 @@ export class InstructorSidebarComponent implements OnInit, OnDestroy {
     this.loadSessionsAVenir();
     this.managerSub = this.managerService.statut$.subscribe(s => this.managerStatut = s);
     this.managerService.getStatut(true).subscribe();
+    this.permissionsSub = this.authService.permissions$.subscribe(() => {
+      this.dashboards = this.redirectService.dashboardsEspace('/instructor');
+      this.peutImporter = this.authService.hasAnyPermission(['importer formations', 'importer catalogues parcours sessions']);
+    });
     this.sondageService.getMesSondagesRecus().subscribe({
       next: (res: any) => { this.sondagesRecusCount = res?.total ?? (res?.sondages?.length ?? 0); },
       error: () => {}
@@ -80,6 +92,7 @@ export class InstructorSidebarComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.managerSub?.unsubscribe();
+    this.permissionsSub?.unsubscribe();
   }
 
   private loadStats(): void {

@@ -17,11 +17,13 @@ import { AdminrhRoleComponent } from '../adminrh-role/adminrh-role.component';
 import { SelecteurRoleComponent } from '../../../shared/components/selecteur-role/selecteur-role.component';
 import { pageSelection } from '../../../shared/models/model';
 import { ImportUtilisateursExistantsComponent } from '../../../shared/components/import-utilisateurs-existants/import-utilisateurs-existants.component';
+import { TriTableau } from '../../../shared/components/tri/tri-tableau';
+import { ThTriComponent } from '../../../shared/components/tri/th-tri.component';
 
 @Component({
   selector: 'app-user-list',
   standalone: true,
-  imports: [RouterLink, FormsModule, CommonModule, CustomPaginationComponent, UserAddComponent, AdminrhRoleComponent, HasPermissionDirective, SelecteurRoleComponent, ImportUtilisateursExistantsComponent],
+  imports: [RouterLink, FormsModule, CommonModule, CustomPaginationComponent, UserAddComponent, AdminrhRoleComponent, HasPermissionDirective, SelecteurRoleComponent, ImportUtilisateursExistantsComponent, ThTriComponent],
   templateUrl: './user-list.component.html',
   styleUrls: ['./user-list.component.scss']
 })
@@ -31,7 +33,8 @@ export class UserListComponent implements OnInit {
   activeTab: 'users' | 'roles' | 'matrix' = 'users';
 
   // ── Pagination ───────────────────────────────
-  pageSize       = 10;
+  readonly taillesPage = [50, 100, 200];
+  pageSize       = 50;
   tableData:     User[] = [];
   tableDataCopy: User[] = [];
   actualData:    User[] = [];
@@ -40,6 +43,17 @@ export class UserListComponent implements OnInit {
   limit          = this.pageSize;
   totalData      = 0;
   pageSelection: pageSelection[] = [];
+
+  // ── Tri (en-têtes de colonnes) ───────────────
+  readonly tri = new TriTableau<User>({
+    matricule:   u => u.matricule,
+    utilisateur: u => this.getDisplayName(u),
+    direction:   u => (u as any).direction_obj?.nom ?? u.direction,
+    manager:     u => u.manager ? this.getDisplayName(u.manager as unknown as User) : null,
+    role:        u => this.getRoleName(u),
+    statut:      u => this.isLocked(u) ? 'Verrouillé' : (u.statut === 1 ? 'Actif' : 'Inactif'),
+    activite:    u => u.updated_at,
+  });
 
   // ── Filtres ──────────────────────────────────
   searchDataValue      = '';
@@ -318,11 +332,23 @@ export class UserListComponent implements OnInit {
       }
     }
 
-    this.actualData  = data;
+    this.actualData  = this.tri.appliquer(data);
     this.totalData   = data.length;
     this.currentPage = 1;
     this.calculateTotalPages(this.totalData, this.pageSize);
     this.getTableData({ skip: 0, limit: this.pageSize });
+  }
+
+  /** Clic sur un en-tête : la liste filtrée est retriée, retour en page 1. */
+  trier(): void {
+    this.actualData = this.tri.appliquer(this.actualData);
+    this.onPageChange(1);
+  }
+
+  changerTaillePage(taille: number): void {
+    this.pageSize = taille;
+    this.calculateTotalPages(this.totalData, taille);
+    this.onPageChange(1);
   }
 
   // ════════════════════════════════════════════

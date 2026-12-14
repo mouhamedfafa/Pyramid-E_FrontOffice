@@ -145,10 +145,10 @@
           </div>
         </div>
 
-        <!-- Contenu du cours -->
+        <!-- Contenu de la formation -->
         <div class="cd-card">
           <div class="cd-card-head">
-            <h2 class="cd-card-title">Contenu du cours</h2>
+            <h2 class="cd-card-title">Contenu de la formation</h2>
             <span class="cd-card-sub">{{ formation.modules?.length || 0 }} modules · {{ formation.duree_totale || 0 }}h</span>
           </div>
           <div class="cd-card-body" style="padding-top:12px; padding-bottom:0;">
@@ -172,7 +172,7 @@
                     <div>
                       <div class="cd-acc-head__title">{{ module.titre }}</div>
                       <div class="cd-acc-head__meta">
-                        {{ module.sections?.length || 0 }} leçon{{ (module.sections?.length || 0) !== 1 ? 's' : '' }}
+                        {{ module.sections?.length || 0 }} section{{ (module.sections?.length || 0) !== 1 ? 's' : '' }}
                         <span *ngIf="module.duree_estimee"> · {{ module.duree_estimee }}min</span>
                       </div>
                     </div>
@@ -329,9 +329,9 @@
           </div>
         </div>
 
-        <!-- Ce cours comprend -->
+        <!-- Cette formation comprend -->
         <div class="cd-card">
-          <div class="cd-card-head"><h2 class="cd-card-title">Ce cours comprend</h2></div>
+          <div class="cd-card-head"><h2 class="cd-card-title">Cette formation comprend</h2></div>
           <div class="cd-card-body">
             <ul class="cd-includes">
               <li><i class="isax isax-play-circle"></i> {{ formation.duree_totale || 0 }}h de contenu vidéo</li>

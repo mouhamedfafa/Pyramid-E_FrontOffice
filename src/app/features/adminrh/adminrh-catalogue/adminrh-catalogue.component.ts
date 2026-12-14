@@ -7,13 +7,15 @@ import { FormationService } from '../../../shared/service/formation/formation.se
 import { UserService } from '../../../shared/service/user/user.service';
 import { httpErrorMessage } from '../../../shared/utils/http-error.utils';
 import { HasPermissionDirective } from '../../../directive/has-permission-directive.directive';
+import { TriTableau, OptionTri, nomPersonne } from '../../../shared/components/tri/tri-tableau';
+import { SelectTriComponent } from '../../../shared/components/tri/select-tri.component';
 
 declare var bootstrap: any;
 
 @Component({
   selector: 'app-adminrh-catalogue',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, HasPermissionDirective],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, HasPermissionDirective, SelectTriComponent],
   templateUrl: './adminrh-catalogue.component.html',
   styleUrls: ['./adminrh-catalogue.component.scss']
 })
@@ -26,6 +28,25 @@ export class AdminrhCatalogueComponent implements OnInit {
 
   // Données
   catalogues: Catalogue[] = [];
+
+  // Tri des cartes : « Trier par » (date de création par défaut, la plus récente d'abord)
+  readonly tri = new TriTableau<Catalogue>({
+    creation:   c => c.created_at,
+    createur:   c => nomPersonne((c as any).created_by) ?? nomPersonne((c as any).createdBy),
+    titre:      c => c.titre,
+    type:       c => c.type,
+    formations: c => c.nombre_formations,
+    duree:      c => c.duree_totale,
+    statut:     c => c.est_publie ? 'Publié' : 'Brouillon',
+  }, { cle: 'creation', sens: 'desc' });
+  readonly optionsTri: OptionTri[] = [
+    { cle: 'creation', libelle: 'Date de création' }, { cle: 'createur', libelle: 'Créé par' },
+    { cle: 'titre', libelle: 'Titre' }, { cle: 'type', libelle: 'Type' }, { cle: 'formations', libelle: 'Nombre de formations' },
+    { cle: 'duree', libelle: 'Durée' }, { cle: 'statut', libelle: 'Statut' },
+  ];
+
+  /** La liste filtrée est triée à l'affichage : rien d'autre à faire après un changement de tri. */
+  trier(): void {}
   selectedCatalogue: Catalogue | null = null;
 
   // Données formations
@@ -428,7 +449,7 @@ export class AdminrhCatalogueComponent implements OnInit {
   // ==================== FILTRES ====================
 
   get filteredCatalogues(): Catalogue[] {
-    return this.catalogues.filter(catalogue => {
+    return this.tri.appliquer(this.catalogues.filter(catalogue => {
       const matchesSearch = !this.searchTerm || 
         catalogue.titre.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
         catalogue.description.toLowerCase().includes(this.searchTerm.toLowerCase());
@@ -440,7 +461,7 @@ export class AdminrhCatalogueComponent implements OnInit {
         (this.selectedStatus === 'inactive' && !catalogue.est_publie);
 
       return matchesSearch && matchesType && matchesStatus;
-    });
+    }));
   }
 
   clearFilters(): void {

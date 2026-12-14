@@ -8,6 +8,8 @@ import { AuthService } from '../../../shared/service/authentification/auth.servi
 import { RoleService } from '../../../shared/service/role/role.service';
 import { PermissionService } from '../../../shared/service/permission/permission.service';
 import { routes } from '../../../shared/service/routes/routes';
+import { TriTableau, nomPersonne } from '../../../shared/components/tri/tri-tableau';
+import { ThTriComponent } from '../../../shared/components/tri/th-tri.component';
 
 // Permissions réservées au Superadmin — invisibles dans le modal de création de rôle pour l'AdminRH
 const SUPERADMIN_ONLY_PERMISSIONS = [
@@ -26,7 +28,7 @@ const SUPERADMIN_DELETE_KEYWORDS = ['supprimer'];
   templateUrl: './adminrh-role.component.html',
   styleUrls: ['./adminrh-role.component.scss'],
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule, FormsModule]
+  imports: [CommonModule, ReactiveFormsModule, RouterModule, FormsModule, ThTriComponent]
 })
 export class AdminrhRoleComponent implements OnInit {
   public routes = routes;
@@ -94,6 +96,16 @@ export class AdminrhRoleComponent implements OnInit {
   creatorPermissionNames: string[] = [];  // permissions Spatie du rôle courant
   filteredRoles: Role[] = [];
   paginatedRoles: Role[] = [];
+
+  // Tri des colonnes ; sans tri choisi, ordre hiérarchique
+  readonly tri = new TriTableau<Role>({
+    nom:          r => r.name,
+    type:         r => this.getRoleTypeLabel(r),
+    niveau:       r => (r as any).role_level,
+    permissions:  r => this.getPermissionsCount(r),
+    utilisateurs: r => (r as any).users_count ?? 0,
+    createur:     r => nomPersonne((r as any).created_by),
+  });
   
   // ============= FORMULAIRE ET MODALS =============
   roleForm!: FormGroup;
@@ -416,9 +428,19 @@ export class AdminrhRoleComponent implements OnInit {
     // Calcul des éléments paginés
     const startIndex = (this.currentPage - 1) * this.itemsPerPage;
     const endIndex = startIndex + this.itemsPerPage;
-    this.paginatedRoles = this.filteredRoles.slice(startIndex, endIndex);
+    this.paginatedRoles = this.tri.appliquer(this.filteredRoles).slice(startIndex, endIndex);
     
     console.log(`📊 Pagination: Page ${this.currentPage}/${this.totalPages}, ${this.paginatedRoles.length} rôles affichés`);
+  }
+
+  /** Créé par : nom du créateur ; rôle système ou créé avant le suivi : « Système » ou « — ». */
+  createurRole(role: Role): string {
+    return nomPersonne((role as any).created_by) ?? ((role as any).is_system ? 'Système' : '—');
+  }
+
+  trier(): void {
+    this.currentPage = 1;
+    this.updatePagination();
   }
 
   onPageChange(page: number): void {

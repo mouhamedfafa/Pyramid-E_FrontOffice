@@ -23,6 +23,8 @@
       <option value="hybride">Hybride</option>
     </select>
 
+    <app-select-tri [tri]="tri" [options]="optionsTri" (trie)="trier()"></app-select-tri>
+
     <div class="ss-view-group">
       <button type="button" class="ss-view-toggle" [class.active]="viewMode === 'list'"
               (click)="viewMode = 'list'" title="Vue liste">
@@ -121,12 +123,12 @@
     <table class="ss-table">
       <thead>
         <tr>
-          <th>Session</th>
-          <th>Date</th>
-          <th>Modalité</th>
-          <th>Statut</th>
-          <th>Places</th>
-          <th>Formateur</th>
+          <th appTri="session" [tri]="tri" (trie)="trier()">Session</th>
+          <th appTri="date" [tri]="tri" (trie)="trier()">Date</th>
+          <th appTri="modalite" [tri]="tri" (trie)="trier()">Modalité</th>
+          <th appTri="statut" [tri]="tri" (trie)="trier()">Statut</th>
+          <th appTri="places" [tri]="tri" (trie)="trier()">Places</th>
+          <th appTri="formateur" [tri]="tri" (trie)="trier()">Formateur</th>
           <th>Zoom</th>
           <th>Actions</th>
         </tr>

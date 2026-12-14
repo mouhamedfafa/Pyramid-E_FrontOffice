@@ -9,11 +9,14 @@ import { HasPermissionDirective } from '../../../directive/has-permission-direct
 import { FormationService } from '../../../shared/service/formation/formation.service';
 import { UserService } from '../../../shared/service/user/user.service';
 import { ZoomMeetingService, ZoomMeeting } from '../../../shared/zoom/zoom-meeting.service';
+import { TriTableau, OptionTri, nomPersonne } from '../../../shared/components/tri/tri-tableau';
+import { ThTriComponent } from '../../../shared/components/tri/th-tri.component';
+import { SelectTriComponent } from '../../../shared/components/tri/select-tri.component';
 
 @Component({
   selector: 'app-adminrh-session',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink, HasPermissionDirective],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink, HasPermissionDirective, ThTriComponent, SelectTriComponent],
   templateUrl: './adminrh-session.component.html',
   styleUrls: ['./adminrh-session.component.scss']
 })
@@ -22,6 +25,23 @@ export class AdminrhSessionComponent implements OnInit {
   // ── List state ────────────────────────────────
   allSessions: SessionFormation[] = [];
   sessions: SessionFormation[] = [];
+
+  // Tri : en-têtes de colonnes et « Trier par » (date de création, organisateur…)
+  readonly tri = new TriTableau<SessionFormation>({
+    creation:  s => s.created_at,
+    createur:  s => nomPersonne((s as any).organisateur) ?? nomPersonne((s as any).created_by),
+    session:   s => s.titre || s.formation?.titre,
+    date:      s => s.date_debut,
+    modalite:  s => s.type,
+    statut:    s => this.statutLabel(this.resolvedStatut(s)),
+    places:    s => s.nombre_inscrits ?? 0,
+    formateur: s => nomPersonne(s.formateur),
+  }, { cle: 'creation', sens: 'desc' });
+  readonly optionsTri: OptionTri[] = [
+    { cle: 'creation', libelle: 'Date de création' }, { cle: 'createur', libelle: 'Créé par' },
+    { cle: 'session', libelle: 'Session' }, { cle: 'date', libelle: 'Date de la session' }, { cle: 'modalite', libelle: 'Modalité' },
+    { cle: 'statut', libelle: 'Statut' }, { cle: 'places', libelle: 'Places' }, { cle: 'formateur', libelle: 'Formateur' },
+  ];
   loading = false;
   error = '';
   successMessage = '';
@@ -346,7 +366,12 @@ export class AdminrhSessionComponent implements OnInit {
     }
     if (this.filterStatut) d = d.filter(s => s.statut === this.filterStatut);
     if (this.filterType)   d = d.filter(s => s.type === this.filterType);
-    this.sessions = d;
+    this.sessions = this.tri.appliquer(d);
+    this.currentPage = 1;
+  }
+
+  trier(): void {
+    this.sessions = this.tri.appliquer(this.sessions);
     this.currentPage = 1;
   }
 

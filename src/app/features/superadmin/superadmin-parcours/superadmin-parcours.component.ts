@@ -9,11 +9,14 @@ import { ClientCompanyService } from '../../../shared/service/client/client-comp
 import { Company } from '../../../shared/models/client-company.models';
 import { CustomPaginationComponent } from '../../../shared/service/custom-pagination/custom-pagination.component';
 import { routes } from '../../../shared/service/routes/routes';
+import { TriTableau, OptionTri, nomPersonne } from '../../../shared/components/tri/tri-tableau';
+import { ThTriComponent } from '../../../shared/components/tri/th-tri.component';
+import { SelectTriComponent } from '../../../shared/components/tri/select-tri.component';
 
 @Component({
   selector: 'app-superadmin-parcours',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, CustomPaginationComponent],
+  imports: [CommonModule, FormsModule, RouterModule, CustomPaginationComponent, ThTriComponent, SelectTriComponent],
   templateUrl: './superadmin-parcours.component.html',
   styleUrls: ['./superadmin-parcours.component.scss']
 })
@@ -22,6 +25,26 @@ export class SuperadminParcoursComponent implements OnInit {
 
   allParcours: Parcours[] = [];
   parcours: Parcours[] = [];
+
+  // Tri : en-têtes de colonnes et « Trier par » (date de création…)
+  readonly tri = new TriTableau<Parcours>({
+    creation:   p => p.created_at,
+    createur:   p => nomPersonne((p as any).created_by),
+    nom:        p => p.nom,
+    entreprise: p => this.getCompanyName(p.entreprise_id),
+    niveau:     p => p.niveau,
+    formations: p => p.formations?.length ?? 0,
+    employes:   p => (p as any).users?.length ?? 0,
+    duree:      p => p.duree_estimee,
+    cout:       p => parseFloat(String(p.prix ?? '')),
+    statut:     p => p.actif ? 'Actif' : 'Inactif',
+  }, { cle: 'creation', sens: 'desc' });
+  readonly optionsTri: OptionTri[] = [
+    { cle: 'creation', libelle: 'Date de création' }, { cle: 'createur', libelle: 'Créé par' },
+    { cle: 'nom', libelle: 'Nom' }, { cle: 'entreprise', libelle: 'Entreprise' },
+    { cle: 'niveau', libelle: 'Niveau' }, { cle: 'formations', libelle: 'Formations' }, { cle: 'employes', libelle: 'Employés' },
+    { cle: 'duree', libelle: 'Durée' }, { cle: 'cout', libelle: 'Coût' }, { cle: 'statut', libelle: 'Statut' },
+  ];
   companies: Company[] = [];
 
   loading = false;
@@ -118,12 +141,18 @@ export class SuperadminParcoursComponent implements OnInit {
       data = data.filter(p => !p.actif);
     }
 
+    data = this.tri.appliquer(data);
     this.totalData = data.length;
     const start = (this.currentPage - 1) * this.pageSize;
     this.parcours = data.slice(start, start + this.pageSize);
   }
 
   onSearch(): void {
+    this.currentPage = 1;
+    this.applyFilters();
+  }
+
+  trier(): void {
     this.currentPage = 1;
     this.applyFilters();
   }

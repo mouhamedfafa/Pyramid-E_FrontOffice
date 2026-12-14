@@ -2,7 +2,7 @@
 <div class="db-header">
   <div class="db-header__info">
     <div class="db-header__title">Tableau de bord — {{ displayName }}</div>
-    <div class="db-header__sub">Vos indicateurs pédagogiques en temps réel</div>
+    <div class="db-header__sub">Vos indicateurs de formation en temps réel</div>
   </div>
   <a [routerLink]="routes.instructorStatements" class="db-btn db-btn--blue">
     <i class="isax isax-receipt-item"></i> Voir les rapports
@@ -93,11 +93,11 @@
   <!-- ── MÉTRIQUES DÉTAILLÉES ───────────────────────────────────── -->
   <div class="db-metrics-row">
 
-    <!-- Indicateurs pédagogiques -->
+    <!-- Indicateurs de formation -->
     <div class="db-card">
       <div class="db-card__head">
         <i class="isax isax-chart-square"></i>
-        <span class="db-card__title">Indicateurs pédagogiques</span>
+        <span class="db-card__title">Indicateurs de formation</span>
       </div>
       <div class="db-metric-list">
 
@@ -113,7 +113,7 @@
         </div>
 
         <div class="db-metric-item">
-          <span class="db-metric-lbl">Taux complétion cours</span>
+          <span class="db-metric-lbl">Taux de complétion des formations</span>
           <div class="db-metric-bar-wrap">
             <div class="db-metric-bar">
               <div class="db-metric-fill"

@@ -5,11 +5,11 @@
   <div class="ul-topbar">
     <i class="isax isax-people ul-topbar__icon"></i>
     <h1 class="ul-topbar__title">Utilisateurs & rôles</h1>
-    <span class="ul-topbar__stats">
-      {{ totalData }} utilisateur{{ totalData > 1 ? 's' : '' }}
-      · {{ rolesCount }} rôle{{ rolesCount > 1 ? 's' : '' }}
-      · {{ entreprisesCount }} entreprise{{ entreprisesCount > 1 ? 's' : '' }}
-    </span>
+    <div class="ul-topbar__stats">
+      <span class="ul-stat ul-stat--users"><b>{{ totalData }}</b> utilisateur{{ totalData > 1 ? 's' : '' }}</span>
+      <span class="ul-stat ul-stat--roles"><b>{{ rolesCount }}</b> rôle{{ rolesCount > 1 ? 's' : '' }}</span>
+      <span class="ul-stat ul-stat--ent"><b>{{ entreprisesCount }}</b> entreprise{{ entreprisesCount > 1 ? 's' : '' }}</span>
+    </div>
     <a *ngIf="entrepriseId" routerLink="/superadmin/superadmin-companymanagement"
        class="ul-back"><i class="isax isax-arrow-left-2 me-1"></i>Retour aux entreprises</a>
   </div>
@@ -120,6 +120,21 @@
       <i class="isax isax-warning-2"></i> {{ error }}
     </div>
 
+    <!-- Nombre d'utilisateurs et éléments par page -->
+    <div class="ul-listbar" *ngIf="!loading">
+      <span class="ul-listbar__info">
+        <b>{{ totalData }}</b> utilisateur{{ totalData > 1 ? 's' : '' }}
+        <ng-container *ngIf="totalData"> · {{ skip + 1 }}–{{ skip + tableData.length }} affichés</ng-container>
+      </span>
+      <label class="ul-listbar__size">
+        Afficher
+        <select [ngModel]="pageSize" (ngModelChange)="changerTaillePage($event)" [ngModelOptions]="{standalone: true}">
+          <option *ngFor="let n of taillesPage" [ngValue]="n">{{ n }}</option>
+        </select>
+        par page
+      </label>
+    </div>
+
     <!-- Skeleton loading -->
     <div *ngIf="loading" class="ul-skeletons">
       <div *ngFor="let i of [1,2,3,4,5]" class="ul-skeleton-row"></div>
@@ -129,11 +144,11 @@
     <table class="ul-table" *ngIf="!loading">
       <thead>
         <tr>
-          <th style="width:28%">Utilisateur</th>
-          <th style="width:16%">Rôle</th>
-          <th style="width:16%">Entreprise</th>
-          <th style="width:12%">Statut</th>
-          <th style="width:14%">Dernière activité</th>
+          <th style="width:28%" appTri="utilisateur" [tri]="tri" (trie)="trier()">Utilisateur</th>
+          <th style="width:16%" appTri="role" [tri]="tri" (trie)="trier()">Rôle</th>
+          <th style="width:16%" appTri="entreprise" [tri]="tri" (trie)="trier()">Entreprise</th>
+          <th style="width:12%" appTri="statut" [tri]="tri" (trie)="trier()">Statut</th>
+          <th style="width:14%" appTri="activite" [tri]="tri" (trie)="trier()">Dernière activité</th>
           <th style="width:14%">Actions</th>
         </tr>
       </thead>

@@ -331,7 +331,7 @@
           }
           @if (espaceRh && resultat.compteurs.catalogues) { <a class="btn" [routerLink]="routes.adminrhCatalogue">Voir les catalogues</a> }
           @if (espaceRh && resultat.compteurs.parcours) { <a class="btn" [routerLink]="routes.adminrhParcours">Voir les parcours</a> }
-          @if (espaceRh && resultat.compteurs.sessions) { <a class="btn" [routerLink]="routes.adminrhSession">Voir les sessions</a> }
+          @if (resultat.compteurs.sessions) { <a class="btn" [routerLink]="lienSessions">Voir les sessions</a> }
           <span class="sp"></span>
           <button class="btn" (click)="recommencer()">Nouvel import</button>
         </div>

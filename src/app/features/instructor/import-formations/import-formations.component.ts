@@ -42,7 +42,8 @@ const NOMS_FICHIER: Record<ModeleImport, string> = {
 };
 
 /**
- * Import Excel : Fichier → Contrôle → Confirmation → Résultat.
+ * Import de données : Fichier → Contrôle → Confirmation → Résultat.
+ * Même écran dans l'espace Admin RH (/adminrh/adminrh-import) et dans l'espace Formateur (/instructor/import-formations).
  * Selon les droits : fichier 1 (formations), fichier 2 (catalogues, parcours, sessions), ou au choix
  * option 1 « fichier unique » / option 2 « deux fichiers ». Le modèle déposé est reconnu par le serveur.
  */
@@ -103,14 +104,12 @@ export class ImportFormationsComponent implements OnInit {
 
   // ── Étape 1 : choix et modèles ──
 
-  /** Les deux options ne sont proposées qu'à qui peut importer catalogues, parcours et sessions. */
+  /** Choix « fichier unique / deux fichiers » : proposé à tout profil autorisé à importer (le serveur ouvre les trois modèles). */
   get choixVisible(): boolean {
     return !!this.options?.organisation;
   }
 
-  get titre(): string {
-    return this.options?.organisation ? 'Import Excel' : 'Importer des formations';
-  }
+  readonly titre = 'Import de données';
 
   get sousTitre(): string {
     const o = this.options;
@@ -323,6 +322,10 @@ export class ImportFormationsComponent implements OnInit {
 
   get lienFormations(): string {
     return this.espaceRh ? routes.adminrhCourse : routes.instructorCourseGrid;
+  }
+
+  get lienSessions(): string {
+    return this.espaceRh ? routes.adminrhSession : routes.instructorSession;
   }
 
   exporterCorrespondance(): void {

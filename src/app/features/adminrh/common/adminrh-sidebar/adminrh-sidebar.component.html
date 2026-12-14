@@ -69,22 +69,13 @@
         <i class="isax isax-grid-3"></i>
         <span class="sb-item-label">Tableau de bord</span>
       </a> -->
-      <a *appHasPermission="'voir dashboard direction'" [routerLink]="routes.dashboardDirection" routerLinkActive="active" class="sb-item">
-        <i class="isax isax-building"></i>
-        <span class="sb-item-label">Dashboard Direction</span>
-      </a>
-      <a *appHasPermission="'voir dashboard admin-rh'" [routerLink]="routes.dashboardAdminRh" routerLinkActive="active" class="sb-item">
-        <i class="isax isax-chart-2"></i>
-        <span class="sb-item-label">Dashboard</span>
-      </a>
-      <a *appHasPermission="'voir dashboard responsable-rh'" [routerLink]="routes.dashboardResponsableRh" routerLinkActive="active" class="sb-item">
-        <i class="isax isax-chart-2"></i>
-        <span class="sb-item-label">Dashboard</span>
-      </a>
-      <a *appHasPermission="'voir dashboard dsi'" [routerLink]="routes.dashboardDsi" routerLinkActive="active" class="sb-item">
-        <i class="isax isax-monitor"></i>
-        <span class="sb-item-label">Dashboard DSI</span>
-      </a>
+      <!-- Le dashboard du rôle (Direction, Admin RH, Responsable RH, DSI…) ; le Super Admin voit tous ceux auxquels il a droit -->
+      @for (k of dashboards; track k.route) {
+        <a [routerLink]="k.route" routerLinkActive="active" class="sb-item">
+          <i class="isax" [ngClass]="k.icon"></i>
+          <span class="sb-item-label">{{ dashboards.length > 1 ? k.titre : k.label }}</span>
+        </a>
+      }
     </div>
 
     <div class="sb-divider"></div>
@@ -148,11 +139,10 @@
         <span *ngIf="sessionsAVenirCount > 0" class="sb-badge sb-badge--amber">{{ sessionsAVenirCount }} à venir</span>
       </a>
 
-      <!-- Import Excel : catalogues, parcours et sessions (et formations selon les droits) -->
-      <a *appHasPermission="'importer catalogues parcours sessions'"
-         [routerLink]="routes.adminrhImport" routerLinkActive="active" class="sb-item">
+      <!-- Import de données : formations, catalogues, parcours et sessions (même écran que dans l'espace Formateur) -->
+      <a *ngIf="peutImporter" [routerLink]="routes.adminrhImport" routerLinkActive="active" class="sb-item">
         <i class="isax isax-document-upload"></i>
-        <span class="sb-item-label">Import Excel</span>
+        <span class="sb-item-label">Import de données</span>
       </a>
 
       <!-- Demandes avec sous-items -->

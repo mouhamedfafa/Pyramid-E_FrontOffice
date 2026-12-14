@@ -6,16 +6,38 @@ import { HttpClient } from '@angular/common/http';
 import { CertificatService, Certificat } from '../../../shared/service/certificat/certificat.service';
 import { httpErrorMessage } from '../../../shared/utils/http-error.utils';
 import { environment } from '../../../../environments/environment';
+import { TriTableau, OptionTri, nomPersonne } from '../../../shared/components/tri/tri-tableau';
+import { ThTriComponent } from '../../../shared/components/tri/th-tri.component';
+import { SelectTriComponent } from '../../../shared/components/tri/select-tri.component';
 
 @Component({
   selector: 'app-superadmin-certificate',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ThTriComponent, SelectTriComponent],
   templateUrl: './superadmin-certificate.component.html',
   styleUrl: './superadmin-certificate.component.scss'
 })
 export class SuperadminCertificateComponent implements OnInit {
   certificates: Certificat[] = [];
   filteredCertificates: Certificat[] = [];
+
+  // Tri : en-têtes de colonnes et « Trier par »
+  readonly tri = new TriTableau<Certificat>({
+    delivrance: c => c.date_delivrance,
+    // Créé par : utilisateur qui a délivré le certificat ; délivré automatiquement = sans créateur (en fin de liste)
+    createur:   c => nomPersonne((c as any).created_by),
+    employe:    c => nomPersonne(c.employe),
+    formation:  c => c.formation?.titre,
+    entreprise: c => c.entreprise?.nom,
+    score:      c => c.score_final,
+    expiration: c => c.date_expiration,
+    statut:     c => c.statut,
+  }, { cle: 'delivrance', sens: 'desc' });
+  readonly optionsTri: OptionTri[] = [
+    { cle: 'delivrance', libelle: 'Date de délivrance' }, { cle: 'createur', libelle: 'Créé par' },
+    { cle: 'employe', libelle: 'Employé' },
+    { cle: 'formation', libelle: 'Formation' }, { cle: 'entreprise', libelle: 'Entreprise' }, { cle: 'score', libelle: 'Score' },
+    { cle: 'expiration', libelle: 'Expiration' }, { cle: 'statut', libelle: 'Statut' },
+  ];
   loading = false;
   error = '';
   selectedCertificate: Certificat | null = null;
@@ -53,6 +75,12 @@ export class SuperadminCertificateComponent implements OnInit {
       const matchEnt = !this.selectedEntreprise || c.entreprise_id.toString() === this.selectedEntreprise;
       return matchSearch && matchStatus && matchEnt;
     });
+    this.filteredCertificates = this.tri.appliquer(this.filteredCertificates);
+    this.currentPage = 1;
+  }
+
+  trier(): void {
+    this.filteredCertificates = this.tri.appliquer(this.filteredCertificates);
     this.currentPage = 1;
   }
 

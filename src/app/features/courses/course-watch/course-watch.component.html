@@ -9,7 +9,7 @@
   <div class="cw-error__icon"><i class="isax isax-warning-2"></i></div>
   <h3>Impossible de charger la formation</h3>
   <p>{{ error }}</p>
-  <a [routerLink]="routes.courseList" class="cw-btn cw-btn--outline mt-3">Retour aux formations</a>
+  <a [routerLink]="routes.studentMyCourses" class="cw-btn cw-btn--outline mt-3">Retour aux formations</a>
 </div>
 
 <!-- PLAYER -->
@@ -230,9 +230,9 @@
             <button class="cw-btn cw-btn--outline cw-formateur-card__btn">Voir le profil</button>
           </div>
 
-          <!-- À propos de cette leçon -->
+          <!-- À propos de cette section -->
           <div class="cw-about-section" *ngIf="activeSection.description || activeSection.contenu || activeModule?.description">
-            <h3 class="cw-about-section__title">À propos de cette leçon</h3>
+            <h3 class="cw-about-section__title">À propos de cette section</h3>
             <div class="cw-about-section__body" [innerHTML]="activeSection.description || activeSection.contenu || activeModule?.description"></div>
           </div>
 
@@ -257,9 +257,9 @@
             </div>
           </div>
 
-          <!-- Objectifs pédagogiques de la formation -->
+          <!-- Objectifs de la formation -->
           <div class="cw-about-section" *ngIf="formation.objectifs_pedagogiques">
-            <h3 class="cw-about-section__title">Objectifs pédagogiques</h3>
+            <h3 class="cw-about-section__title">Objectifs</h3>
             <ul class="cw-objectives-list">
               <li *ngFor="let obj of getObjectifsList(formation.objectifs_pedagogiques)">{{ obj }}</li>
             </ul>
@@ -493,7 +493,7 @@
             <button class="cw-btn cw-btn--primary" *ngIf="formation.est_certifiante">
               <i class="isax isax-award me-2"></i>Mon certificat
             </button>
-            <a [routerLink]="routes.courseList" class="cw-btn cw-btn--outline">
+            <a [routerLink]="routes.studentMyCourses" class="cw-btn cw-btn--outline">
               Voir mes formations
             </a>
           </div>

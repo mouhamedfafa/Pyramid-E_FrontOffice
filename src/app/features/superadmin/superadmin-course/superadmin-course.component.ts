@@ -11,11 +11,14 @@ import { FormationService } from '../../../shared/service/formation/formation.se
 import { Formation } from '../../../shared/models/formation.models';
 import { ClientCompanyService } from '../../../shared/service/client/client-company.service';
 import { Company } from '../../../shared/models/client-company.models';
+import { TriTableau, OptionTri, nomPersonne } from '../../../shared/components/tri/tri-tableau';
+import { ThTriComponent } from '../../../shared/components/tri/th-tri.component';
+import { SelectTriComponent } from '../../../shared/components/tri/select-tri.component';
 
 @Component({
   selector: 'app-superadmin-course',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, MatSortModule, CustomPaginationComponent],
+  imports: [CommonModule, RouterModule, FormsModule, MatSortModule, CustomPaginationComponent, ThTriComponent, SelectTriComponent],
   templateUrl: './superadmin-course.component.html',
   styleUrls: ['./superadmin-course.component.scss']
 })
@@ -39,6 +42,26 @@ export class SuperadminCourseComponent implements OnInit {
   companies: Company[] = [];
 
   pageNumberArray: { skip: number; limit: number }[] = [];
+
+  // Tri : en-têtes de colonnes et « Trier par » (date de création, créateur…)
+  readonly tri = new TriTableau<Formation>({
+    creation:     f => f.created_at,
+    createur:     f => nomPersonne(f.created_by) ?? nomPersonne((f as any).createdBy),
+    titre:        f => f.titre,
+    categorie:    f => f.categorie?.nom,
+    formateur:    f => f.formateur_nom,
+    entreprise:   f => f.entreprise?.nom || this.getCompanyName(f.entreprise_id),
+    participants: f => f.nb_max_participants,
+    cout:         f => parseFloat(String(f.prix ?? '')),
+    duree:        f => f.duree_totale,
+    statut:       f => this.getStatusText(f),
+  }, { cle: 'creation', sens: 'desc' });
+  readonly optionsTri: OptionTri[] = [
+    { cle: 'creation', libelle: 'Date de création' }, { cle: 'createur', libelle: 'Créé par' },
+    { cle: 'titre', libelle: 'Titre' }, { cle: 'categorie', libelle: 'Catégorie' }, { cle: 'formateur', libelle: 'Formateur' },
+    { cle: 'entreprise', libelle: 'Entreprise' }, { cle: 'participants', libelle: 'Participants' },
+    { cle: 'cout', libelle: 'Coût' }, { cle: 'duree', libelle: 'Durée' }, { cle: 'statut', libelle: 'Statut' },
+  ];
   totalPages = 0;
   skip = 0;
   limit = 10;
@@ -166,6 +189,7 @@ export class SuperadminCourseComponent implements OnInit {
       );
     }
 
+    filteredData = this.tri.appliquer(filteredData);
     this.totalData = filteredData.length;
     this.calculateTotalPages(this.totalData, this.pageSize);
 
@@ -179,6 +203,11 @@ export class SuperadminCourseComponent implements OnInit {
 
   searchData(searchValue: string): void {
     this.searchDataValue = searchValue;
+    this.skip = 0;
+    this.getTableData(this.skip, this.limit);
+  }
+
+  trier(): void {
     this.skip = 0;
     this.getTableData(this.skip, this.limit);
   }
