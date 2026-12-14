@@ -128,7 +128,7 @@
 
       <!-- Actions -->
       <div class="ip-sc-footer">
-        <button class="ip-action-btn" title="Questions" (click)="openQuestions(s)">
+        <button class="ip-action-btn" title="Modifier le sondage" aria-label="Modifier le sondage" (click)="openQuestions(s)">
           <i class="isax isax-edit-2"></i>
         </button>
         <button class="ip-action-btn" title="Statistiques" (click)="openStats(s)">
@@ -140,11 +140,11 @@
         <button class="ip-action-btn ip-action-btn--send" title="Envoyer par email" (click)="openEnvoyer(s)">
           <i class="isax isax-send-2"></i>
         </button>
-        <button class="ip-action-btn" title="Modifier" (click)="openEdit(s)">
+        <button class="ip-action-btn" title="Paramètres du sondage" aria-label="Paramètres du sondage" (click)="openEdit(s)">
           <i class="isax isax-setting-2"></i>
         </button>
         <button class="ip-action-btn" [title]="s.est_actif ? 'Archiver' : 'Publier'" (click)="toggleActif(s)">
-          <i [class]="s.est_actif ? 'isax isax-archive' : 'isax isax-refresh'"></i>
+          <i [class]="s.est_actif ? 'isax isax-archive' : 'isax isax-play-circle'"></i>
         </button>
         <button class="ip-action-btn ip-action-btn--danger" title="Supprimer" (click)="confirmDelete(s.id)">
           <i class="isax isax-trash"></i>
@@ -180,7 +180,7 @@
           <ng-container *ngIf="formCategorie === 'a_froid'">Nouvelle évaluation à froid</ng-container>
           <ng-container *ngIf="formCategorie === 'enquete'">Nouvelle enquête libre</ng-container>
         </ng-container>
-        <ng-container *ngIf="tab === 'editer'">Modifier — {{ selectedSondage?.titre }}</ng-container>
+        <ng-container *ngIf="tab === 'editer'">Paramètres du sondage — {{ selectedSondage?.titre }}</ng-container>
       </h5>
       <!-- Badge catégorie -->
       <span class="ip-cat-badge ip-cat-badge--chaud" *ngIf="formCategorie === 'a_chaud'">
@@ -362,7 +362,7 @@
         <i class="isax isax-arrow-left-2"></i> Retour
       </button>
       <h5 class="ip-page-head__title mt-2">{{ selectedSondage?.titre }}</h5>
-      <p class="ip-page-head__sub">Gérer les questions du sondage</p>
+      <p class="ip-page-head__sub">Modifier le sondage : ajoutez, modifiez ou supprimez ses questions</p>
     </div>
     <button class="ip-btn ip-btn--primary" (click)="newQuestion()">
       <i class="isax isax-add"></i> Ajouter une question
