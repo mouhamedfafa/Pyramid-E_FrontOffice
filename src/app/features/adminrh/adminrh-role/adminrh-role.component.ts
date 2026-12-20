@@ -10,6 +10,7 @@ import { PermissionService } from '../../../shared/service/permission/permission
 import { routes } from '../../../shared/service/routes/routes';
 import { TriTableau, nomPersonne } from '../../../shared/components/tri/tri-tableau';
 import { ThTriComponent } from '../../../shared/components/tri/th-tri.component';
+import { ROLE_ORDER } from '../../../shared/utils/role-sort.utils';
 
 // Permissions réservées au Superadmin — invisibles dans le modal de création de rôle pour l'AdminRH
 const SUPERADMIN_ONLY_PERMISSIONS = [
@@ -40,17 +41,19 @@ export class AdminrhRoleComponent implements OnInit {
   private readonly HOLDING_ROLE_NAMES = ['Admin RH Holding', 'Superadmin Holding'];
 
   // Rôles système de base (toutes entreprises)
+  // Dans l'ordre de la hiérarchie : 2. Admin (RH, IT, Entreprise), 3. Responsable RH, 4. Formateur et Manager,
+  // 5. Consultant Externe, 6. Employé
   private readonly BASE_SYSTEM_ROLES = [
     { name: 'Administrateur entreprise', type: 'rh', icon: 'isax-briefcase' },
     { name: 'Direction',      type: 'rh',        icon: 'isax-building' },
-    { name: 'Responsable RH', type: 'rh',        icon: 'isax-people' },
     { name: 'Admin RH',       type: 'rh',        icon: 'isax-people' },
-    { name: 'Admin IT',       type: 'admin',     icon: 'isax-setting-2' },
+    { name: 'Admin IT',       type: 'rh',        icon: 'isax-setting-2' },
     { name: 'DSI',            type: 'rh',        icon: 'isax-monitor' },
+    { name: 'Responsable RH', type: 'rh',        icon: 'isax-people' },
     { name: 'Formateur',      type: 'formateur', icon: 'isax-teacher' },
-    { name: 'Employé',        type: 'employe',   icon: 'isax-user' },
-    { name: 'Consultant Externe', type: 'formateur', icon: 'isax-briefcase' },
     { name: 'Manager',        type: 'rh',        icon: 'isax-chart' },
+    { name: 'Consultant Externe', type: 'formateur', icon: 'isax-briefcase' },
+    { name: 'Employé',        type: 'employe',   icon: 'isax-user' },
   ];
 
   private readonly HOLDING_SYSTEM_ROLES = [
@@ -321,33 +324,8 @@ export class AdminrhRoleComponent implements OnInit {
     return list;
   }
 
-  private readonly ROLE_ORDER: string[] = [
-    'Super Admin',
-    'Superadmin Holding',
-    'Super Admin Holding',
-    'Super Admin RH Holding',
-    'Administrateur RH Holding',
-    'Admin RH Holding',
-    'Administrateur entreprise',
-    'Direction',
-    'Admin RH',
-    'Administrateur RH',
-    'Admin IT',
-    'Administrateur IT',
-    'DSI',
-    'Responsable RH Groupe',
-    'Responsable RH',
-    'Gestionnaire de Contenu',
-    'Gestionnaire de Compte Client',
-    'Administrateur Entreprise',
-    'Admin RH Entreprise',
-    'Manager',
-    'Formateur',
-    'Consultant Externe',
-    'Consultant',
-    'Employé',
-    'Employe',
-  ];
+  // Ordre hiérarchique partagé (shared/utils/role-sort.utils.ts)
+  private readonly ROLE_ORDER: string[] = ROLE_ORDER;
 
   private sortRoles(roles: Role[]): Role[] {
     return [...roles].sort((a, b) => {

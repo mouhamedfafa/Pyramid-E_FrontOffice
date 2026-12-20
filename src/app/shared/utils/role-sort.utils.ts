@@ -1,27 +1,39 @@
-const ROLE_ORDER: string[] = [
+/**
+ * Ordre d'affichage des rôles, du plus haut au plus bas : même hiérarchie que le backend (User::rangRole).
+ * Rôles d'entreprise : 1. Super Admin, 2. Admin (RH, IT, Entreprise), 3. Responsable RH, 4. Formateur et Manager,
+ * 5. Consultant Externe, 6. Employé. Les rôles non listés (créés par une entreprise) suivent, par niveau.
+ */
+export const ROLE_ORDER: string[] = [
+  // 1. Super Admin et équipe Pyramide (plateforme)
   'Super Admin',
+  'Gestionnaire de Contenu',
+  'Gestionnaire de Compte Client',
+  // Groupe (Holding)
   'Superadmin Holding',
   'Super Admin Holding',
   'Super Admin RH Holding',
   'Administrateur RH Holding',
   'Admin RH Holding',
+  'Responsable RH Groupe',
+  // 2. Admin (RH, IT, Entreprise) : même niveau
   'Administrateur entreprise',
+  'Administrateur Entreprise',
   'Direction',
   'Admin RH',
   'Administrateur RH',
+  'Admin RH Entreprise',
   'Admin IT',
   'Administrateur IT',
   'DSI',
-  'Responsable RH Groupe',
+  // 3. Responsable
   'Responsable RH',
-  'Gestionnaire de Contenu',
-  'Gestionnaire de Compte Client',
-  'Administrateur Entreprise',
-  'Admin RH Entreprise',
-  'Manager',
+  // 4. Formateur et Manager : même niveau
   'Formateur',
+  'Manager',
+  // 5. Consultant Externe
   'Consultant Externe',
   'Consultant',
+  // 6. Employé
   'Employé',
   'Employe',
 ];

@@ -123,6 +123,7 @@ export const DASHBOARD_DU_ROLE: Record<string, string> = {
   'Responsable RH':               'voir dashboard responsable-rh',
   'Direction':                    'voir dashboard direction',
   'DSI':                          'voir dashboard dsi',
+  'Admin IT':                     'voir dashboard dsi',
   'Formateur':                    'voir dashboard formateur',
   'Consultant Externe':           'voir dashboard consultant',
   'Consultant':                   'voir dashboard consultant',
