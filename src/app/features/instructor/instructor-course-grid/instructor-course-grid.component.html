@@ -92,10 +92,8 @@
                 <div class="card-body">
                     <!-- Catégorie -->
                     <div class="mb-2">
-                        <span class="badge rounded-pill"
-                              [style.background-color]="formation.categorie?.couleur || '#6c757d'"
-                              style="color: white; font-size: 11px;">
-                            {{ formation.categorie?.nom || 'Non définie' }}
+                        <span class="pyr-categorie">
+                            <i class="pyr-categorie__point" [style.background]="formation.categorie?.couleur || '#80B7BC'"></i>{{ formation.categorie?.nom || 'Non définie' }}
                         </span>
                     </div>
 
@@ -137,8 +135,8 @@
 
                         <!-- Certification -->
                         <div *ngIf="formation.est_certifiante">
-                            <span class="badge bg-warning">
-                                <i class="isax isax-award me-1"></i>
+                            <span class="pyr-certifiante">
+                                <i class="isax isax-award"></i>
                                 Certifiante
                             </span>
                         </div>

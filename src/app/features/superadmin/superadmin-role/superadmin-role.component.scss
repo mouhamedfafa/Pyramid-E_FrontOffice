@@ -1,6 +1,6 @@
 // ── UL-* LIST SYSTEM ─────────────────────────────────────────────────────────
 $primary:       #5b5ea6;
-$primary-light: #efeffa;
+$primary-light: #eef6f6;
 $border:        #e4e6ef;
 $text:          #1e2140;
 $muted:         #8c93b0;
@@ -98,7 +98,7 @@ $radius:        8px;
   white-space: nowrap;
   transition: background .15s;
 
-  &:hover { background: darken(#efeffa, 5%); }
+  &:hover { background: darken(#eef6f6, 5%); }
 }
 
 .ul-skeletons {
@@ -204,7 +204,7 @@ $radius:        8px;
   color: $primary;
 
   &[data-role="rh"]        { background: #f5e9e9; color: #8b3535; }
-  &[data-role="formateur"] { background: #e6f2fb; color: #1b5e87; }
+  &[data-role="formateur"] { background: #eef6f6; color: #00565d; }
   &[data-role="employe"]   { background: #e5f5ec; color: #1a5c38; }
   &[data-role="manager"]   { background: #fdf3e3; color: #7a5500; }
 }
@@ -233,7 +233,7 @@ $radius:        8px;
   color: $primary;
 
   &[data-role="rh"]        { background: #f5e9e9; color: #8b3535; }
-  &[data-role="formateur"] { background: #e6f2fb; color: #1b5e87; }
+  &[data-role="formateur"] { background: #eef6f6; color: #00565d; }
   &[data-role="employe"]   { background: #e5f5ec; color: #1a5c38; }
   &[data-role="manager"]   { background: #fdf3e3; color: #7a5500; }
 }
@@ -248,7 +248,7 @@ $radius:        8px;
   border-radius: 5px;
   font-size: .72rem;
   font-weight: 700;
-  background: #efeffa;
+  background: #eef6f6;
   color: $primary;
   border: 1px solid rgba($primary, .2);
 }
@@ -430,8 +430,8 @@ $radius:        8px;
   }
 
   .form-check-input:checked {
-    background-color: #007bff;
-    border-color: #007bff;
+    background-color: #006f78;
+    border-color: #006f78;
   }
 }
 
@@ -449,8 +449,8 @@ $radius:        8px;
   }
   
   .page-item.active .page-link {
-    background-color: #007bff;
-    border-color: #007bff;
+    background-color: #006f78;
+    border-color: #006f78;
     color: white;
   }
   
@@ -518,8 +518,8 @@ $radius:        8px;
     cursor: pointer;
     
     &:hover {
-      border-color: #0d6efd;
-      background-color: #f0f7ff;
+      border-color: #006f78;
+      background-color: #EEF6F6;
       transform: translateY(-1px);
       box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
@@ -528,8 +528,8 @@ $radius:        8px;
       margin-top: 0.125rem;
       
       &:checked {
-        background-color: #0d6efd;
-        border-color: #0d6efd;
+        background-color: #006f78;
+        border-color: #006f78;
       }
     }
     
@@ -563,7 +563,7 @@ $radius:        8px;
       &:hover {
         transform: translateY(-2px);
         box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        border-color: #0d6efd;
+        border-color: #006f78;
       }
       
       .card-body {
@@ -757,11 +757,11 @@ $radius:        8px;
 
 .permission-selected {
   .form-check {
-    background-color: #e7f3ff !important;
-    border-color: #0d6efd !important;
+    background-color: #eef6f6 !important;
+    border-color: #006f78 !important;
     
     .form-check-label strong {
-      color: #0d6efd;
+      color: #006f78;
     }
   }
 }
@@ -813,7 +813,7 @@ $radius:        8px;
 
 .statistics-card {
   border: none;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #2f8a92 0%, #764ba2 100%);
   color: white;
   
   .card-body {

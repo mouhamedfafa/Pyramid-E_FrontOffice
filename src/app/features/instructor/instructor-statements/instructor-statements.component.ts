@@ -57,7 +57,7 @@ export class InstructorStatementsComponent implements OnInit {
 
   insights = [
     { color: '#A32D2D', text: 'La formation la plus abandonnée a un taux de complétion de 41%. Envisagez de la scinder en modules.' },
-    { color: '#185FA5', text: 'Certifications délivrées ce trimestre. Le score moyen est de 76%.' },
+    { color: '#006F78', text: 'Certifications délivrées ce trimestre. Le score moyen est de 76%.' },
     { color: '#854F0B', text: 'Certains employés n\'ont pas eu d\'activité depuis plus de 7 jours. Un email de relance peut être déclenché.' },
   ];
 

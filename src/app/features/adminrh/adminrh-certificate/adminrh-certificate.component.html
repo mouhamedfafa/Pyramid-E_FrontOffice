@@ -217,57 +217,7 @@
       <div class="ip-modal-divider"></div>
 
       <div class="ip-modal-body">
-        <div class="ip-cert-preview" [style.background]="config.bg_couleur">
-
-          <div class="ip-cert-logo">
-            <img *ngIf="config.logo_url" [src]="config.logo_url" class="ip-cert-card__logo-img" alt="logo"
-                 style="width:36px;height:36px;object-fit:contain;">
-            <div *ngIf="!config.logo_url" class="ip-cert-logo-mark"
-                 [style.background]="config.couleur_principale">
-              {{ getInitials(config.entreprise_nom || 'E') }}
-            </div>
-            <div>
-              <div class="ip-cert-logo-text">{{ config.entreprise_nom || selectedCert.employe?.prenom + ' ' + selectedCert.employe?.nom }}</div>
-              <div class="ip-cert-logo-sub">{{ config.entreprise_sous_titre }}</div>
-            </div>
-          </div>
-
-          <div class="ip-cert-label">Certificat de réussite</div>
-          <div class="ip-cert-action-text">{{ config.accroche }}</div>
-          <div class="ip-cert-formation-title" [style.color]="config.couleur_principale">
-            {{ selectedCert.formation?.titre }}
-          </div>
-
-          <div class="ip-cert-score-row" *ngIf="config.show_duree && selectedCert.formation?.duree_totale">
-            <div class="ip-cert-score-item">
-              <div class="ip-cert-score-val">{{ selectedCert.formation?.duree_totale }}h</div>
-              <div class="ip-cert-score-label">Durée totale</div>
-            </div>
-          </div>
-
-          <div class="ip-cert-sig-row">
-            <div class="ip-cert-sig">
-              <div class="ip-cert-sig-line"></div>
-              <div class="ip-cert-sig-name">{{ config.signataire_nom || '—' }}</div>
-              <div class="ip-cert-sig-role">{{ config.signataire_role }}</div>
-            </div>
-            <div *ngIf="config.show_formateur" class="ip-cert-sig">
-              <div class="ip-cert-sig-line"></div>
-              <div class="ip-cert-sig-name">{{ selectedCert.formateur?.prenom }} {{ selectedCert.formateur?.nom }}</div>
-              <div class="ip-cert-sig-role" [style.color]="config.couleur_principale">
-                Formateur · {{ selectedCert.formation?.titre }}
-              </div>
-            </div>
-            <div *ngIf="config.show_qr" class="ip-cert-qr"><i class="isax isax-scan-barcode"></i></div>
-          </div>
-
-          <div class="ip-cert-validity">
-            Délivré le {{ selectedCert.date_delivrance | date:'dd MMMM yyyy' : '' : 'fr-FR' }}
-            <ng-container *ngIf="config.show_date_expiration && selectedCert.date_expiration">
-              · Valide jusqu'au {{ selectedCert.date_expiration | date:'dd MMMM yyyy' : '' : 'fr-FR' }}
-            </ng-container>
-          </div>
-        </div>
+        <app-certificat-apercu [certificat]="selectedCert" [config]="config"></app-certificat-apercu>
 
         <div class="ip-detail-row ip-detail-row--mt">
           <div class="ip-detail-block ip-detail-block--half">

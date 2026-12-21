@@ -1,6 +1,6 @@
 
     <div class="page-title d-flex align-items-center justify-content-between">
-        <h5 class="fw-bold">Students</h5>
+        <h5 class="fw-bold">Employés</h5>
         <div class="d-flex align-items-center list-icons">
             <a [routerLink]="routes.studentsList" class="active me-2"><i class="isax isax-task"></i></a>
             <a [routerLink]="routes.studentsGrid"><i class="isax isax-element-3"></i></a>
@@ -12,7 +12,7 @@
                 <span class="input-icon-addon">
                     <i class="isax isax-search-normal-14"></i>
                 </span>
-                <input  [(ngModel)]="searchDataValue" [ngModelOptions]="{ standalone: true }" type="search" (ngModelChange)="searchData(searchDataValue)" class="form-control form-control-md" placeholder="Search">
+                <input  [(ngModel)]="searchDataValue" [ngModelOptions]="{ standalone: true }" type="search" (ngModelChange)="searchData(searchDataValue)" class="form-control form-control-md" placeholder="Rechercher">
             </div>
         </div>
     </div>
@@ -20,11 +20,11 @@
         <table matSort (matSortChange)="sortData($event)" class="table">
             <thead class="thead-light">
                 <tr>
-                    <th>Student ID</th>
-                    <th>Student Name</th>
-                    <th>Enroll Date</th>
-                    <th>Progress</th>
-                    <th>Courses</th>
+                    <th>Matricule</th>
+                    <th>Employé</th>
+                    <th>Date d'inscription</th>
+                    <th>Progression</th>
+                    <th>Formations</th>
                     <th></th>
                 </tr>
             </thead>

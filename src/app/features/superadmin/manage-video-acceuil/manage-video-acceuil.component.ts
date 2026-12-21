@@ -110,7 +110,7 @@ import { environment } from '../../../../environments/environment';
     .mg-header { padding: 20px 24px; border-bottom: 1px solid #f0f0f0; }
     .mg-header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
     .mg-header h4 { font-size: 16px; font-weight: 700; color: #1a1a2e; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
-    .mg-header h4 i { font-size: 18px; color: #6366f1; }
+    .mg-header h4 i { font-size: 18px; color: #006F78; }
     .mg-sub { font-size: 13px; color: #6b7280; margin: 0; }
     .mg-toggle-wrapper { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .mg-toggle { position: relative; width: 44px; height: 24px; cursor: pointer; display: inline-block; }
@@ -124,23 +124,23 @@ import { environment } from '../../../../environments/environment';
     .mg-body { padding: 24px; }
     .mg-source-toggle { display: flex; gap: 8px; margin-bottom: 20px; }
     .mg-source-btn { padding: 8px 16px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; font-size: 12px; font-weight: 500; color: #6b7280; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all .15s; }
-    .mg-source-btn.active { border-color: #6366f1; background: #eef2ff; color: #4f46e5; }
-    .mg-source-btn:hover { border-color: #a5b4fc; }
+    .mg-source-btn.active { border-color: #006F78; background: #E5F1F2; color: #006F78; }
+    .mg-source-btn:hover { border-color: #80B7BC; }
     .mg-card { margin-bottom: 20px; }
     .mg-label { font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; display: block; }
     .mg-input { width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; outline: none; transition: border-color .15s; }
-    .mg-input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.1); }
+    .mg-input:focus { border-color: #006F78; box-shadow: 0 0 0 3px rgba(0,111,120,.1); }
     .mg-hint { font-size: 11px; color: #9ca3af; margin-top: 6px; display: block; line-height: 1.5; }
     .mg-hint strong { color: #6b7280; }
     .mg-dropzone { border: 2px dashed #d1d5db; border-radius: 10px; padding: 28px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
-    .mg-dropzone:hover { border-color: #6366f1; background: #fafafe; }
+    .mg-dropzone:hover { border-color: #006F78; background: #fafafe; }
     .mg-dropzone i { font-size: 36px; color: #9ca3af; display: block; margin-bottom: 8px; }
     .mg-dropzone p { font-size: 13px; color: #374151; margin: 0 0 4px; }
     .mg-dropzone small { font-size: 11px; color: #9ca3af; }
     .mg-progress { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
     .mg-progress-bar { flex: 1; height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
-    .mg-progress-fill { height: 100%; background: #6366f1; border-radius: 3px; transition: width .2s; }
-    .mg-progress-text { font-size: 12px; font-weight: 600; color: #4f46e5; min-width: 36px; }
+    .mg-progress-fill { height: 100%; background: #006F78; border-radius: 3px; transition: width .2s; }
+    .mg-progress-text { font-size: 12px; font-weight: 600; color: #006F78; min-width: 36px; }
     .mg-current { margin-bottom: 20px; padding: 14px 16px; background: #f0fdf4; border-radius: 8px; border: 1px solid #bbf7d0; }
     .mg-current-info { display: flex; align-items: center; gap: 8px; }
     .mg-current-info i { color: #16a34a; font-size: 16px; }

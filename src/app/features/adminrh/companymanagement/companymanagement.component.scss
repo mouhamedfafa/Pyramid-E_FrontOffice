@@ -1,4 +1,4 @@
-$primary:   #069b8f;
+$primary:   #006F78;
 $dark:      #0f172a;
 $gray-50:   #f8fafc;
 $gray-100:  #f1f5f9;
@@ -207,7 +207,7 @@ $shadow-md: 0 4px 16px rgba(0,0,0,.09);
 
     &.btn-outline-primary  { color: $primary; border-color: $primary; &:hover { background: rgba($primary,.08); } }
     &.btn-outline-danger   { &:hover { background: rgba(#dc3545,.07); } }
-    &.btn-outline-info     { &:hover { background: rgba(#0ea5e9,.07); } }
+    &.btn-outline-info     { &:hover { background: rgba(#006f78,.07); } }
     &.btn-outline-warning  { &:hover { background: rgba(#f59e0b,.07); } }
     &.btn-outline-success  { &:hover { background: rgba(#22c55e,.07); } }
     &.btn-outline-secondary{ &:hover { background: $gray-100; } }

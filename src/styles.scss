@@ -16,6 +16,13 @@ html {
     typography: Roboto,
     density: 0,
   ));
+  // Charte graphique Pyramide : couleur principale des composants Material (listes, dates, cases…)
+  @include mat.theme-overrides((
+    primary: #006F78,
+    on-primary: #FFFFFF,
+    primary-container: #E5F1F2,
+    on-primary-container: #00454B,
+  ));
 }
 
 body {
@@ -98,7 +105,7 @@ mat-option.mat-mdc-option mat-pseudo-checkbox {
 }
 
 mat-option.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled):not(.mat-mdc-option-multiple) {
-  background-color: #ffdeda;
+  background-color: var(--pyr-vert-clair);
   font-size: 14px;
   min-height: 35px;
 }
@@ -714,6 +721,101 @@ p-inputotp{
   }
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* ── Charte graphique Pyramide (version 01, août 2026) ─────────────────────────────────────────────
+   Couleurs principales : vert #006F78 et or #D4AF37. Police de l'application inchangée (Roboto).
+   L'or est une couleur d'accent (icônes, filets, fonds clairs) : pas de texte blanc sur l'or (contraste 2,1:1) ;
+   sur un bouton or, texte foncé (--pyr-encre). Les couleurs d'état (succès, alerte, erreur) restent distinctes. */
+:root {
+  --pyr-vert:        #006F78;
+  --pyr-vert-fonce:  #00565D;
+  --pyr-vert-nuit:   #063B41;
+  --pyr-vert-clair:  #E5F1F2;
+  --pyr-vert-bord:   #B3D4D7;
+  --pyr-or:          #D4AF37;
+  --pyr-or-fonce:    #9A7A16;
+  --pyr-or-pale:     #E9CB66;
+  --pyr-or-clair:    #F8EFCF;
+  --pyr-encre:       #0E2A2E;
+
+  // Bootstrap (utilitaires text-primary, bg-primary, liens…) aligné sur la charte
+  --bs-primary: #006F78;
+  --bs-primary-rgb: 0, 111, 120;
+  --bs-link-color: #006F78;
+  --bs-link-color-rgb: 0, 111, 120;
+  --bs-link-hover-color: #00565D;
+  --bs-link-hover-color-rgb: 0, 86, 93;
+}
+
+/* Logo de la marque (SVG de la charte, sans marges) : même hauteur partout (40 px), sauf réglage propre à un écran.
+   Taille minimale de la charte : 24 px. */
+img[src*="marque/pyramide-logo"] { height: 40px; width: auto; max-width: 100%; object-fit: contain; }
+
+/* ── Boutons et badges Bootstrap : même langage que la liste des utilisateurs RH (page de référence) ──
+   Actions principales : dégradé vert. Contours : vert « ok », ambre « attention », rouge « suppression »,
+   vert charte sinon (comme les icônes d'action .ul-act). Neutres : contour gris. Badges d'état : pastel.
+   Conservés : rouge plein (suppression, erreurs, compteurs) et or (btn-secondary). */
+.btn.btn-success, .btn.btn-info, .btn.btn-dark {
+  background: linear-gradient(135deg, #00565D 0%, #006F78 100%);
+  border: 1px solid #00565D;
+  color: #fff;
+  &:hover, &:focus, &:active, &.active { background: linear-gradient(135deg, #004A50 0%, #00565D 100%); border-color: #004A50; color: #fff; }
+  &:disabled, &.disabled { background: #80B7BC; border-color: #80B7BC; color: #fff; }
+}
+.btn.btn-warning, .btn.btn-outline-warning, .btn.btn-warning-light {
+  background: #FFFBEB !important; border: 1px solid #FCD34D !important; color: #92400E !important;
+  &:hover, &:focus, &:active, &.active { background: #FEF3C7 !important; border-color: #F59E0B !important; color: #78350F !important; }
+}
+.btn.btn-outline-success, .btn.btn-success-light {
+  background: transparent !important; border: 1px solid #6EE7B7 !important; color: #065F46 !important;
+  &:hover, &:focus, &:active, &.active { background: #ECFDF5 !important; border-color: #34D399 !important; color: #065F46 !important; }
+}
+.btn.btn-outline-info, .btn.btn-outline-dark, .btn.btn-info-light {
+  background: #E6F4F5 !important; border: 1.5px solid #9DD4D8 !important; color: #006F78 !important;
+  &:hover, &:focus, &:active, &.active { background: #D5ECEE !important; border-color: #80B7BC !important; color: #00565D !important; }
+}
+.btn.btn-outline-secondary {
+  background: transparent !important; border: 1px solid #E5E7EB !important; color: #4B5563 !important;
+  &:hover, &:focus, &:active, &.active, &.show { background: #F9FAFB !important; border-color: #9CA3AF !important; color: #111827 !important; }
+}
+.badge.bg-success { background-color: #EAF3DE !important; color: #3B6D11 !important; }
+.badge.bg-warning { background-color: #FFF3CD !important; color: #856404 !important; }
+.badge.bg-info, .badge.bg-primary { background-color: #E5F1F2 !important; color: #00565D !important; }
+.badge.bg-secondary { background-color: #F8EFCF !important; color: #7A6012 !important; }
+
+/* Catégorie d'une formation : pastille vert clair ; la couleur choisie pour la catégorie reste en point. */
+.pyr-categorie {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  background: #E5F1F2; color: #00565D;
+  font-size: 11px; font-weight: 600; line-height: 1.5;
+  &__point { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+}
+/* Formation certifiante : badge or pastel (comme le compteur « rôle » de la liste des utilisateurs). */
+.pyr-certifiante {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px;
+  background: #F8EFCF; color: #7A6012; border: 1px solid #E9CB66;
+  font-size: 11px; font-weight: 600;
+}
+
+/* Motif de la charte graphique (page « Pattern ») : bandeau de triangles vert et or. */
+.pyr-motif { height: 24px; background: url("/assets/img/marque/pyramide-motif.svg") repeat-x left top / 24px 24px; }
+.pyr-motif--fin { height: 12px; background-size: 12px 12px; }
+
+/* Or + texte blanc illisible (2,1:1) : texte foncé sur les boutons, fonds et badges or du gabarit */
+.btn.btn-secondary, .bg-secondary, .badge.badge-secondary { color: var(--pyr-encre); }
+
+/* Fonds du gabarit d'origine (dégradé rose-bleu) : vert clair de la charte */
+.breadcrumb-bar, .error-page, .lock-screen { background: linear-gradient(90deg, #F2F8F8 0%, var(--pyr-vert-clair) 100%); }
+/* Texte « secondaire » (or) : or foncé, lisible sur fond clair (4:1 au lieu de 2,1:1) */
+.text-secondary { color: var(--pyr-or-fonce) !important; }
+.btn.back-to-home-btn { color: var(--pyr-encre); }
+
+/* Mise en page des espaces (menu latéral + page) : la colonne de la page peut rétrécir sous la largeur de son contenu.
+   Sans cela, un tableau large la fait passer sous le menu, qui reste fixé à l'écran et se retrouve recouvert.
+   Les tableaux défilent alors dans leur cadre (.table-responsive). */
+.row > .col-lg-auto + .col-lg { min-width: 0; }
 
 /* Dashboards KPI : à l'impression (Export PDF), seul le dashboard est imprimé, sans la mise en page de l'application. */
 @media print {

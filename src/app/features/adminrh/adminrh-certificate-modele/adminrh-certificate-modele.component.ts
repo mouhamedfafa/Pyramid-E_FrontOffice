@@ -6,14 +6,16 @@ import { HttpClient } from '@angular/common/http';
 import { CertificatService, Certificat, CertConfig, DEFAULT_CERT_CONFIG } from '../../../shared/service/certificat/certificat.service';
 import { AuthService } from '../../../shared/service/authentification/auth.service';
 import { environment } from '../../../../environments/environment';
+import { CertificatApercuComponent } from '../../../shared/components/certificat-apercu/certificat-apercu.component';
 
 const DEFAULT_CONFIG: CertConfig = { ...DEFAULT_CERT_CONFIG };
-const PALETTE = ['#059669', '#1D6EBF', '#7B5EA7', '#A0522D', '#C0392B', '#1A1A2E'];
+// Couleurs de la charte Pyramide en tête (vert, or foncé lisible sur fond clair), puis couleurs libres
+const PALETTE = ['#006F78', '#9A7A16', '#059669', '#1D6EBF', '#7B5EA7', '#A0522D', '#C0392B', '#1A1A2E'];
 
 @Component({
   selector: 'app-adminrh-certificate-modele',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CertificatApercuComponent, CommonModule, FormsModule],
   templateUrl: './adminrh-certificate-modele.component.html',
   styleUrl: './adminrh-certificate-modele.component.scss'
 })
@@ -121,21 +123,23 @@ export class AdminrhCertificateModeleComponent implements OnInit {
 
   setPalette(color: string): void { this.config.couleur_principale = color; }
 
+  /** Certificat d'exemple pour l'aperçu et l'export du modèle. */
+  readonly certificatExemple: Certificat = {
+    id: 0, code_unique: 'CERT-DEMO-2025', employe_id: 0, formation_id: 0,
+    entreprise_id: 0, formateur_id: 0,
+    date_delivrance: new Date().toISOString(), date_expiration: new Date(Date.now() + 365 * 864e5).toISOString(),
+    score_final: '87', statut: 'valide', url_pdf: null, created_at: '',
+    employe: { id: 0, matricule: '', name: 'Moussa Ndiaye', prenom: 'Moussa', nom: 'Ndiaye',
+      fonction: 'Développeur', direction: '', avatar: null, entreprise_id: 0 },
+    formation: { id: 0, titre: 'Cybersécurité & protection des données', duree_totale: 8,
+      niveau: '', image_couverture: null },
+    formateur: { id: 0, name: 'Ibrahima Sow', prenom: 'Ibrahima', nom: 'Sow', fonction: '' },
+  };
+
   downloadPreview(): void {
     if (this.downloading) return;
-    const fakeCert: Certificat = {
-      id: 0, code_unique: 'CERT-DEMO-2025', employe_id: 0, formation_id: 0,
-      entreprise_id: 0, formateur_id: 0,
-      date_delivrance: new Date().toISOString(), date_expiration: null,
-      score_final: '87', statut: 'valide', url_pdf: null, created_at: '',
-      employe: { id: 0, matricule: '', name: 'Moussa Ndiaye', prenom: 'Moussa', nom: 'Ndiaye',
-        fonction: 'Développeur', direction: '', avatar: null, entreprise_id: 0 },
-      formation: { id: 0, titre: 'Cybersécurité & protection des données', duree_totale: 8,
-        niveau: '', image_couverture: null },
-      formateur: { id: 0, name: 'Ibrahima Sow', prenom: 'Ibrahima', nom: 'Sow', fonction: '' },
-    };
     this.downloading = true;
-    this.certService.downloadPdf(fakeCert, this.config).finally(() => { this.downloading = false; });
+    this.certService.downloadPdf(this.certificatExemple, this.config).finally(() => { this.downloading = false; });
   }
 
   downloadPdf(cert: Certificat): void {
@@ -148,7 +152,7 @@ export class AdminrhCertificateModeleComponent implements OnInit {
     return name?.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() || '?';
   }
 
-  avatarColors = ['#E6F1FB,#0C447C', '#E1F5EE,#085041', '#EEEDFE,#3C3489', '#FAEEDA,#633806', '#F1EFE8,#444441'];
+  avatarColors = ['#E5F1F2,#00565D', '#E1F5EE,#085041', '#EEEDFE,#3C3489', '#FAEEDA,#633806', '#F1EFE8,#444441'];
   getAvatarStyle(id: number): { bg: string; color: string } {
     const pair = this.avatarColors[id % this.avatarColors.length].split(',');
     return { bg: pair[0], color: pair[1] };

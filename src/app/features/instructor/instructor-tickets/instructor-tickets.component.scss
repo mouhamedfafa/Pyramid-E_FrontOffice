@@ -21,10 +21,10 @@ $accent:    #0F766E;  // teal for instructor
 .tk-new-btn {
   display: flex; align-items: center; gap: 6px;
   height: 36px; padding: 0 16px; border: none; border-radius: 8px;
-  background: $accent; color: #fff; font-size: 13px; font-weight: 500;
+  background: linear-gradient(135deg, #00565D 0%, #006F78 100%); color: #fff; font-size: 13px; font-weight: 500;
   cursor: pointer; transition: background .1s;
   i { font-size: 16px; }
-  &:hover { background: darken($accent, 8%); }
+  &:hover { background: linear-gradient(135deg, #004A50 0%, #00565D 100%); }
 }
 
 // ── KPI ───────────────────────────────────────────────────────────────────────
@@ -252,13 +252,13 @@ $accent:    #0F766E;  // teal for instructor
   border-radius: 6px; font-size: 12px; cursor: pointer;
   background: #fff; color: $text; transition: background .1s;
   &:hover   { background: #F1F5F9; }
-  &.primary { background: $accent; color: #fff; border-color: $accent; }
+  &.primary { background: linear-gradient(135deg, #00565D 0%, #006F78 100%); color: #fff; border-color: #00565D; }
   &:disabled { opacity: .5; cursor: not-allowed; }
 }
 
 .send-btn {
   height: 36px; width: 36px; border: none; border-radius: 8px;
-  background: $accent; color: #fff; cursor: pointer;
+  background: linear-gradient(135deg, #00565D 0%, #006F78 100%); color: #fff; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
   &:disabled { opacity: .5; cursor: not-allowed; }
@@ -266,7 +266,7 @@ $accent:    #0F766E;  // teal for instructor
 
 // ── BADGES ────────────────────────────────────────────────────────────────────
 .s-ouvert   { background: #FEF3C7; color: #92400E; }
-.s-encours  { background: #DBEAFE; color: #1E40AF; }
+.s-encours  { background: #E5F1F2; color: #006F78; }
 .s-attente  { background: #F3F4F6; color: #374151; }
 .s-resolu   { background: #D1FAE5; color: #065F46; }
 .s-ferme    { background: #F1F5F9; color: #475569; }
@@ -300,6 +300,6 @@ $accent:    #0F766E;  // teal for instructor
   cursor: pointer; transition: background .1s;
 
   &:hover:not(:disabled) { background: #F0FDFA; }
-  &.active { background: $accent; color: #fff; border-color: $accent; }
+  &.active { background: linear-gradient(135deg, #00565D 0%, #006F78 100%); color: #fff; border-color: #00565D; }
   &:disabled { opacity: .4; cursor: not-allowed; }
 }

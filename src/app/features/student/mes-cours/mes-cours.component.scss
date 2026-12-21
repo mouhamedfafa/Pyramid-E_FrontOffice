@@ -1,20 +1,20 @@
 // ══════════════════════════════════════════
 // VARIABLES — cohérence avec l'existant
 // ══════════════════════════════════════════
-$primary:    #069b8f;
+$primary:    #006F78;
 $primary-lt: #e6f7f5;
-$primary-dk: #047a6f;
+$primary-dk: #00565D;
 $success:    #16a34a;
 $success-lt: #dcfce7;
 $warning:    #d97706;
 $danger:     #dc2626;
-$info:       #0369a1;
-$blue:       #3b82f6;
-$blue-lt:    #dbeafe;
-$purple:     #7c3aed;
-$purple-lt:  #ede9fe;
-$orange:     #f59e0b;
-$orange-lt:  #fef3c7;
+$info:       #00565d;
+$blue:       #2f8a92;
+$blue-lt:    #e5f1f2;
+$purple:     #8a6d12;
+$purple-lt:  #fbf7eb;
+$orange:     #9A7A16;
+$orange-lt:  #F8EFCF;
 $gray-50:    #f9fafb;
 $gray-100:   #f3f4f6;
 $gray-200:   #e5e7eb;
@@ -31,17 +31,17 @@ $shadow-md: 0 4px 12px rgba(0,0,0,.08);
 $shadow-lg: 0 10px 30px rgba(0,0,0,.10);
 $transition: all .22s ease;
 
-$primary:      #069b8f;
+$primary:      #006F78;
 $primary-lt:   #e6f7f5;
-$primary-dk:   #047a6f;
+$primary-dk:   #00565D;
 $success:      #10b981;
 $success-lt:   #f0fdf4;
 $warning:      #f59e0b;
 $warning-lt:   #fffbeb;
 $danger:       #ef4444;
 $danger-lt:    #fef2f2;
-$indigo:       #4f46e5;
-$indigo-lt:    #eef2ff;
+$indigo:       #006F78;
+$indigo-lt:    #E5F1F2;
 $dark:         #0f172a;
 $gray-50:      #f8fafc;
 $gray-100:     #f1f5f9;
@@ -296,9 +296,9 @@ $t:            all .2s ease;
     &:hover  { border-color: $primary; color: $primary; }
     &--active { background: $primary; border-color: $primary; color: #fff; }
 
-    &--progress { &.mc-filters__pill--active { background: #0369a1; border-color: #0369a1; } }
-    &--pending  { &.mc-filters__pill--active { background: $warning; border-color: $warning; } }
-    &--done     { &.mc-filters__pill--active { background: $success; border-color: $success; } }
+    &--progress { &.mc-filters__pill--active { background: #00565d; border-color: #00565d; } }
+    &--pending  { &.mc-filters__pill--active { background: $orange; border-color: $orange; } }
+    &--done     { &.mc-filters__pill--active { background: $primary-dk; border-color: $primary-dk; } }
   }
 
   &__pill-count {
@@ -347,7 +347,7 @@ $t:            all .2s ease;
   white-space: nowrap;
 
   &.statut-validee  { background: #dcfce7; color: #15803d; }
-  &.statut-progress { background: #dbeafe; color: #1d4ed8; }
+  &.statut-progress { background: #e5f1f2; color: #006f78; }
   &.statut-attente  { background: #fef9c3; color: #a16207; }
 }
 
@@ -362,10 +362,10 @@ $t:            all .2s ease;
   font-size: .72rem;
   font-weight: 600;
 
-  &.niveau-debutant { background: #f0fdf4; color: #16a34a; }
-  &.niveau-inter    { background: #eff6ff; color: #1d4ed8; }
-  &.niveau-avance   { background: #fef3c7; color: #b45309; }
-  &.niveau-expert   { background: #fce7f3; color: #be185d; }
+  &.niveau-debutant { background: #EEF6F6; color: #006F78; }
+  &.niveau-inter    { background: #E5F1F2; color: #00565D; }
+  &.niveau-avance   { background: #F8EFCF; color: #7A6012; }
+  &.niveau-expert   { background: #F2E7C3; color: #6B550F; }
   &.niveau-default  { background: $gray-100; color: $gray-600; }
 }
 
@@ -512,7 +512,7 @@ $t:            all .2s ease;
   &:hover { transform: translateY(-4px); box-shadow: $shadow-lg; }
 
   &--done    { border-color: #bbf7d0; background: #f0fdf4; }
-  &--progress { border-color: #bfdbfe; }
+  &--progress { border-color: #cce2e4; }
 
   // Cover
   &__cover {

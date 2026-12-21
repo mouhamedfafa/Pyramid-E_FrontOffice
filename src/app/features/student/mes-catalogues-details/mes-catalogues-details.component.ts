@@ -222,7 +222,7 @@ export class MesCataloguesDetailsComponent implements OnInit, OnDestroy {
     return ({ termine: 'pad-statut--done', en_cours: 'pad-statut--ongoing', non_commence: 'pad-statut--todo' } as any)[statut] ?? 'pad-statut--todo';
   }
   getProgressionColor(statut: string): string {
-    return ({ termine: '#16a34a', en_cours: '#069b8f', non_commence: '#e5e7eb' } as any)[statut] ?? '#e5e7eb';
+    return ({ termine: '#16a34a', en_cours: '#006F78', non_commence: '#e5e7eb' } as any)[statut] ?? '#e5e7eb';
   }
   getNiveauClass(niveau: string): string {
     return ({ debutant: 'niveau-debutant', intermediaire: 'niveau-inter', avance: 'niveau-avance' } as any)[niveau] ?? '';

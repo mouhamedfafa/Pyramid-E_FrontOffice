@@ -228,49 +228,7 @@
 
       <div class="ip-modal-body">
 
-        <div class="ip-cert-preview">
-          <div class="ip-cert-logo">
-            <div class="ip-cert-logo-mark" [style.background]="getScoreColor(selectedCertificate.score_final)">
-              {{ getInitials(selectedCertificate.employe?.name || '') }}
-            </div>
-            <div>
-              <div class="ip-cert-logo-text">{{ selectedCertificate.employe?.prenom }} {{ selectedCertificate.employe?.nom }}</div>
-              <div class="ip-cert-logo-sub">{{ selectedCertificate.employe?.fonction }}</div>
-            </div>
-          </div>
-          <div class="ip-cert-label">Certificat de réussite</div>
-          <div class="ip-cert-action-text">a complété avec succès la formation</div>
-          <div class="ip-cert-formation-title" [style.color]="getScoreColor(selectedCertificate.score_final)">
-            {{ selectedCertificate.formation?.titre }}
-          </div>
-          <div class="ip-cert-score-row">
-            <div class="ip-cert-score-item">
-              <div class="ip-cert-score-val" [style.color]="getScoreColor(selectedCertificate.score_final)">
-                {{ selectedCertificate.score_final }}%
-              </div>
-              <div class="ip-cert-score-label">Score obtenu</div>
-            </div>
-            <div class="ip-cert-divider-v"></div>
-            <div class="ip-cert-score-item">
-              <div class="ip-cert-score-val">{{ selectedCertificate.formation?.duree_totale || '—' }}h</div>
-              <div class="ip-cert-score-label">Durée totale</div>
-            </div>
-          </div>
-          <div class="ip-cert-sig-row">
-            <div class="ip-cert-sig">
-              <div class="ip-cert-sig-line"></div>
-              <div class="ip-cert-sig-name">{{ selectedCertificate.formateur?.prenom }} {{ selectedCertificate.formateur?.nom }}</div>
-              <div class="ip-cert-sig-role">Formateur · {{ selectedCertificate.formation?.titre }}</div>
-            </div>
-            <div class="ip-cert-qr"><i class="isax isax-scan-barcode"></i></div>
-          </div>
-          <div class="ip-cert-validity">
-            Délivré le {{ selectedCertificate.date_delivrance | date:'dd MMMM yyyy' : '' : 'fr-FR' }}
-            <ng-container *ngIf="selectedCertificate.date_expiration">
-              · Valide jusqu'au {{ selectedCertificate.date_expiration | date:'dd MMMM yyyy' : '' : 'fr-FR' }}
-            </ng-container>
-          </div>
-        </div>
+        <app-certificat-apercu [certificat]="selectedCertificate"></app-certificat-apercu>
 
         <div class="ip-detail-row ip-detail-row--mt">
           <div class="ip-detail-block ip-detail-block--half">

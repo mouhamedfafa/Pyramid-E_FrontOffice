@@ -1,6 +1,6 @@
 @use "sass:color";
-// Font import
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+// Font import (Montserrat : police du logo, utilisée pour les certificats)
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:wght@500;600;700;800&display=swap');
 
 
 :root {
@@ -75,12 +75,12 @@ $font-awesome: "Fontawesome";
 	
 // Theme Colors Variables
 $primary: #006F78;
-$primary-hover: #241B4B;
+$primary-hover: #00565D;
 $secondary: #D4AF37;
-$secondary-hover: #ED1143;
+$secondary-hover: #B8962B;
 $success: #03C95A;
 $success-hover: color.adjust($success, $lightness: -10%);
-$info: #5625E8;
+$info: #0B8E96;
 $info-hover: color.adjust($info, $lightness: -10%);
 $warning: #FFC107;
 $warning-hover: color.adjust($warning, $lightness: -10%);
@@ -124,26 +124,26 @@ $green: green;
 $red: red;
 
 // Primary
-$primary-100: #D6D4E4;
-$primary-200: #C2BED6;
-$primary-300: #AEA9C9;
-$primary-400: #9A93BB;
-$primary-500: #857DAD;
-$primary-600: #7168A0;
-$primary-700: #5D5292;
-$primary-800: #483D85;
+$primary-100: #E6F1F2;
+$primary-200: #CCE2E4;
+$primary-300: #B3D4D7;
+$primary-400: #99C5C9;
+$primary-500: #80B7BC;
+$primary-600: #66A9AE;
+$primary-700: #4D9AA1;
+$primary-800: #338C93;
 $primary-900: #006F78;
 
 // Secondary
-$secondary-100: #FFDAE0;
-$secondary-200: #FFC8D1;
-$secondary-300: #FFB5C1;
-$secondary-400: #FFA3B2;
-$secondary-500: #FF90A3;
-$secondary-600: #FF7E93;
-$secondary-700: #FF5974;
-$secondary-800: #FF5974;
-$secondary-900: #FF4665;
+$secondary-100: #FBF7EB;
+$secondary-200: #F6EFD7;
+$secondary-300: #F2E7C3;
+$secondary-400: #EEDFAF;
+$secondary-500: #EAD79B;
+$secondary-600: #E5CF87;
+$secondary-700: #E1C773;
+$secondary-800: #DDBF5F;
+$secondary-900: #D4AF37;
 
 // Pink
 $pink-100: #FFDBEC;

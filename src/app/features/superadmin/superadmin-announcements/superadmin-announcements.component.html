@@ -1,9 +1,9 @@
 
     <div class="page-title d-flex align-items-center justify-content-between">
-        <h5 class="fw-bold">Announcements</h5>
+        <h5 class="fw-bold">Annonces</h5>
         <div>
             <a href="javascript:void(0);" class="btn btn-secondary d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#add_announcement">
-                <i class="isax isax-add-circle me-1"></i>Add Announcement
+                <i class="isax isax-add-circle me-1"></i>Ajouter une annonce
             </a>
         </div>
     </div>
@@ -12,14 +12,14 @@
             <div class="mb-3">
                 <div class="dropdown">
                     <a href="javascript:void(0);" class="dropdown-toggle btn rounded border d-inline-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
-                        Status
+                        Statut
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end p-3">
                         <li>
-                            <a href="javascript:void(0);" class="dropdown-item rounded-1">Published</a>
+                            <a href="javascript:void(0);" class="dropdown-item rounded-1">Publiée</a>
                         </li>
                         <li>
-                            <a href="javascript:void(0);" class="dropdown-item rounded-1">Draft</a>
+                            <a href="javascript:void(0);" class="dropdown-item rounded-1">Brouillon</a>
                         </li>
                     </ul>
                 </div>
@@ -30,7 +30,7 @@
                 <span class="input-icon-addon">
                     <i class="isax isax-search-normal-14"></i>
                 </span>
-                <input  [(ngModel)]="searchDataValue" [ngModelOptions]="{ standalone: true }" type="search" (ngModelChange)="searchData(searchDataValue)" class="form-control form-control-md" placeholder="Search">
+                <input  [(ngModel)]="searchDataValue" [ngModelOptions]="{ standalone: true }" type="search" (ngModelChange)="searchData(searchDataValue)" class="form-control form-control-md" placeholder="Rechercher">
             </div>
         </div>
     </div>
@@ -39,8 +39,8 @@
             <thead class="thead-light">
                 <tr>
                     <th>Date</th>
-                    <th>Announcements</th>
-                    <th>Status</th>
+                    <th>Annonces</th>
+                    <th>Statut</th>
                     <th></th>
                 </tr>
             </thead>
@@ -51,7 +51,7 @@
                         <td>
                             <div>
                                 <h6 class="mb-1"><a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#view_announcement">{{data.announcement}}</a></h6>
-                                <p>Course: {{data.course}}</p>
+                                <p>Formation : {{data.course}}</p>
                             </div>
                         </td>
                         <td><span class="badge badge-sm d-inline-flex align-items-center" [ngClass]="data.status==='Published'?'bg-success':'bg-skyblue'"><i class="fa-solid fa-circle fs-5 me-1"></i>{{data.status}}</span></td>
@@ -73,8 +73,8 @@
 				<div class="modal-dialog modal-dialog-centered modal-lg">
 					<div class="modal-content">
 						<div class="modal-header">
-							<h5 class="fw-bold">Add New Announcement</h5>
-							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+							<h5 class="fw-bold">Nouvelle annonce</h5>
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Fermer">
 								<i class="isax isax-close-circle5"></i>
 							</button>
 						</div>
@@ -83,42 +83,42 @@
 								<div class="row">
 									<div class="col-md-12">
 										<div class="mb-3">
-											<label class="form-label">Course <span class="text-danger"> *</span></label>
-											<mat-select class="custom-mat-select select" placeholder="Select">
-												<mat-option value="1">Select</mat-option>
-												<mat-option value="1">Information About UI/UX Design Degree</mat-option>
-												<mat-option value="1">Wordpress for Beginners - Master Wordpress Quickly</mat-option>
-												<mat-option value="1">Introduction to Python Programming</mat-option>
+											<label class="form-label">Formation <span class="text-danger"> *</span></label>
+											<mat-select class="custom-mat-select select" placeholder="Sélectionner">
+												<mat-option value="1">Sélectionner</mat-option>
+												<mat-option value="1">Conception d'interfaces (UI/UX)</mat-option>
+												<mat-option value="1">WordPress pour débutants</mat-option>
+												<mat-option value="1">Introduction à la programmation Python</mat-option>
 											</mat-select>
 										</div>
 									</div>
 									<div class="col-md-12">
 										<div class="mb-3">
-											<label class="form-label">Announcement Title <span class="text-danger"> *</span></label>
+											<label class="form-label">Titre de l'annonce <span class="text-danger"> *</span></label>
 											<input type="text" class="form-control">
 										</div>
 									</div>
 									<div class="col-md-12">
 										<div class="mb-3">
 											<label class="form-label">Description</label>
-											<textarea class="form-control" placeholder="Enter Description"></textarea>
+											<textarea class="form-control" placeholder="Saisissez la description"></textarea>
 										</div>
 									</div>
 									<div class="col-md-12">
 										<div class="mb-0">
-											<label class="form-label">Status <span class="text-danger"> *</span></label>
-											<mat-select class="custom-mat-select select" placeholder="Select">
-												<mat-option value="1">Select</mat-option>
-												<mat-option value="1">Published</mat-option>
-												<mat-option value="1">Draft</mat-option>
+											<label class="form-label">Statut <span class="text-danger"> *</span></label>
+											<mat-select class="custom-mat-select select" placeholder="Sélectionner">
+												<mat-option value="1">Sélectionner</mat-option>
+												<mat-option value="1">Publiée</mat-option>
+												<mat-option value="1">Brouillon</mat-option>
 											</mat-select>
 										</div>
 									</div>
 								</div>
 							</div>
 							<div class="modal-footer">
-								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Cancel</button>
-								<button class="btn btn-secondary rounded-pill" type="submit" data-bs-dismiss="modal">Submit</button>
+								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Annuler</button>
+								<button class="btn btn-secondary rounded-pill" type="submit" data-bs-dismiss="modal">Valider</button>
 							</div>
 						</form>
 					</div>
@@ -131,8 +131,8 @@
 				<div class="modal-dialog modal-dialog-centered modal-lg">
 					<div class="modal-content">
 						<div class="modal-header">
-							<h5 class="fw-bold">Edit Announcement</h5>
-							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+							<h5 class="fw-bold">Modifier l'annonce</h5>
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Fermer">
 								<i class="isax isax-close-circle5"></i>
 							</button>
 						</div>
@@ -141,42 +141,42 @@
 								<div class="row">
 									<div class="col-md-12">
 										<div class="mb-3">
-											<label class="form-label">Course <span class="text-danger"> *</span></label>
-											<mat-select class="custom-mat-select select" placeholder="Information About UI/UX Design Degree">
-												<mat-option value="1">Select</mat-option>
-												<mat-option value="1">Information About UI/UX Design Degree</mat-option>
-												<mat-option value="1">Wordpress for Beginners - Master Wordpress Quickly</mat-option>
-												<mat-option value="1">Introduction to Python Programming</mat-option>
+											<label class="form-label">Formation <span class="text-danger"> *</span></label>
+											<mat-select class="custom-mat-select select" placeholder="Conception d'interfaces (UI/UX)">
+												<mat-option value="1">Sélectionner</mat-option>
+												<mat-option value="1">Conception d'interfaces (UI/UX)</mat-option>
+												<mat-option value="1">WordPress pour débutants</mat-option>
+												<mat-option value="1">Introduction à la programmation Python</mat-option>
 											</mat-select>
 										</div>
 									</div>
 									<div class="col-md-12">
 										<div class="mb-3">
-											<label class="form-label">Announcement Title <span class="text-danger"> *</span></label>
+											<label class="form-label">Titre de l'annonce <span class="text-danger"> *</span></label>
 											<input type="text" class="form-control" value="Welcome to Introduction to Programming">
 										</div>
 									</div>
 									<div class="col-md-12">
 										<div class="mb-3">
 											<label class="form-label">Description</label>
-											<textarea class="form-control">Enter Description</textarea>
+											<textarea class="form-control">Saisissez la description</textarea>
 										</div>
 									</div>
 									<div class="col-md-12">
 										<div class="mb-0">
-											<label class="form-label">Status <span class="text-danger"> *</span></label>
-											<mat-select class="custom-mat-select select" placeholder="Published">
-												<mat-option value="1">Select</mat-option>
-												<mat-option value="1">Published</mat-option>
-												<mat-option value="1">Draft</mat-option>
+											<label class="form-label">Statut <span class="text-danger"> *</span></label>
+											<mat-select class="custom-mat-select select" placeholder="Publiée">
+												<mat-option value="1">Sélectionner</mat-option>
+												<mat-option value="1">Publiée</mat-option>
+												<mat-option value="1">Brouillon</mat-option>
 											</mat-select>
 										</div>
 									</div>
 								</div>
 							</div>
 							<div class="modal-footer">
-								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Cancel</button>
-								<button class="btn btn-secondary rounded-pill" type="submit" data-bs-dismiss="modal">Save Changes</button>
+								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Annuler</button>
+								<button class="btn btn-secondary rounded-pill" type="submit" data-bs-dismiss="modal">Enregistrer</button>
 							</div>
 						</form>
 					</div>
@@ -189,29 +189,27 @@
 				<div class="modal-dialog modal-dialog-centered modal-lg">
 					<div class="modal-content">
 						<div class="modal-header">
-							<h5 class="fw-bold">Announcement Details</h5>
-							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+							<h5 class="fw-bold">Détail de l'annonce</h5>
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Fermer">
 								<i class="isax isax-close-circle5"></i>
 							</button>
 						</div>
 						<div class="modal-body">
 							<div class="mb-3">
-								<h6 class="mb-1">Course</h6>
-								<p>Introduction to Programming - Python & Java</p>
+								<h6 class="mb-1">Formation</h6>
+								<p>Introduction à la programmation (Python et Java)</p>
 							</div>
 							<div class="mb-3">
-								<h6 class="mb-1">Title</h6>
-								<p>Guest Lecture Announcement</p>
+								<h6 class="mb-1">Titre</h6>
+								<p>Conférence d'un intervenant invité</p>
 							</div>
 							<div class="mb-3">
 								<h6 class="mb-1">Description</h6>
-								<p>I am excited to inform you that we will be having a guest lecture from , an expert . 
-									This will be an excellent opportunity to gain insight into and ask any questions you might have. 
-									Please make every effort to attend, as participation will count towards.
+								<p>Nous accueillerons prochainement un intervenant expert. Ce sera l'occasion d'approfondir le sujet et de poser toutes vos questions. Merci de faire votre possible pour y assister.
 								</p>
 							</div>
 							<div class="mb-0">
-								<h6 class="mb-1">Added On</h6>
+								<h6 class="mb-1">Ajoutée le</h6>
 								<p>26 Jul 2025, 01:30 PM</p>
 							</div>
 						</div>
@@ -229,11 +227,11 @@
 								<i class="isax isax-trash fs-24 text-danger"></i>
 							</span>
 							<div>
-								<h4 class="mb-2">Delete Announcements</h4>
-								<p class="mb-3">Are you sure you want to delete announcements?</p>
+								<h4 class="mb-2">Supprimer l'annonce</h4>
+								<p class="mb-3">Voulez-vous vraiment supprimer cette annonce ?</p>
 								<div class="d-flex align-items-center justify-content-center">
-									<a href="javascript:void(0);" class="btn bg-gray-100 rounded-pill me-2" data-bs-dismiss="modal">Cancel</a>
-									<a href="javascript:void(0);" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Yes, Delete</a>
+									<a href="javascript:void(0);" class="btn bg-gray-100 rounded-pill me-2" data-bs-dismiss="modal">Annuler</a>
+									<a href="javascript:void(0);" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Oui, supprimer</a>
 								</div>
 							</div>
 						</div>

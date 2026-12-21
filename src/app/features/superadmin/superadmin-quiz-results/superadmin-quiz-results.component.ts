@@ -109,7 +109,7 @@ export class SuperadminQuizResultsComponent implements OnInit {
     return name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() || '?';
   }
 
-  avatarColors = ['#E6F1FB,#0C447C', '#E1F5EE,#085041', '#EEEDFE,#3C3489', '#FAEEDA,#633806', '#F1EFE8,#444441'];
+  avatarColors = ['#E5F1F2,#00565D', '#E1F5EE,#085041', '#EEF6F6,#006F78', '#FAEEDA,#633806', '#F1EFE8,#444441'];
   getAvatarStyle(id: number): { bg: string; color: string } {
     const pair = this.avatarColors[id % this.avatarColors.length].split(',');
     return { bg: pair[0], color: pair[1] };

@@ -23,6 +23,18 @@ $radius:    12px;
   --ins-next-badge-text: #1d4ed8;
   --ins-next-badge-bd: #93c5fd;
 
+  // Pyramide (par défaut) : charte graphique, vert #006F78 et or #D4AF37
+  &.ins-theme-pyramide, &.ins-theme-nuit {
+    --ins-accent:       #006F78;
+    --ins-accent-lt:    #E5F1F2;
+    --ins-accent-bd:    #85B7EB;
+    --ins-next-bg:      #EEF6F6;
+    --ins-next-bd:      #d4e8fa;
+    --ins-next-badge-bg:  #dbeafe;
+    --ins-next-badge-text: #1d4ed8;
+    --ins-next-badge-bd: #93c5fd;
+  }
+
   &.ins-theme-ember {
     --ins-accent:       #EA580C;
     --ins-accent-lt:    #FFF7ED;

@@ -344,7 +344,7 @@
 
   .btn-primary {
     padding: 12px 28px;
-    background: #059669;
+    background: linear-gradient(135deg, #00565D 0%, #006F78 100%);
     color: #fff;
     border: none;
     border-radius: 10px;
@@ -354,7 +354,7 @@
     transition: all 0.2s;
 
     &:hover {
-      background: #047857;
+      background: linear-gradient(135deg, #004A50 0%, #00565D 100%);
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(5, 150, 105, 0.3);
     }
@@ -464,8 +464,8 @@
         }
 
         &.badge-info {
-          background: #dbeafe;
-          color: #2563eb;
+          background: #e5f1f2;
+          color: #006f78;
         }
 
         &.badge-warning {
@@ -494,8 +494,8 @@
         gap: 4px;
 
         &.catalogue {
-          background: #ede9fe;
-          color: #7c3aed;
+          background: #fbf7eb;
+          color: #8a6d12;
         }
 
         &.parcours {
@@ -608,7 +608,7 @@
       .btn-demand {
         flex: 1;
         padding: 10px 16px;
-        background: #059669;
+        background: linear-gradient(135deg, #00565D 0%, #006F78 100%);
         color: #fff;
         border: none;
         border-radius: 10px;
@@ -626,7 +626,7 @@
         }
 
         &:hover {
-          background: #047857;
+          background: linear-gradient(135deg, #004A50 0%, #00565D 100%);
           transform: translateY(-1px);
           box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
         }
@@ -671,7 +671,7 @@
 
   // Specific styles for catalogue and parcours cards
   &.catalogue-card {
-    border-left: 4px solid #7c3aed;
+    border-left: 4px solid #8a6d12;
   }
 
   &.parcours-card {

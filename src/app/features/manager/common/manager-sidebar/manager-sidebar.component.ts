@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -10,6 +10,7 @@ import { RoleRedirectService } from '../../../../core/services/role-redirect.ser
 import { HasPermissionDirective } from '../../../../directive/has-permission-directive.directive';
 import { EspaceOrigine, espaceOrigine } from '../manager-ui.utils';
 
+import { ManagerThemeService, ManagerTheme } from '../manager-theme.service';
 @Component({
   selector: 'app-manager-sidebar',
   templateUrl: './manager-sidebar.component.html',
@@ -17,6 +18,15 @@ import { EspaceOrigine, espaceOrigine } from '../manager-ui.utils';
   imports: [CommonModule, RouterLink, RouterLinkActive, HasPermissionDirective],
 })
 export class ManagerSidebarComponent implements OnInit, OnDestroy {
+  /** Thème du menu (les dashboards KPI de l'espace suivent le même thème). */
+  private readonly themeService = inject(ManagerThemeService);
+  sidebarTheme: ManagerTheme = this.themeService.theme$.value;
+
+  setTheme(theme: ManagerTheme): void {
+    this.sidebarTheme = theme;
+    this.themeService.setTheme(theme);
+  }
+
   public routes = routes;
   currentUser: any = null;
   statut: ManagerStatut | null = null;

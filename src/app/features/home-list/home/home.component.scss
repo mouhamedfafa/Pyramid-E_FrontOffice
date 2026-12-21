@@ -34,7 +34,7 @@
     position: relative;
     overflow: hidden;
     border-radius: 18px;
-    background: #0f172a;
+    background: #063B41;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
     max-width: 960px;
     margin: 0 auto;
@@ -52,7 +52,7 @@
       min-height: 420px;
       border: 0;
       border-radius: 18px;
-      background: #0f172a;
+      background: #063B41;
     }
 
     .video-frame {
@@ -115,6 +115,17 @@
   z-index: 0;
   overflow: hidden;
 
+  // Voile vert nuit (charte) sous le texte : la photo est très claire à gauche.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(6, 59, 65, 0.92) 0%, rgba(6, 59, 65, 0.8) 34%, rgba(6, 59, 65, 0.35) 56%, rgba(6, 59, 65, 0) 70%);
+    z-index: 0;
+    pointer-events: none;
+    @media (max-width: 991px) { background: rgba(6, 59, 65, 0.78); }
+  }
+
   .container {
     position: relative;
     z-index: 1;
@@ -129,7 +140,7 @@
       background-color: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 8px 20px;
-      color: #F5A623;
+      color: #E9CB66;
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 1px;
@@ -146,7 +157,7 @@
       max-width: 600px;
 
       span {
-        color: #F5A623;
+        color: #D4AF37;
       }
 
       @media (max-width: 991px) {
@@ -161,7 +172,7 @@
     }
 
     .hero-description {
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.94);
       font-size: 16px;
       line-height: 1.7;
       margin-bottom: 32px;
@@ -170,8 +181,8 @@
 
     .btn-demo {
       display: inline-block;
-      background-color: #F5A623;
-      color: #fff;
+      background-color: #D4AF37;
+      color: #0E2A2E;
       font-size: 16px;
       font-weight: 600;
       padding: 14px 32px;
@@ -180,8 +191,8 @@
       transition: background-color 0.3s ease;
 
       &:hover {
-        background-color: #e09515;
-        color: #fff;
+        background-color: #E9CB66;
+        color: #0E2A2E;
       }
     }
   }
@@ -362,8 +373,8 @@
       color: #2e7d32;
     }
     &.badge-orange {
-      background: #fff3e0;
-      color: #e65100;
+      background: #FBF7EB;
+      color: #9A7A16;
     }
   }
 
@@ -449,7 +460,8 @@
 
 .why-section {
   padding: 80px 0;
-  background-color: #1a1a2e;
+  background-color: #063B41;
+  scroll-margin-top: 70px;
 
   .why-header {
     margin-bottom: 48px;
@@ -475,7 +487,8 @@
   }
 
   .why-card {
-    background: #222240;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
     padding: 32px 28px;
     height: 100%;
@@ -495,7 +508,7 @@
 
     i {
       font-size: 22px;
-      color: #fff;
+      color: #E9CB66;
     }
   }
 
@@ -537,6 +550,7 @@
 .cta-section {
   padding: 100px 0;
   background: #e8f4f5;
+  scroll-margin-top: 70px;
 
   .cta-title {
     font-size: 42px;
@@ -560,8 +574,8 @@
 
   .btn-cta {
     display: inline-block;
-    background: #D4A843;
-    color: #fff;
+    background: #D4AF37;
+    color: #0E2A2E;
     font-size: 16px;
     font-weight: 600;
     padding: 16px 36px;
@@ -570,8 +584,8 @@
     transition: background-color 0.3s ease;
 
     &:hover {
-      background: #c0952e;
-      color: #fff;
+      background: #E9CB66;
+      color: #0E2A2E;
     }
   }
 }

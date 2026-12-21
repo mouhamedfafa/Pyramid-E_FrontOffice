@@ -16,6 +16,8 @@ export interface TransportDashboard {
 export interface MoteurDashboard {
   demarrer(): Promise<void>;
   detruire(): void;
+  /** Nouveau rendu, après un changement de thème (couleurs relues dans les variables CSS de l'hôte). */
+  rafraichir(): void;
 }
 
 export function creerMoteurDashboard(shadow: ShadowRoot, racine: HTMLElement, transport: TransportDashboard, libelleUtilisateur: string): MoteurDashboard {
@@ -38,6 +40,9 @@ export function creerMoteurDashboard(shadow: ShadowRoot, racine: HTMLElement, tr
   };
 /* Configuration injectée à la construction (build.py). Aucun secret ici : uniquement des paramètres publics. */
 var PY_CONFIG = {mode:'prod',realm:'',profiles:[]};
+/* Couleurs du thème : variables CSS de l'hôte (fixées par le composant selon le thème choisi), relues à chaque rendu. */
+var PAL={teal:'#006F78',teal2:'#0B8E96',tealpale:'#8FC3C7',gold:'#D4AF37',goldl:'#E9CB66',gold2:'#9A7A16'};
+function lirePalette(){ try{ var cs=getComputedStyle(shadow.host); Object.keys(PAL).forEach(function(k){ var v=cs.getPropertyValue('--'+k).trim(); if(/^#[0-9a-fA-F]{6}$/.test(v)) PAL[k]=v; }); }catch(e){} }
 
 /* ═══ Utilitaires purs (sans DOM) — testables sous Node ═══ */
 var OK='#1E8A5A', WARN='#C8860A', BAD='#C2412D', LVC=[OK,WARN,BAD];
@@ -337,11 +342,11 @@ function rowSpark(k,col){
     '<line x1="0" x2="'+W+'" y1="'+ty+'" y2="'+ty+'" class="rs-thr"/>'+
     '<polygon points="'+X(0).toFixed(1)+','+H+' '+pts+' '+X(h.length-1).toFixed(1)+','+H+'" fill="url(#'+id+')"/>'+
     '<polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+
-    '<circle cx="'+X(h.length-1).toFixed(1)+'" cy="'+Y(h[h.length-1]).toFixed(1)+'" r="3.6" fill="#D4AF37" stroke="#fff" stroke-width="1.5"/></svg>';
+    '<circle cx="'+X(h.length-1).toFixed(1)+'" cy="'+Y(h[h.length-1]).toFixed(1)+'" r="3.6" fill="'+PAL.gold+'" stroke="#fff" stroke-width="1.5"/></svg>';
 }
 /* Répartition en deux (ou plus) parts */
 function rowSplit(k){
-  var t=k.split.reduce(function(a,x){return a+Math.max(0,x.value);},0)||1, C=['#D4AF37','#006F78','#0B8E96','#9A7A16'];
+  var t=k.split.reduce(function(a,x){return a+Math.max(0,x.value);},0)||1, C=[PAL.gold,PAL.teal,PAL.teal2,PAL.gold2];
   return '<div class="rsplit"><div class="rsp-bar">'+k.split.map(function(x,i){return '<span style="width:'+(Math.max(0,x.value)/t*100).toFixed(1)+'%;background:'+C[i%4]+'"></span>';}).join('')+'</div>'+
     '<div class="rsp-leg">'+k.split.map(function(x,i){return '<span><i style="background:'+C[i%4]+'"></i>'+esc(x.label)+' '+Math.round(Math.max(0,x.value)/t*100)+' %</span>';}).join('')+'</div></div>';
 }
@@ -361,7 +366,7 @@ function histChart(k){
   var bw=(W-L-10)/n, Y=function(v){return T+(H-T-B)*(1-v/mx);}, now=new Date(), g='';
   for(var t=0;t<=4;t++){ var v=mx*t/4, y=Y(v).toFixed(1); g+='<line x1="'+L+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" class="hc-grid"/><text x="'+(L-8)+'" y="'+(+y+4)+'" class="hc-ax" text-anchor="end">'+fmtN(Math.round(v*10)/10)+'</text>'; }
   var bars=h.map(function(v,i){
-    var lv=lvl({n:v,dir:k.dir,warn:k.warn,crit:k.crit}), last=i===n-1, c=lv?LVC[lv]:(last?'#006F78':'#8FC3C7'), x=L+i*bw+bw*.18, y=Y(v);
+    var lv=lvl({n:v,dir:k.dir,warn:k.warn,crit:k.crit}), last=i===n-1, c=lv?LVC[lv]:(last?PAL.teal:PAL.tealpale), x=L+i*bw+bw*.18, y=Y(v);
     var m=MOIS[(now.getMonth()-(n-1-i)+120)%12];
     return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw*.64).toFixed(1)+'" height="'+Math.max(1,H-B-y).toFixed(1)+'" rx="3" fill="'+c+'"><title>'+esc(m)+' : '+fmtN(v)+esc(k.unit)+'</title></rect>'+
       (last?'<text x="'+(x+bw*.32).toFixed(1)+'" y="'+(y-6).toFixed(1)+'" class="hc-last" text-anchor="middle">'+fmtN(v)+'</text>':'')+
@@ -403,7 +408,7 @@ function heroParts(k,col,l,acc){
   return o;
 }
 function heroCard(k,acc,feat){
-  var l=lvl(k), col=LVC[l], f=feat&&!l, P=heroParts(k,col,l,f?'#E9CB66':acc), rank=k.widget&&k.widget.type==='rank';
+  var l=lvl(k), col=LVC[l], f=feat&&!l, P=heroParts(k,col,l,f?PAL.goldl:acc), rank=k.widget&&k.widget.type==='rank';
   var open=true;
   return '<div class="hcard'+(f?' feat':'')+(k.na?' na':'')+(l?' flagged lv'+l:'')+(open?' clickable':'')+'"'+(rank?' id="rk_'+esc(k.id)+'"':'')+(open?' data-act="openKpi" data-arg="'+esc(k.id)+'"':'')+'>'+
     '<div class="hc-top"><span class="hlbl">'+kdef(k)+'</span>'+pinBtn(k,VCTX.pins)+'</div>'+
@@ -421,7 +426,7 @@ function heroGrid(list,acc){
   return h+'</div>';
 }
 function catRow(k){
-  var l=lvl(k), col=l?LVC[l]:'#006F78', viz=rowViz(k,col), dr=VCTX.drill.indexOf(k.id)>=0, hc=true;
+  var l=lvl(k), col=l?LVC[l]:PAL.teal, viz=rowViz(k,col), dr=VCTX.drill.indexOf(k.id)>=0, hc=true;
   return '<div class="cat-row'+(l?' lv'+l:'')+(hc?' has-hist':'')+'">'+
     '<div class="crow-main"'+(hc?' data-act="toggleRow" role="button" tabindex="0" aria-expanded="false"':'')+'><span class="st-dot '+(k.na?'na':'lv'+l)+'" title="'+(k.na?'Donnée non disponible':LVL_TXT[l])+'"></span>'+
     '<span class="crow-lbl">'+kdef(k)+(k.titulaire?'<span class="tit-chip">Titulaire : '+esc(k.titulaire.label)+'</span>':'')+
@@ -441,7 +446,7 @@ function pulseHTML(p,a){
   var c=[0,0,0]; all.forEach(function(k){c[lvl(k)]++;});
   var pct=Math.round(c[0]/n*100), r=34, circ=2*Math.PI*r, nO=a.own.length, nW=a.watched.length;
   var ring='<svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="'+r+'" stroke="rgba(255,255,255,.14)" stroke-width="9" fill="none"/>'+
-    '<circle cx="44" cy="44" r="'+r+'" stroke="#E9CB66" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="'+(pct/100*circ).toFixed(1)+' '+circ.toFixed(1)+'" transform="rotate(-90 44 44)"/>'+
+    '<circle cx="44" cy="44" r="'+r+'" stroke="'+PAL.goldl+'" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="'+(pct/100*circ).toFixed(1)+' '+circ.toFixed(1)+'" transform="rotate(-90 44 44)"/>'+
     '<text x="44" y="50" text-anchor="middle" class="pl-pct">'+pct+'%</text></svg>';
   var tile=function(cls,num,lbl){ return '<div class="pl-tile '+cls+'"><b>'+num+'</b><span><i></i>'+lbl+'</span></div>'; };
   return '<section class="pulse"><div class="pl-ring">'+ring+'</div><div class="pl-txt"><div class="pl-k">Santé des indicateurs</div>'+
@@ -571,7 +576,7 @@ function flagBannerHTML(a){
 /* ── Assemblage ── */
 function dashboardHTML(p,ui,alerts,ai){
   VCTX={pins:p.pins||[],drill:p.drillable||[],ai:ai||null};
-  var acc='#006F78', h=pulseHTML(p,alerts)+adminBarHTML(p.admin)+synthHTML(p);
+  var acc=PAL.teal, h=pulseHTML(p,alerts)+adminBarHTML(p.admin)+synthHTML(p);
   if(p.nudges.length) h+='<div class="nudge-box"><div class="nh"><span class="nh-ico">'+ico('⚠')+'</span>Actions requises <em>'+p.nudges.length+'</em></div>'+p.nudges.map(function(n,i){return '<div class="nudge-row"><span class="nn">'+(i+1)+'</span><span>'+esc(n)+'</span></div>';}).join('')+'</div>';
   p.notices.forEach(function(n){ h+='<div class="lock-note">'+ico('🔒')+'<span>'+esc(n)+'</span></div>'; });
   h+=filterBarHTML(p.filters)+scopeNoteHTML(p.filters)+pinnedHTML(p,acc)+heroGrid(p.hero,acc);
@@ -591,15 +596,15 @@ BLOCKS['chart-mrr']={
     var line=b.line.map(function(v,i){return (i?'L':'M')+xs[i].toFixed(1)+' '+ty(v).toFixed(1);}).join(' ');
     var s='<svg viewBox="0 0 '+W+' 262" role="img" aria-label="'+esc(b.title)+'">';
     for(var g=lo;g<=hi;g+=Math.max(1,Math.round(rng/3))){ s+='<line x1="'+x0+'" x2="'+x1+'" y1="'+ty(g)+'" y2="'+ty(g)+'" stroke="#E6EEEF"/><text x="'+(x0-8)+'" y="'+(ty(g)+3)+'" text-anchor="end" font-size="9" fill="#7D9599">'+g+' M</text>'; }
-    s+='<path d="'+line+' L'+xs[n-1]+' 135 L'+xs[0]+' 135 Z" fill="#006F78" opacity=".07"/><path d="'+line+'" fill="none" stroke="#006F78" stroke-width="2.4" stroke-linejoin="round"/>';
-    b.line.forEach(function(v,i){ s+='<circle cx="'+xs[i]+'" cy="'+ty(v)+'" r="3.2" fill="#fff" stroke="#006F78" stroke-width="2"/>'; });
-    s+='<text x="'+xs[n-1]+'" y="'+(ty(b.line[n-1])-10)+'" text-anchor="end" font-size="11" font-weight="700" fill="#006F78">'+fmtN(b.line[n-1])+' M</text>';
+    s+='<path d="'+line+' L'+xs[n-1]+' 135 L'+xs[0]+' 135 Z" fill="'+PAL.teal+'" opacity=".07"/><path d="'+line+'" fill="none" stroke="'+PAL.teal+'" stroke-width="2.4" stroke-linejoin="round"/>';
+    b.line.forEach(function(v,i){ s+='<circle cx="'+xs[i]+'" cy="'+ty(v)+'" r="3.2" fill="#fff" stroke="'+PAL.teal+'" stroke-width="2"/>'; });
+    s+='<text x="'+xs[n-1]+'" y="'+(ty(b.line[n-1])-10)+'" text-anchor="end" font-size="11" font-weight="700" fill="'+PAL.teal+'">'+fmtN(b.line[n-1])+' M</text>';
     var mx=Math.max.apply(null,b.bars.concat([b.barWarn*2,0.1])), base=222;
     s+='<text x="'+x0+'" y="158" font-size="9.5" font-weight="700" fill="#4E6569">New MRR par mois (M F CFA)</text>';
-    b.bars.forEach(function(v,i){ var h=v/mx*52; s+='<rect x="'+(xs[i]-13)+'" y="'+(base-h)+'" width="26" height="'+h+'" rx="3" fill="'+(v<b.barWarn?'#F59E0B':'#D4AF37')+'" opacity=".85"/><text x="'+xs[i]+'" y="'+(base-h-4)+'" text-anchor="middle" font-size="9" fill="#4E6569">'+fmtN(v)+'</text>'; });
+    b.bars.forEach(function(v,i){ var h=v/mx*52; s+='<rect x="'+(xs[i]-13)+'" y="'+(base-h)+'" width="26" height="'+h+'" rx="3" fill="'+(v<b.barWarn?'#F59E0B':PAL.gold)+'" opacity=".85"/><text x="'+xs[i]+'" y="'+(base-h-4)+'" text-anchor="middle" font-size="9" fill="#4E6569">'+fmtN(v)+'</text>'; });
     b.labels.forEach(function(l,i){ s+='<text x="'+xs[i]+'" y="240" text-anchor="middle" font-size="9.5" fill="#7D9599">'+esc(l)+'</text>'; });
     return '<div class="chart-card"><div class="chart-head"><div><div class="chart-title">'+esc(b.title)+'</div><div class="chart-sub">'+esc(b.subtitle)+'</div></div></div>'+s+'</svg>'+
-      '<div class="legend"><span><i style="background:#006F78"></i>'+esc(b.lineLegend)+'</span><span><i style="background:#D4AF37"></i>'+esc(b.barLegend)+'</span><span><i style="background:#F59E0B"></i>'+esc(b.warnLegend)+'</span></div></div>';
+      '<div class="legend"><span><i style="background:'+PAL.teal+'"></i>'+esc(b.lineLegend)+'</span><span><i style="background:'+PAL.gold+'"></i>'+esc(b.barLegend)+'</span><span><i style="background:#F59E0B"></i>'+esc(b.warnLegend)+'</span></div></div>';
   }
 };
 BLOCKS['chart-bugs']={
@@ -612,12 +617,12 @@ BLOCKS['chart-bugs']={
     [0.25,0.5,0.75,1].forEach(function(g){var y=base-g*H/1.18; s+='<line x1="'+x0+'" x2="'+(W-6)+'" y1="'+y+'" y2="'+y+'" stroke="#E6EEEF"/>';});
     for(var i=0;i<n;i++){
       var cx=x0+gw*i+gw/2, h1=b.registered[i]/mx*H, h2=b.resolved[i]/mx*H, bw=Math.min(24,gw/3.2);
-      s+='<rect x="'+(cx-bw-2)+'" y="'+(base-h1)+'" width="'+bw+'" height="'+h1+'" rx="3" fill="#006F78"/><text x="'+(cx-bw/2-2)+'" y="'+(base-h1-4)+'" text-anchor="middle" font-size="9.5" fill="#4E6569">'+fmtN(b.registered[i])+'</text>';
-      s+='<rect x="'+(cx+2)+'" y="'+(base-h2)+'" width="'+bw+'" height="'+h2+'" rx="3" fill="#D4AF37"/><text x="'+(cx+bw/2+2)+'" y="'+(base-h2-4)+'" text-anchor="middle" font-size="9.5" fill="#4E6569">'+fmtN(b.resolved[i])+'</text>';
+      s+='<rect x="'+(cx-bw-2)+'" y="'+(base-h1)+'" width="'+bw+'" height="'+h1+'" rx="3" fill="'+PAL.teal+'"/><text x="'+(cx-bw/2-2)+'" y="'+(base-h1-4)+'" text-anchor="middle" font-size="9.5" fill="#4E6569">'+fmtN(b.registered[i])+'</text>';
+      s+='<rect x="'+(cx+2)+'" y="'+(base-h2)+'" width="'+bw+'" height="'+h2+'" rx="3" fill="'+PAL.gold+'"/><text x="'+(cx+bw/2+2)+'" y="'+(base-h2-4)+'" text-anchor="middle" font-size="9.5" fill="#4E6569">'+fmtN(b.resolved[i])+'</text>';
       s+='<text x="'+cx+'" y="'+(base+16)+'" text-anchor="middle" font-size="10" fill="#7D9599">'+esc(b.labels[i])+'</text>';
     }
     return '<div class="chart-card"><div class="chart-head"><div><div class="chart-title">'+esc(b.title)+'</div><div class="chart-sub">'+esc(b.subtitle)+'</div></div></div>'+s+'</svg>'+
-      '<div class="legend"><span><i style="background:#006F78"></i>Enregistrés</span><span><i style="background:#D4AF37"></i>Résolus</span></div><div class="chart-note">'+esc(b.note)+'</div></div>';
+      '<div class="legend"><span><i style="background:'+PAL.teal+'"></i>Enregistrés</span><span><i style="background:'+PAL.gold+'"></i>Résolus</span></div><div class="chart-note">'+esc(b.note)+'</div></div>';
   }
 };
 
@@ -915,6 +920,7 @@ var App={
   fail:function(e){ Screens.show(e&&e.kind&&Screens.TEXT[e.kind]?e.kind:'error'); },
 
   render:function(){
+    lirePalette();
     var p=App.payload, m=p.meta;
     var set=function(id,fn){ var el=document.getElementById(id); if(el) fn(el); };
     set('topbar',function(e){e.style.display='';});
@@ -1079,6 +1085,9 @@ var App={
       };
       App.session = { userLabel: libelleUtilisateur };
       return App.load();
+    },
+    rafraichir: function () {
+      if (App.payload) App.render();
     },
     detruire: function () {
       __ecouteurs.forEach(function (x) { x[0].removeEventListener(x[1], x[2], x[3]); });

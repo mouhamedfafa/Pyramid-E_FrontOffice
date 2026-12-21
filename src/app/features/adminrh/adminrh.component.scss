@@ -20,6 +20,15 @@ $radius:      14px;
   --arh-accent-border: #f0ddb0;
   --arh-accent-text:  #92710a;
 
+  // Pyramide (par défaut) : charte graphique, vert #006F78 et or #D4AF37
+  &.arh-theme-pyramide, &.arh-theme-nuit {
+    --arh-accent:       #D4AF37;
+    --arh-accent-dark:  #9A7A16;
+    --arh-accent-light: #fdf6e8;
+    --arh-accent-border: #f0ddb0;
+    --arh-accent-text:  #92710a;
+  }
+
   &.arh-theme-teal {
     --arh-accent:       #0F6E56;
     --arh-accent-dark:  #0a5a46;
@@ -260,4 +269,10 @@ $radius:      14px;
 
 @media (max-width: 480px) {
   .arh-stats-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+}
+
+// Thème Pyramide : initiales en or foncé et texte foncé sur le bouton or (le blanc sur l'or ne se lit pas).
+.content.arh-theme-pyramide, .content.arh-theme-nuit {
+  .arh-av { color: #9A7A16; }
+  .arh-btn.arh-btn-primary { color: #0E2A2E; }
 }

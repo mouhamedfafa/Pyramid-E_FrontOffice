@@ -15,14 +15,14 @@
 <div *ngIf="error" class="alert alert-danger alert-dismissible fade show mx-3" role="alert">
     <i class="fas fa-exclamation-triangle me-2"></i>
     <strong>Erreur !</strong> {{ error }}
-    <button type="button" class="btn-close" (click)="error = ''" aria-label="Close"></button>
+    <button type="button" class="btn-close" (click)="error = ''" aria-label="Fermer"></button>
 </div>
 
 <!-- Success State -->
 <div *ngIf="success" class="alert alert-success alert-dismissible fade show mx-3" role="alert">
     <i class="fas fa-check-circle me-2"></i>
     <strong>Succès !</strong> {{ success }}
-    <button type="button" class="btn-close" (click)="success = ''" aria-label="Close"></button>
+    <button type="button" class="btn-close" (click)="success = ''" aria-label="Fermer"></button>
 </div>
 
 <!-- Course Form -->
@@ -181,7 +181,7 @@
                                             <!-- Objectifs -->
                                             <div class="col-md-6 mb-3">
                                                 <label class="form-label">
-                                                    <i class="fas fa-bullseye me-1" style="color:#C4900A"></i> Objectifs
+                                                    <i class="fas fa-bullseye me-1" style="color:#9A7A16"></i> Objectifs
                                                 </label>
                                                 <div class="pf-tags-wrap">
                                                     <span *ngFor="let obj of objectifs; let i = index" class="pf-tag">

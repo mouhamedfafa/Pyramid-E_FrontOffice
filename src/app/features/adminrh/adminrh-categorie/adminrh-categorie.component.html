@@ -2,7 +2,7 @@
     <div class="page-title d-flex align-items-center justify-content-between">
         <h5>Catégories de Formation</h5>
         <div>
-            <a href="javascript:void(0);" class="btn btn-secondary d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#add_categorie">
+            <a href="javascript:void(0);" class="btn btn-primary d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#add_categorie">
                 <i class="isax isax-add-circle me-1"></i>Ajouter Catégorie
             </a>
         </div>
@@ -17,10 +17,10 @@
                         <!-- Icône et couleur -->
                         <div class="col-md-1">
                             <div class="categorie-icon d-flex align-items-center justify-content-center rounded" 
-                                 [style.background-color]="categorie.couleur" 
+                                 [style.border-left-color]="categorie.couleur || '#80B7BC'" 
                                  style="width: 50px; height: 50px;">
                                 <i [class]="getIconClass(categorie.icone)" 
-                                   style="font-size: 1.5rem; color: white;"></i>
+                                   style="font-size: 1.5rem;"></i>
                             </div>
                         </div>
                         
@@ -96,7 +96,7 @@
                 <i class="isax isax-category text-muted" style="font-size: 4rem;"></i>
                 <h6 class="text-muted mt-3">Aucune catégorie trouvée</h6>
                 <p class="text-muted">Commencez par créer votre première catégorie de formation</p>
-                <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#add_categorie">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add_categorie">
                     <i class="isax isax-add-circle me-2"></i>Ajouter une catégorie
                 </button>
             </div>
@@ -111,7 +111,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5>{{ editMode ? 'Modifier la Catégorie' : 'Ajouter une Nouvelle Catégorie' }}</h5>
-                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="resetForm()">
+                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Fermer" (click)="resetForm()">
                     <i class="isax isax-close-circle5"></i>
                 </button>
             </div>
@@ -190,17 +190,17 @@
                     <!-- Aperçu de la catégorie -->
                     <div class="mb-3" *ngIf="categorieForm.value.couleur && categorieForm.value.icone">
                         <label class="form-label">Aperçu</label>
-                        <div class="d-flex align-items-center justify-content-center p-3 rounded" 
-                             [style.background-color]="categorieForm.value.couleur" 
+                        <div class="categorie-icon d-flex align-items-center justify-content-center p-3 rounded" 
+                             [style.border-left-color]="categorieForm.value.couleur || '#80B7BC'" 
                              style="max-width: 200px; height: 80px;">
                             <i [class]="getIconClass(categorieForm.value.icone)" 
-                               style="font-size: 2rem; color: white;"></i>
+                               style="font-size: 2rem;"></i>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button class="btn btn-light rounded-pill me-2" type="button" data-bs-dismiss="modal" (click)="resetForm()">Annuler</button>
-                    <button class="btn btn-secondary rounded-pill" type="submit" [disabled]="categorieForm.invalid" data-bs-dismiss="modal">
+                    <button class="btn btn-primary rounded-pill" type="submit" [disabled]="categorieForm.invalid" data-bs-dismiss="modal">
                         {{ editMode ? 'Modifier' : 'Créer' }}
                     </button>
                 </div>
@@ -215,17 +215,17 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5>Détails de la Catégorie</h5>
-                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Fermer">
                     <i class="isax isax-close-circle5"></i>
                 </button>
             </div>
             <div class="modal-body" *ngIf="selectedCategorie">
                 <div class="text-center mb-4">
-                    <div class="d-flex align-items-center justify-content-center p-4 rounded mx-auto" 
-                         [style.background-color]="selectedCategorie.couleur" 
+                    <div class="categorie-icon d-flex align-items-center justify-content-center p-4 rounded mx-auto" 
+                         [style.border-left-color]="selectedCategorie.couleur || '#80B7BC'" 
                          style="width: 150px; height: 150px;">
                         <i [class]="getIconClass(selectedCategorie.icone)" 
-                           style="font-size: 4rem; color: white;"></i>
+                           style="font-size: 4rem;"></i>
                     </div>
                 </div>
                 
@@ -291,7 +291,7 @@
                     </p>
                     <div class="d-flex align-items-center justify-content-center">
                         <a href="javascript:void(0);" class="btn bg-gray-100 rounded-pill me-2" data-bs-dismiss="modal">Annuler</a>
-                        <a href="javascript:void(0);" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal" (click)="confirmDelete()">Oui, Supprimer</a>
+                        <a href="javascript:void(0);" class="btn btn-danger rounded-pill" data-bs-dismiss="modal" (click)="confirmDelete()">Oui, supprimer</a>
                     </div>
                 </div>
             </div>

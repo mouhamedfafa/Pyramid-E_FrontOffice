@@ -24,7 +24,7 @@ export class StudentSidebarComponent implements OnInit, OnDestroy {
   public base: any; public page: any; public last: any;
 
   isCollapsed = false;
-  sidebarTheme: StudentTheme = 'teal';
+  sidebarTheme: StudentTheme = 'nuit';
 
   openGroups: Record<string, boolean> = {
     formations:  false,

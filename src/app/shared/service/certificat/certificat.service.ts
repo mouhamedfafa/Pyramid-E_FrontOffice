@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
+import * as QRCode from 'qrcode';
 import { environment } from '../../../../environments/environment';
 
 export interface CertificatEmploye {
@@ -90,8 +91,8 @@ export const DEFAULT_CERT_CONFIG: CertConfig = {
   entreprise_nom: '',
   entreprise_sous_titre: 'Learning Management System',
   logo_url: '',
-  couleur_principale: '#059669',
-  accroche: 'a complété avec succès la formation',
+  couleur_principale: '#006F78',   // vert de la charte graphique
+  accroche: 'a suivi et complété avec succès la formation',
   signataire_nom: '',
   signataire_role: 'Responsable RH',
   duree_validite: '1 an',
@@ -101,8 +102,15 @@ export const DEFAULT_CERT_CONFIG: CertConfig = {
   show_qr: true,
   show_numero: true,
   show_date_expiration: true,
-  bg_couleur: '#FAFBFF',
+  bg_couleur: '#FFFFFF',
 };
+
+/** Taille du certificat : A4 paysage à 96 ppp (297 × 210 mm). */
+export const CERT_LARGEUR = 1123;
+export const CERT_HAUTEUR = 794;
+
+/** Or de la charte graphique : accent du certificat (vagues, nom du titulaire, sceau). */
+const OR = '#D4AF37';
 
 @Injectable({ providedIn: 'root' })
 export class CertificatService {
@@ -115,74 +123,65 @@ export class CertificatService {
     return this.http.get<Certificat[]>(`${this.apiUrl}/certificats`);
   }
 
-  async downloadPdf(cert: Certificat, config?: Partial<CertConfig>): Promise<void> {
-    // ✅ Utiliser le modèle du certificat s'il existe, sinon utiliser la config passée en paramètre
+  /**
+   * Configuration appliquée à un certificat : valeurs par défaut, puis modèle du certificat
+   * (config ou template_html en JSON), puis surcharge éventuelle (modèle de l'entreprise, éditeur).
+   */
+  configDuCertificat(cert: Certificat | null, surcharge?: Partial<CertConfig> | null): CertConfig {
     let cfg: CertConfig = { ...DEFAULT_CERT_CONFIG };
-
-    if (cert.modele?.config) {
+    if (cert?.modele?.config) {
       cfg = { ...cfg, ...cert.modele.config };
-      console.log('✅ Config du modèle appliquée:', cfg);
-    } else if (cert.modele?.template_html) {
-      // Si template_html contient la config en JSON
+    } else if (cert?.modele?.template_html) {
       try {
-        const parsedConfig = JSON.parse(cert.modele.template_html);
-        if (parsedConfig && typeof parsedConfig === 'object') {
-          cfg = { ...cfg, ...parsedConfig };
-          console.log('✅ Config du template_html appliquée:', cfg);
-        }
-      } catch (e) {
-        console.warn('⚠️ Impossible de parser le modèle de certificat', e);
+        const modele = JSON.parse(cert.modele.template_html);
+        if (modele && typeof modele === 'object') cfg = { ...cfg, ...modele };
+      } catch {
+        // Modèle illisible : valeurs par défaut.
       }
     }
+    if (surcharge) cfg = { ...cfg, ...surcharge };
+    return cfg;
+  }
 
-    // Appliquer la config manuelle par-dessus si fournie
-    if (config) {
-      cfg = { ...cfg, ...config };
-    }
+  /** Adresse publique de vérification du certificat (page /verify-certificate). */
+  urlVerification(code: string): string {
+    return `${window.location.origin}/verify-certificate?code=${encodeURIComponent(code)}`;
+  }
 
-    // ✅ Convertir le logo en Base64 via le proxy pour éviter les problèmes CORS
-    if (cfg.logo_url) {
-      console.log('📋 Logo URL avant traitement:', cfg.logo_url);
+  /** QR code (image en data URL) menant à la page publique de vérification. */
+  async qrVerification(code: string): Promise<string> {
+    return QRCode.toDataURL(this.urlVerification(code), {
+      margin: 1, width: 240, errorCorrectionLevel: 'M',
+      color: { dark: '#0E2A2E', light: '#FFFFFF' },
+    });
+  }
 
+  async downloadPdf(cert: Certificat, config?: Partial<CertConfig>): Promise<void> {
+    const cfg = this.configDuCertificat(cert, config);
+
+    // Logo converti en Base64 via le proxy de l'API, pour éviter les problèmes CORS dans html2canvas.
+    if (cfg.logo_url && !cfg.logo_url.startsWith('data:')) {
       try {
-        // Extraire le chemin relatif du logo
-        let logoPath = cfg.logo_url;
-
-        // Si l'URL est complète (http/https), extraire le chemin après /storage/
-        if (logoPath.startsWith('http://') || logoPath.startsWith('https://')) {
-          const match = logoPath.match(/\/storage\/(.+)$/);
-          if (match) {
-            logoPath = match[1]; // Ex: "certificats/logos/5/xxx.png"
-          }
+        let chemin = cfg.logo_url;
+        if (/^https?:\/\//.test(chemin)) {
+          const m = chemin.match(/\/storage\/(.+)$/);
+          if (m) chemin = m[1];
+        } else if (chemin.startsWith('/storage/')) {
+          chemin = chemin.substring(9);
         }
-        // Si l'URL commence par /storage/, enlever le préfixe
-        else if (logoPath.startsWith('/storage/')) {
-          logoPath = logoPath.substring(9); // Enlever "/storage/"
-        }
-
-        console.log('📂 Chemin extrait pour le proxy:', logoPath);
-
-        // Utiliser le proxy API pour obtenir l'image avec les en-têtes CORS
-        const proxyUrl = `${this.apiUrl}/certificats/logo-proxy?path=${encodeURIComponent(logoPath)}`;
-        console.log('🔗 URL du proxy:', proxyUrl);
-
-        cfg.logo_url = await this.imageToBase64(proxyUrl);
-        console.log('✅ Logo converti en Base64 (taille:', cfg.logo_url.length, 'caractères)');
+        cfg.logo_url = await this.imageToBase64(`${this.apiUrl}/certificats/logo-proxy?path=${encodeURIComponent(chemin)}`);
       } catch (err) {
-        console.error('❌ Impossible de convertir le logo en Base64:', err);
-        console.error('URL du logo originale:', cfg.logo_url);
-        // Continuer sans le logo
+        console.error('Logo du certificat indisponible, certificat généré sans logo :', err);
         cfg.logo_url = '';
       }
-    } else {
-      console.log('⚠️ Pas de logo_url dans la config');
     }
 
-    const html = this.buildCertHtml(cert, cfg);
+    const qr = cfg.show_qr && cert.code_unique ? await this.qrVerification(cert.code_unique) : '';
+    await this.policesChargees();
 
     const wrapper = document.createElement('div');
-    wrapper.style.cssText = 'position:fixed;top:-9999px;left:-9999px;z-index:-1;pointer-events:none;';
-    wrapper.innerHTML = html;
+    wrapper.style.cssText = 'position:fixed;top:0;left:-20000px;z-index:-1;pointer-events:none;';
+    wrapper.innerHTML = this.construireHtml(cert, cfg, qr);
     document.body.appendChild(wrapper);
 
     try {
@@ -191,20 +190,27 @@ export class CertificatService {
         scale: 2,
         useCORS: true,
         logging: false,
-        backgroundColor: cfg.bg_couleur || '#FAFBFF',
+        backgroundColor: cfg.bg_couleur || '#FFFFFF',
+        width: CERT_LARGEUR,
+        height: CERT_HAUTEUR,
       });
-
+      // Le certificat a les proportions de l'A4 paysage : il occupe toute la page.
       const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-      const pageW = pdf.internal.pageSize.getWidth();
-      const pageH = pdf.internal.pageSize.getHeight();
-      const ratio = canvas.height / canvas.width;
-      const imgH = pageW * ratio;
-      const yOff = Math.max(0, (pageH - imgH) / 2);
-
-      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, yOff, pageW, Math.min(imgH, pageH));
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, pdf.internal.pageSize.getWidth(), pdf.internal.pageSize.getHeight());
       pdf.save(`certificat-${cert.code_unique}.pdf`);
     } finally {
       document.body.removeChild(wrapper);
+    }
+  }
+
+  /** Attend Montserrat (police du certificat, comme dans la charte) avant la capture. */
+  private async policesChargees(): Promise<void> {
+    const fonts = (document as any).fonts;
+    if (!fonts?.load) return;
+    try {
+      await Promise.all(['800 40px Montserrat', '700 20px Montserrat', '600 16px Montserrat', '500 14px Montserrat'].map(f => fonts.load(f)));
+    } catch {
+      // Police indisponible (hors ligne) : la police de secours est utilisée.
     }
   }
 
@@ -213,141 +219,139 @@ export class CertificatService {
     return new Date(dateStr).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
   }
 
-  private initials(name: string): string {
-    return (name || '').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() || '?';
-  }
-
   /**
    * Convertit une image URL en Base64 pour éviter les problèmes CORS lors de la génération PDF
    * Utilise HttpClient pour contourner les problèmes CORS sur les fichiers statiques
    */
   private async imageToBase64(url: string): Promise<string> {
-    try {
-      console.log('🖼️ Téléchargement du logo via HttpClient:', url);
-
-      // Télécharger l'image en tant que blob via HttpClient (qui gère CORS)
-      const blob = await this.http.get(url, { responseType: 'blob' }).toPromise();
-
-      if (!blob) {
-        throw new Error('Failed to download image');
-      }
-
-      console.log('✅ Image téléchargée:', blob.size, 'bytes, type:', blob.type);
-
-      // Convertir le blob en Base64
-      return new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const base64 = reader.result as string;
-          console.log('✅ Image convertie en Base64 (', base64.substring(0, 50), '...)');
-          resolve(base64);
-        };
-        reader.onerror = (err) => {
-          console.error('❌ Erreur lors de la conversion en Base64:', err);
-          reject(err);
-        };
-        reader.readAsDataURL(blob);
-      });
-    } catch (err) {
-      console.error('❌ Erreur lors du téléchargement de l\'image:', err);
-      throw new Error(`Failed to load image: ${url}`);
-    }
+    const blob = await this.http.get(url, { responseType: 'blob' }).toPromise();
+    if (!blob) throw new Error(`Image introuvable : ${url}`);
+    return new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result as string);
+      reader.onerror = err => reject(err);
+      reader.readAsDataURL(blob);
+    });
   }
 
-  private buildCertHtml(cert: Certificat, c: CertConfig): string {
-    const pri = c.couleur_principale;
-    const priLight = pri + '20';
-    const employeeName = [cert.employe?.prenom, cert.employe?.nom].filter(Boolean).join(' ')
-      || cert.employe?.name || '—';
-    const formateurName = [cert.formateur?.prenom, cert.formateur?.nom].filter(Boolean).join(' ')
-      || cert.formateur?.name || '—';
+  /**
+   * Gabarit du certificat, repris du modèle de la charte graphique (page « Administration ») :
+   * titre en capitales espacées, nom du titulaire en or, cadre en équerres, vagues vert et or à droite,
+   * sceau doré. Même rendu pour l'aperçu et pour le PDF. Les textes saisis sont échappés.
+   */
+  construireHtml(cert: Certificat, c: CertConfig, qr = ''): string {
+    const e = echapper;
+    const pri = /^#[0-9a-f]{6}$/i.test(c.couleur_principale) ? c.couleur_principale : '#006F78';
+    const fond = /^#[0-9a-f]{3,8}$/i.test(c.bg_couleur || '') ? c.bg_couleur : '#FFFFFF';
+    const nom = [cert.employe?.prenom, cert.employe?.nom].filter(Boolean).join(' ') || cert.employe?.name || '—';
+    const formateur = [cert.formateur?.prenom, cert.formateur?.nom].filter(Boolean).join(' ') || cert.formateur?.name || '';
+    const emetteur = c.entreprise_nom || cert.entreprise?.nom || 'Pyramide LMS';
+    const titre = cert.formation?.titre || '—';
+    // Le nom tient sur une ligne dans la zone blanche (environ 660 px).
+    const tailleNom = Math.max(30, Math.min(56, Math.floor(660 / (0.66 * Math.max(nom.length, 1)))));
+    const police = `'Montserrat','Segoe UI',Arial,sans-serif`;
+    const etiquette = `font-family:${police};font-size:13px;font-weight:600;letter-spacing:3px;color:${pri};text-transform:uppercase;margin-bottom:8px;`;
 
-    // Logo déjà converti en Base64, donc pas de problème CORS avec html2canvas
-    const logoHtml = c.logo_url
-      ? `<img src="${c.logo_url}" style="width:44px;height:44px;object-fit:contain;border-radius:8px;">`
-      : `<div style="width:44px;height:44px;border-radius:8px;background:${pri};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0;">${this.initials(c.entreprise_nom || 'E')}</div>`;
-
-    const numeroHtml = c.show_numero
-      ? `<div style="font-size:10px;color:#6c757d;letter-spacing:1px;font-family:monospace;">N° ${cert.code_unique}</div>`
+    const logo = c.logo_url
+      ? `<img src="${e(c.logo_url)}" alt="" style="height:44px;max-width:150px;object-fit:contain;display:block;">`
       : '';
-
-    const statsHtml = (c.show_score || c.show_duree) ? `
-      <div style="display:flex;align-items:center;justify-content:center;gap:24px;margin:16px 0 20px;">
-        ${c.show_score ? `<div style="text-align:center;">
-          <div style="font-size:26px;font-weight:800;color:${pri};">${cert.score_final || '—'}%</div>
-          <div style="font-size:11px;color:#6c757d;letter-spacing:.5px;">Score obtenu</div>
-        </div>` : ''}
-        ${c.show_score && c.show_duree ? `<div style="width:1px;height:40px;background:#dee2e6;"></div>` : ''}
-        ${c.show_duree ? `<div style="text-align:center;">
-          <div style="font-size:26px;font-weight:800;color:#1a1a2e;">${cert.formation?.duree_totale || '—'}h</div>
-          <div style="font-size:11px;color:#6c757d;letter-spacing:.5px;">Durée totale</div>
-        </div>` : ''}
-      </div>` : '';
-
-    const sigLines: string[] = [];
-    if (c.signataire_nom || c.signataire_role) {
-      sigLines.push(`
-        <div style="text-align:center;min-width:140px;">
-          <div style="height:1px;background:#6c757d;margin-bottom:8px;"></div>
-          <div style="font-size:12px;font-weight:600;color:#1a1a2e;">${c.signataire_nom || '—'}</div>
-          <div style="font-size:11px;color:#6c757d;">${c.signataire_role}</div>
-        </div>`);
-    }
-    if (c.show_formateur) {
-      sigLines.push(`
-        <div style="text-align:center;min-width:140px;">
-          <div style="height:1px;background:#6c757d;margin-bottom:8px;"></div>
-          <div style="font-size:12px;font-weight:600;color:#1a1a2e;">${formateurName}</div>
-          <div style="font-size:11px;color:${pri};">Formateur · ${cert.formation?.titre || ''}</div>
-        </div>`);
-    }
-
-    const sigsHtml = sigLines.length
-      ? `<div style="display:flex;align-items:flex-end;justify-content:center;gap:48px;margin:16px 0;">${sigLines.join('')}</div>`
+    const details: string[] = [];
+    if (c.show_score && cert.score_final) details.push(`score obtenu : <b>${e(String(cert.score_final))} %</b>`);
+    if (c.show_duree && cert.formation?.duree_totale) details.push(`durée : <b>${e(String(cert.formation.duree_totale))} h</b>`);
+    const validite = c.show_date_expiration && cert.date_expiration
+      ? `Valide jusqu'au ${e(this.fmt(cert.date_expiration))}${c.duree_validite ? ` (${e(c.duree_validite)})` : ''}`
       : '';
-
-    const validityHtml = `Délivré le ${this.fmt(cert.date_delivrance)}`
-      + (c.show_date_expiration && cert.date_expiration
-        ? ` · Valide jusqu'au ${this.fmt(cert.date_expiration)} (${c.duree_validite})`
-        : '');
+    const numero = c.show_numero ? `N° ${e(cert.code_unique)}` : '';
+    const signataire = (c.signataire_nom || c.signataire_role) ? `
+          <div style="min-width:190px;">
+            <div style="${etiquette}">Signature</div>
+            <div style="height:38px;border-bottom:1.5px solid #4A5560;margin-bottom:8px;"></div>
+            <div style="font-size:14px;font-weight:600;color:#0E2A2E;">${e(c.signataire_nom || '')}</div>
+            <div style="font-size:12px;color:#5B6B70;">${e(c.signataire_role || '')}</div>
+          </div>` : '';
+    const blocFormateur = c.show_formateur && formateur ? `
+          <div style="min-width:170px;">
+            <div style="${etiquette}">Formateur</div>
+            <div style="height:38px;"></div>
+            <div style="font-size:14px;font-weight:600;color:#0E2A2E;">${e(formateur)}</div>
+          </div>` : '';
+    const hautCorps = 268 + Math.round(tailleNom * 1.15) + 22;
+    const blocQr = qr ? `
+        <div style="position:absolute;left:668px;top:${hautCorps + 6}px;text-align:center;width:112px;">
+          <img src="${qr}" alt="" style="width:92px;height:92px;display:block;margin:0 auto 4px;">
+          <div style="font-size:9px;line-height:1.3;color:#5B6B70;">Scannez pour vérifier<br>l'authenticité</div>
+        </div>` : '';
 
     return `
-      <div style="
-        width:820px;
-        background:${c.bg_couleur || '#FAFBFF'};
-        border-radius:12px;
-        overflow:hidden;
-        font-family:'Segoe UI',Arial,sans-serif;
-        box-shadow:0 4px 32px rgba(0,0,0,0.12);
-      ">
-        <div style="height:6px;background:${pri};"></div>
+      <div style="position:relative;width:${CERT_LARGEUR}px;height:${CERT_HAUTEUR}px;background:${fond};overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;color:#0E2A2E;box-sizing:border-box;">
+        <img src="${decor(pri)}" alt="" style="position:absolute;left:0;top:0;width:${CERT_LARGEUR}px;height:${CERT_HAUTEUR}px;">
+        <div style="position:absolute;left:70px;top:70px;width:700px;height:200px;border-top:2px solid #4A5560;border-left:2px solid #4A5560;"></div>
+        <div style="position:absolute;left:70px;top:548px;width:440px;height:176px;border-bottom:2px solid #4A5560;border-left:2px solid #4A5560;"></div>
 
-        <div style="padding:24px 36px 0;display:flex;align-items:center;gap:14px;">
-          ${logoHtml}
-          <div style="flex:1;">
-            <div style="font-size:17px;font-weight:700;color:#1a1a2e;line-height:1.2;">${c.entreprise_nom || 'Entreprise'}</div>
-            <div style="font-size:11px;color:#6c757d;">${c.entreprise_sous_titre}</div>
-          </div>
-          ${numeroHtml}
+        <div style="position:absolute;left:118px;top:104px;width:640px;">
+          <div style="font-family:${police};font-size:68px;font-weight:800;letter-spacing:9px;line-height:1;color:${pri};">CERTIFICAT</div>
+          <div style="font-family:${police};font-size:21px;font-weight:600;letter-spacing:6px;color:${pri};margin-top:12px;">DE RÉUSSITE</div>
         </div>
 
-        <div style="padding:20px 36px 28px;text-align:center;">
-          <div style="display:inline-block;background:${priLight};color:${pri};font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:4px 16px;border-radius:20px;margin-bottom:14px;">
-            CERTIFICAT DE RÉUSSITE
+        <div style="position:absolute;left:108px;top:268px;width:690px;font-family:${police};font-size:${tailleNom}px;font-weight:800;line-height:1.15;color:${OR};white-space:nowrap;">${e(nom)}</div>
+
+        <div style="position:absolute;left:118px;top:${hautCorps}px;width:${qr ? 520 : 640}px;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+            ${logo}
+            <div>
+              <div style="font-family:${police};font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#0E2A2E;">${e(emetteur)}</div>
+              ${c.entreprise_sous_titre ? `<div style="font-size:11px;color:#5B6B70;">${e(c.entreprise_sous_titre)}</div>` : ''}
+            </div>
           </div>
-          <div style="font-size:30px;font-weight:800;color:#1a1a2e;margin-bottom:8px;">${employeeName}</div>
-          <div style="font-size:13px;color:#6c757d;margin-bottom:6px;">${c.accroche}</div>
-          <div style="font-size:18px;font-weight:700;color:${pri};margin-bottom:4px;">${cert.formation?.titre || '—'}</div>
-
-          ${statsHtml}
-          ${sigsHtml}
-
-          <div style="font-size:11px;color:#6c757d;border-top:1px solid #dee2e6;padding-top:12px;margin-top:8px;">
-            ${validityHtml}
+          <div style="font-size:15px;line-height:1.6;color:#22363A;">
+            certifie que <b style="text-transform:uppercase;">${e(nom)}</b> ${e(c.accroche || 'a suivi et complété avec succès la formation')} :
+            <b style="text-transform:uppercase;">${e(titre)}</b>${details.length ? ` (${details.join(', ')})` : ''},
+            et a démontré son engagement ainsi que l'acquisition des compétences visées par cette formation.
           </div>
         </div>
 
-        <div style="height:4px;background:${priLight};"></div>
+        <div style="position:absolute;left:118px;top:582px;display:flex;align-items:flex-start;gap:44px;">
+          <div style="min-width:150px;">
+            <div style="${etiquette}">Date</div>
+            <div style="height:38px;display:flex;align-items:flex-end;font-size:15px;letter-spacing:1px;color:#0E2A2E;padding-bottom:8px;">${e(this.fmt(cert.date_delivrance))}</div>
+          </div>
+          ${signataire}
+          ${blocFormateur}
+        </div>
+        ${blocQr}
+
+        <div style="position:absolute;left:118px;top:742px;width:640px;font-size:11px;color:#5B6B70;">
+          ${[numero, validite].filter(Boolean).join(' · ')}
+        </div>
       </div>`;
   }
+}
+
+/** Échappe un texte saisi avant de l'insérer dans le gabarit HTML. */
+function echapper(v: string): string {
+  return String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] as string));
+}
+
+/**
+ * Décor du certificat en SVG (image) : vagues vert et or à droite, filet vert clair, sceau doré
+ * entouré du texte « certificat de réussite ». La couleur principale du modèle remplace le vert.
+ */
+function decor(pri: string): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CERT_LARGEUR} ${CERT_HAUTEUR}" width="${CERT_LARGEUR}" height="${CERT_HAUTEUR}">
+  <defs>
+    <radialGradient id="sceau" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#FBEFB8"/><stop offset=".45" stop-color="#E9CB66"/><stop offset="1" stop-color="#A9821C"/>
+    </radialGradient>
+    <path id="arc" d="M 896 676 a 100 100 0 1 1 200 0"/>
+  </defs>
+  <path d="M 470 794 C 700 730 860 640 958 520 L 972 528 C 872 652 720 742 540 794 Z" fill="${pri}" opacity=".18"/>
+  <path d="M 1123 0 L 1000 0 C 1086 150 1094 336 1004 476 C 902 626 762 724 560 794 L 1123 794 Z" fill="${pri}"/>
+  <path d="M 860 0 L 1000 0 C 1086 150 1094 336 1004 476 C 952 556 904 598 858 630 C 960 508 994 334 944 184 C 924 118 896 56 860 0 Z" fill="${OR}"/>
+  <path d="M 982 0 L 1000 0 C 1086 150 1094 336 1004 476 C 994 492 984 506 972 520 C 1066 366 1056 168 982 0 Z" fill="#A9821C" opacity=".55"/>
+  <text font-family="Arial,Helvetica,sans-serif" font-size="17" letter-spacing="3" fill="#E9CB66"><textPath href="#arc" startOffset="9%">certificat de réussite</textPath></text>
+  <circle cx="996" cy="676" r="66" fill="url(#sceau)"/>
+  <circle cx="996" cy="676" r="54" fill="none" stroke="#7A5C0C" stroke-width="1.4" stroke-dasharray="2 4"/>
+  <circle cx="996" cy="676" r="20" fill="#FFF7DA" stroke="#0E2A2E" stroke-width="1.4"/>
+</svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }

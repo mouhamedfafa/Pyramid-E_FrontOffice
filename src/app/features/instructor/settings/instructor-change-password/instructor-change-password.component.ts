@@ -51,23 +51,23 @@ export class InstructorChangePasswordComponent {
   
     if (passwordLength < 8) {
       this.strengthLevel = 'poor';
-      this.passwordInfoMessage = 'Weak. Must contain at least 8 characters.';
+      this.passwordInfoMessage = 'Faible : au moins 8 caractères.';
       this.passwordInfoColor = 'red';
     } else if (hasPoor || hasWeak || hasStrong) {
       this.strengthLevel = 'weak';
-      this.passwordInfoMessage = 'Average. Must contain at least 1 letter or number.';
+      this.passwordInfoMessage = 'Moyen : ajoutez au moins une lettre ou un chiffre.';
       this.passwordInfoColor = '#FFB54A';
     }
   
     if (passwordLength >= 8 && hasPoor && (hasWeak || hasStrong)) {
       this.strengthLevel = 'strong';
-      this.passwordInfoMessage = 'Almost strong. Must contain a special symbol.';
+      this.passwordInfoMessage = 'Presque fort : ajoutez un caractère spécial.';
       this.passwordInfoColor = '#1D9CFD';
     }
   
     if (passwordLength >= 8 && hasPoor && hasWeak && hasStrong) {
       this.strengthLevel = 'heavy';
-      this.passwordInfoMessage = 'Awesome! You have a secure password.';
+      this.passwordInfoMessage = 'Très bien : votre mot de passe est sécurisé.';
       this.passwordInfoColor = '#159F46';
     }
   }

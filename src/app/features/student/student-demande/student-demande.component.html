@@ -465,7 +465,7 @@
           <div class="row g-2 mt-3">
             <div class="col-md-6" *ngIf="demandeSelectionnee.formation?.niveau">
               <div class="lms-info-item">
-                <i class="isax isax-chart" style="color:#069b8f"></i>
+                <i class="isax isax-chart" style="color:#006F78"></i>
                 <div>
                   <small>Niveau</small>
                   <strong>{{ demandeSelectionnee.formation.niveau_display ?? demandeSelectionnee.formation.niveau }}</strong>
@@ -474,7 +474,7 @@
             </div>
             <div class="col-md-6" *ngIf="demandeSelectionnee.formation?.duree_totale">
               <div class="lms-info-item">
-                <i class="isax isax-clock" style="color:#069b8f"></i>
+                <i class="isax isax-clock" style="color:#006F78"></i>
                 <div>
                   <small>Durée totale</small>
                   <strong>{{ demandeSelectionnee.formation.duree_totale }} heure(s)</strong>
@@ -483,7 +483,7 @@
             </div>
             <div class="col-md-6" *ngIf="demandeSelectionnee.formation?.nombre_modules != null">
               <div class="lms-info-item">
-                <i class="isax isax-book" style="color:#069b8f"></i>
+                <i class="isax isax-book" style="color:#006F78"></i>
                 <div>
                   <small>Modules</small>
                   <strong>{{ demandeSelectionnee.formation.nombre_modules }} module(s)</strong>
@@ -492,7 +492,7 @@
             </div>
             <div class="col-md-6" *ngIf="demandeSelectionnee.formation?.nombre_lecons != null">
               <div class="lms-info-item">
-                <i class="isax isax-note-2" style="color:#069b8f"></i>
+                <i class="isax isax-note-2" style="color:#006F78"></i>
                 <div>
                   <small>Sections</small>
                   <strong>{{ demandeSelectionnee.formation.nombre_lecons }} section(s)</strong>
@@ -501,7 +501,7 @@
             </div>
             <div class="col-md-6" *ngIf="demandeSelectionnee.formation?.formateur_nom">
               <div class="lms-info-item">
-                <i class="isax isax-user" style="color:#069b8f"></i>
+                <i class="isax isax-user" style="color:#006F78"></i>
                 <div>
                   <small>Formateur</small>
                   <strong>{{ demandeSelectionnee.formation.formateur_nom }}</strong>
@@ -510,7 +510,7 @@
             </div>
             <div class="col-md-6" *ngIf="demandeSelectionnee.formation?.type_formation">
               <div class="lms-info-item">
-                <i class="isax isax-monitor" style="color:#069b8f"></i>
+                <i class="isax isax-monitor" style="color:#006F78"></i>
                 <div>
                   <small>Type</small>
                   <strong>{{ demandeSelectionnee.formation.type_formation_display ?? demandeSelectionnee.formation.type_formation }}</strong>
@@ -519,7 +519,7 @@
             </div>
             <div class="col-md-6">
               <div class="lms-info-item">
-                <i class="isax isax-award" style="color:#069b8f"></i>
+                <i class="isax isax-award" style="color:#006F78"></i>
                 <div>
                   <small>Certificat</small>
                   <strong>{{ demandeSelectionnee.formation.est_certifiante ? 'Délivré à la fin' : 'Non délivré' }}</strong>
@@ -528,7 +528,7 @@
             </div>
             <div class="col-md-6" *ngIf="demandeSelectionnee.formation?.note_moyenne">
               <div class="lms-info-item">
-                <i class="isax isax-star" style="color:#069b8f"></i>
+                <i class="isax isax-star" style="color:#006F78"></i>
                 <div>
                   <small>Note moyenne</small>
                   <strong>{{ demandeSelectionnee.formation.note_moyenne | number:'1.1-1' }} / 5</strong>
@@ -537,7 +537,7 @@
             </div>
             <div class="col-md-6" *ngIf="demandeSelectionnee.formation?.date_debut">
               <div class="lms-info-item">
-                <i class="isax isax-calendar-2" style="color:#069b8f"></i>
+                <i class="isax isax-calendar-2" style="color:#006F78"></i>
                 <div>
                   <small>Début prévu</small>
                   <strong>{{ demandeSelectionnee.formation.date_debut | date:'dd/MM/yyyy' }}</strong>
@@ -546,7 +546,7 @@
             </div>
             <div class="col-md-6" *ngIf="demandeSelectionnee.formation?.date_fin">
               <div class="lms-info-item">
-                <i class="isax isax-calendar-tick" style="color:#069b8f"></i>
+                <i class="isax isax-calendar-tick" style="color:#006F78"></i>
                 <div>
                   <small>Fin prévue</small>
                   <strong>{{ demandeSelectionnee.formation.date_fin | date:'dd/MM/yyyy' }}</strong>

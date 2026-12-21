@@ -24,6 +24,8 @@ interface FormationEnCours {
   imports: [CommonModule, RouterOutlet, RouterModule, StudentSidebarComponent]
 })
 export class StudentComponent implements OnInit, OnDestroy {
+  /** Année affichée dans le pied de page. */
+  readonly annee = new Date().getFullYear();
   public routes = routes;
   public last = '';
   public isExplorerRoute = false;
@@ -40,7 +42,7 @@ export class StudentComponent implements OnInit, OnDestroy {
   completionGlobale = 0;
 
   // ── Thème ─────────────────────────────────────────
-  currentTheme: StudentTheme = 'teal';
+  currentTheme: StudentTheme = 'nuit';
   private themeSub?: Subscription;
 
   // ── Badges ────────────────────────────────────────

@@ -2,7 +2,7 @@
 // STUDENT CERTIFICATE — standalone component
 // ════════════════════════════════════════════════════════════
 
-$green:   #069b8f;
+$green:   #006F78;
 $gold:    #D4AF37;
 $warn-bg: #FAEEDA;
 $warn-fg: #854F0B;
@@ -88,7 +88,7 @@ $radius-lg: 12px;
 .ki-warm  { background: $warn-bg; color: $warn-fg; }
 .ki-green { background: #EAF3DE; color: #3B6D11; }
 .ki-red   { background: #FCEBEB; color: #A32D2D; }
-.ki-blue  { background: #E6F1FB; color: #185FA5; }
+.ki-blue  { background: #E5F1F2; color: #006F78; }
 
 .kpi-body { flex: 1; }
 .kpi-val  { font-size: 22px; font-weight: 500; color: $text-primary; }
@@ -268,7 +268,7 @@ $radius-lg: 12px;
 
 .new-badge {
   font-size: 9px; padding: 2px 7px; border-radius: 20px;
-  background: #E6F1FB; color: #0C447C; border: 0.5px solid #85B7EB;
+  background: #E5F1F2; color: #00565D; border: 0.5px solid #80B7BC;
 }
 
 .cc-title {
@@ -328,8 +328,8 @@ $radius-lg: 12px;
 }
 .ccf-dl    { background: $warn-bg; color: $warn-fg; border: 0.5px solid $warn-border; font-weight: 500; &:hover { background: #F5D9B8; } }
 .ccf-share { background: $bg-secondary; color: $text-secondary; border: 0.5px solid $border; &:hover { background: #eee; } }
-.ccf-renew { background: #E6F1FB; color: #185FA5; border: 0.5px solid #85B7EB; font-weight: 500; &:hover { background: #cde3f7; } }
-.ccf-view  { background: #E6F1FB; color: #185FA5; border: 0.5px solid #85B7EB; &:hover { background: #cde3f7; } &:disabled { opacity: .5; cursor: not-allowed; } }
+.ccf-renew { background: #E5F1F2; color: #006F78; border: 0.5px solid #80B7BC; font-weight: 500; &:hover { background: #e5f1f2; } }
+.ccf-view  { background: #E5F1F2; color: #006F78; border: 0.5px solid #80B7BC; &:hover { background: #e5f1f2; } &:disabled { opacity: .5; cursor: not-allowed; } }
 
 // ── TIMELINE ──────────────────────────────────────────────────
 .timeline {
@@ -406,7 +406,7 @@ $radius-lg: 12px;
 
 // ── MODAL ─────────────────────────────────────────────────────
 .sc-modal-dialog {
-  max-width: 600px;
+  max-width: 860px;
 }
 
 .sc-modal-content {

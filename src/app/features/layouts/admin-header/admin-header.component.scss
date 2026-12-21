@@ -5,6 +5,7 @@
   --hdr-primary-light: rgba(0, 111, 120, 0.1);
   --hdr-accent: #D4AF37;
   --hdr-accent-light: rgba(212, 175, 55, 0.1);
+  --hdr-accent-text: #9A7A16; // or foncé : texte or lisible sur fond blanc
   --hdr-menu-bg: linear-gradient(135deg, #006F78, #005a61);
   --hdr-badge-bg: #006F78;
 
@@ -13,6 +14,7 @@
     --hdr-primary: #161637;
     --hdr-primary-light: rgba(22, 22, 55, 0.08);
     --hdr-accent: #D4A843;
+    --hdr-accent-text: #D4A843;
     --hdr-accent-light: rgba(212, 168, 67, 0.1);
     --hdr-menu-bg: linear-gradient(135deg, #161637, #0f0f28);
     --hdr-badge-bg: #D4A843;
@@ -21,6 +23,7 @@
     --hdr-primary: #006F78;
     --hdr-primary-light: rgba(0, 111, 120, 0.1);
     --hdr-accent: #0F6E56;
+    --hdr-accent-text: #0F6E56;
     --hdr-accent-light: rgba(15, 110, 86, 0.1);
     --hdr-menu-bg: linear-gradient(135deg, #006F78, #005a61);
     --hdr-badge-bg: #0F6E56;
@@ -29,6 +32,7 @@
     --hdr-primary: #2D1B3D;
     --hdr-primary-light: rgba(45, 27, 61, 0.08);
     --hdr-accent: #7C3AED;
+    --hdr-accent-text: #7C3AED;
     --hdr-accent-light: rgba(124, 58, 237, 0.1);
     --hdr-menu-bg: linear-gradient(135deg, #2D1B3D, #1f1229);
     --hdr-badge-bg: #7C3AED;
@@ -39,6 +43,7 @@
     --hdr-primary: #3D2B1F;
     --hdr-primary-light: rgba(61, 43, 31, 0.08);
     --hdr-accent: #C17B3A;
+    --hdr-accent-text: #C17B3A;
     --hdr-accent-light: rgba(193, 123, 58, 0.1);
     --hdr-menu-bg: linear-gradient(135deg, #3D2B1F, #2a1c14);
     --hdr-badge-bg: #C17B3A;
@@ -47,6 +52,7 @@
     --hdr-primary: #7C2D12;
     --hdr-primary-light: rgba(124, 45, 18, 0.08);
     --hdr-accent: #EA580C;
+    --hdr-accent-text: #EA580C;
     --hdr-accent-light: rgba(234, 88, 12, 0.1);
     --hdr-menu-bg: linear-gradient(135deg, #7C2D12, #5c1f0a);
     --hdr-badge-bg: #EA580C;
@@ -55,6 +61,7 @@
     --hdr-primary: #1e293b;
     --hdr-primary-light: rgba(30, 41, 59, 0.08);
     --hdr-accent: #3b82f6;
+    --hdr-accent-text: #3b82f6;
     --hdr-accent-light: rgba(59, 130, 246, 0.1);
     --hdr-menu-bg: linear-gradient(135deg, #1e293b, #131b2a);
     --hdr-badge-bg: #3b82f6;
@@ -65,6 +72,7 @@
     --hdr-primary: #006F78;
     --hdr-primary-light: rgba(0, 111, 120, 0.1);
     --hdr-accent: #069b8f;
+    --hdr-accent-text: #069b8f;
     --hdr-accent-light: rgba(6, 155, 143, 0.1);
     --hdr-menu-bg: linear-gradient(135deg, #006F78, #005a61);
     --hdr-badge-bg: #069b8f;
@@ -73,6 +81,7 @@
     --hdr-primary: #161637;
     --hdr-primary-light: rgba(22, 22, 55, 0.08);
     --hdr-accent: #D4A843;
+    --hdr-accent-text: #D4A843;
     --hdr-accent-light: rgba(212, 168, 67, 0.1);
     --hdr-menu-bg: linear-gradient(135deg, #161637, #0f0f28);
     --hdr-badge-bg: #D4A843;
@@ -81,6 +90,7 @@
     --hdr-primary: #1e1b4b;
     --hdr-primary-light: rgba(30, 27, 75, 0.08);
     --hdr-accent: #818cf8;
+    --hdr-accent-text: #818cf8;
     --hdr-accent-light: rgba(129, 140, 248, 0.1);
     --hdr-menu-bg: linear-gradient(135deg, #1e1b4b, #161238);
     --hdr-badge-bg: #818cf8;
@@ -335,7 +345,7 @@
     .profile-role {
       display: block;
       font-size: 0.75rem;
-      color: var(--hdr-accent);
+      color: var(--hdr-accent-text, var(--hdr-accent));
       text-transform: capitalize;
       font-weight: 500;
     }
@@ -526,19 +536,19 @@
 
 .manager-mode-btn {
   @include mode-btn-base;
-  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
-  border: 1px solid #a5b4fc;
+  background: linear-gradient(135deg, #E5F1F2, #CCE2E4);
+  border: 1px solid #80B7BC;
 
   &:hover {
-    background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
-    border-color: #818cf8;
-    box-shadow: 0 4px 12px rgba(79,70,229,.2);
+    background: linear-gradient(135deg, #CCE2E4, #B3D4D7);
+    border-color: #4D9AA1;
+    box-shadow: 0 4px 12px rgba(0,111,120,.2);
   }
 
-  &__icon  { background: #4f46e5; }
-  &__label { color: #1e1b4b; }
-  &__sub   { color: #4338ca; }
-  &__arrow { color: #4f46e5; }
+  &__icon  { background: #006F78; }
+  &__label { color: #063B41; }
+  &__sub   { color: #00565D; }
+  &__arrow { color: #006F78; }
 
   &__count {
     display: inline-block;
@@ -674,5 +684,24 @@
 
   .lang-dropdown {
     margin-right: 1rem;
+  }
+}
+
+// Navigation publique (maquette « Site web » de la charte)
+.header-nav {
+  align-items: center;
+  gap: 28px;
+  margin: 0 auto;
+
+  a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #0E2A2E;
+    text-decoration: none;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+
+    &:hover, &:focus-visible { color: #006F78; border-bottom-color: #D4AF37; }
   }
 }

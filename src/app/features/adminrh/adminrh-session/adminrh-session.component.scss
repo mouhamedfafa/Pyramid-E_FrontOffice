@@ -1,4 +1,4 @@
-$amber:     #BA7517;
+$amber:     #9A7A16;
 $amber-lt:  #FAEEDA;
 $amber-bd:  #E9C97E;
 $gray-50:   #f9fafb;
@@ -187,7 +187,7 @@ $radius-lg: 12px;
   font-weight: 500;
 
   &[data-t="presentiel"] { background: $amber-lt;  color: #633806; }
-  &[data-t="distanciel"] { background: #E6F1FB;    color: #0C447C; }
+  &[data-t="distanciel"] { background: #E5F1F2;    color: #00565D; }
   &[data-t="hybride"]    { background: #E1F5EE;    color: #085041; }
 }
 
@@ -197,7 +197,7 @@ $radius-lg: 12px;
   border-radius: 20px;
   font-weight: 500;
 
-  &[data-s="plan"]   { background: #E6F1FB; color: #185FA5; }
+  &[data-s="plan"]   { background: #E5F1F2; color: #006F78; }
   &[data-s="live"]   { background: #f0fdf4; color: #166534; }
   &[data-s="done"]   { background: $gray-100; color: $gray-600; }
   &[data-s="cancel"] { background: #fef2f2; color: #991b1b; }
@@ -772,7 +772,7 @@ $radius-lg: 12px;
   font-weight: 500;
 
   &[data-t="presentiel"] { background: $amber-lt;  color: #633806; }
-  &[data-t="distanciel"] { background: #E6F1FB;    color: #0C447C; }
+  &[data-t="distanciel"] { background: #E5F1F2;    color: #00565D; }
   &[data-t="hybride"]    { background: #E1F5EE;    color: #085041; }
 }
 
@@ -842,7 +842,7 @@ $radius-lg: 12px;
   border-radius: $radius-md;
   font-size: 13px;
   font-weight: 500;
-  background: #3B6D11;
+  background: linear-gradient(135deg, #00565D 0%, #006F78 100%);
   color: #fff;
   cursor: pointer;
   transition: opacity .15s;
@@ -854,10 +854,10 @@ $radius-lg: 12px;
 
 // ── Bouton participants ───────────────────────
 .ss-act--pp {
-  background: #F0F7FF;
-  color: #185FA5;
-  border-color: #b3d4ff;
-  &:hover { background: #dbeafe; }
+  background: #EEF6F6;
+  color: #006F78;
+  border-color: #cce2e4;
+  &:hover { background: #e5f1f2; }
 }
 
 // ── Popup participants ────────────────────────
@@ -892,7 +892,7 @@ $radius-lg: 12px;
 
   &__icon {
     width: 38px; height: 38px; border-radius: 10px;
-    background: #EBF4FF; color: #185FA5;
+    background: #E5F1F2; color: #006F78;
     display: flex; align-items: center; justify-content: center;
     font-size: 18px; flex-shrink: 0;
   }
@@ -922,7 +922,7 @@ $radius-lg: 12px;
   text-align: center;
   &__val { display: block; font-size: 20px; font-weight: 700; color: #111; }
   &__val--ok   { color: #059669; }
-  &__val--done { color: #185FA5; }
+  &__val--done { color: #006F78; }
   &__val--warn { color: #d97706; }
   &__lbl { font-size: 10px; color: #9ca3af; text-transform: uppercase; letter-spacing: .4px; }
 }
@@ -965,7 +965,7 @@ $radius-lg: 12px;
 
 .pp-av {
   width: 36px; height: 36px; border-radius: 50%;
-  background: #E6F1FB; color: #185FA5;
+  background: #E5F1F2; color: #006F78;
   font-size: 13px; font-weight: 600;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
@@ -982,7 +982,7 @@ $radius-lg: 12px;
 
 .pp-badge {
   padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 500;
-  &.pp-done { background: #EBF4FF; color: #185FA5; }
+  &.pp-done { background: #E5F1F2; color: #006F78; }
   &.pp-ok   { background: #ECFDF5; color: #059669; }
   &.pp-wait { background: #FEF3C7; color: #D97706; }
 }
@@ -1008,7 +1008,7 @@ $radius-lg: 12px;
 .ss-zoom-spin i {
   display: inline-block;
   font-size: 14px;
-  color: #2D8CFF;
+  color: #2F8A92;
   animation: spin .8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -1020,13 +1020,13 @@ $radius-lg: 12px;
   padding: 4px 10px;
   font-size: 11px;
   font-weight: 500;
-  color: #2D8CFF;
-  background: #EBF4FF;
-  border: 1px solid #b3d4ff;
+  color: #2F8A92;
+  background: #E5F1F2;
+  border: 1px solid #cce2e4;
   border-radius: 20px;
   cursor: pointer;
   transition: background .15s;
-  &:hover { background: #d4eaff; }
+  &:hover { background: #e5f1f2; }
   i { font-size: 13px; }
 }
 
@@ -1038,9 +1038,9 @@ $radius-lg: 12px;
   border-radius: 20px;
   font-size: 11px;
   font-weight: 500;
-  background: #f0f4ff;
-  color: #4b6bfb;
-  border: 1px solid #c7d2fe;
+  background: #EEF6F6;
+  color: #2f8a92;
+  border: 1px solid #B3D4D7;
   i { font-size: 12px; }
 
   &--live {
@@ -1083,7 +1083,7 @@ $radius-lg: 12px;
   font-size: 13px;
   transition: opacity .15s;
 
-  &--join  { background: #EBF4FF; color: #2D8CFF; border-color: #b3d4ff; }
+  &--join  { background: #E5F1F2; color: #2F8A92; border-color: #cce2e4; }
   &--copy  { background: #F0FDF4; color: #16a34a; border-color: #bbf7d0; }
   &--del   { background: #FEF2F2; color: #DC2626; border-color: #fecaca; }
   &:disabled { opacity: .4; cursor: not-allowed; }
@@ -1092,8 +1092,8 @@ $radius-lg: 12px;
 
 // ── Zoom dans la modale wizard ────────────────
 .sw-zoom-info-block {
-  background: #EBF4FF;
-  border: 1px solid #b3d4ff;
+  background: #E5F1F2;
+  border: 1px solid #cce2e4;
   border-radius: 8px;
   padding: 10px 14px;
   margin-bottom: 8px;
@@ -1104,7 +1104,7 @@ $radius-lg: 12px;
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: #1e3a5f;
+  color: #063b41;
   padding: 3px 0;
 }
 
@@ -1114,7 +1114,7 @@ $radius-lg: 12px;
 }
 
 .sw-zoom-info-link {
-  color: #2D8CFF;
+  color: #2F8A92;
   text-decoration: none;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1127,7 +1127,7 @@ $radius-lg: 12px;
   background: none;
   border: none;
   cursor: pointer;
-  color: #2D8CFF;
+  color: #2F8A92;
   font-size: 14px;
   padding: 2px 4px;
   border-radius: 4px;
@@ -1148,16 +1148,16 @@ $radius-lg: 12px;
   display: flex; align-items: center; gap: 4px; padding: 5px 10px;
   background: transparent; border: none; font-size: 12px; color: $gray-600; cursor: pointer;
   i { font-size: 14px; }
-  &.active { background: #F0F4FF; color: #185FA5; }
+  &.active { background: #EEF6F6; color: #006F78; }
   &:hover:not(.active) { background: $gray-100; }
 }
 
 // ─── BOUTON INSCRIRE ─────────────────────────
 .ss-act--enroll {
-  background: #E6F1FB !important;
-  color: #185FA5 !important;
-  border-color: #B8D4F0 !important;
-  &:hover { background: #C9E2F8 !important; }
+  background: #E5F1F2 !important;
+  color: #006F78 !important;
+  border-color: #CCE2E4 !important;
+  &:hover { background: #E5F1F2 !important; }
 }
 
 // ─── CALENDRIER PRINCIPAL ────────────────────
@@ -1196,7 +1196,7 @@ $radius-lg: 12px;
     &:nth-child(7n) { border-right: none; }
     &--other .ss-cal__day { color: $gray-400; }
     &--today .ss-cal__day {
-      background: #185FA5; color: #fff; border-radius: 50%;
+      background: #006F78; color: #fff; border-radius: 50%;
       width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
     }
   }
@@ -1207,9 +1207,9 @@ $radius-lg: 12px;
 
   &__event {
     font-size: 9px; padding: 2px 4px; border-radius: 3px;
-    background: #E6F1FB; color: #185FA5;
+    background: #E5F1F2; color: #006F78;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default;
-    &--dist { background: #EEEDFE; color: #534AB7; }
+    &--dist { background: #EEF6F6; color: #006F78; }
     &--hybr { background: #FAEEDA; color: #854F0B; }
   }
 
@@ -1221,8 +1221,8 @@ $radius-lg: 12px;
 
   &__leg-dot {
     width: 10px; height: 10px; border-radius: 3px;
-    &--pres { background: #185FA5; }
-    &--dist { background: #534AB7; }
+    &--pres { background: #006F78; }
+    &--dist { background: #006F78; }
     &--hybr { background: #854F0B; }
   }
 }
@@ -1248,13 +1248,13 @@ $radius-lg: 12px;
 
   &__icon {
     width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0;
-    background: #E6F1FB; color: #185FA5;
+    background: #E5F1F2; color: #006F78;
     display: flex; align-items: center; justify-content: center; font-size: 17px;
   }
   &__text { flex: 1; min-width: 0; }
   &__title { font-size: 14px; font-weight: 600; color: $gray-900; }
   &__sub    { font-size: 11px; color: $gray-600; margin-top: 2px; }
-  &__date, &__places { color: #185FA5; font-weight: 500; }
+  &__date, &__places { color: #006F78; font-weight: 500; }
 }
 
 .ei-close {
@@ -1267,7 +1267,7 @@ $radius-lg: 12px;
   display: flex; align-items: center; gap: 8px;
   padding: 8px 16px; border-bottom: 1px solid $gray-200; flex-shrink: 0;
   &__track { flex: 1; height: 6px; background: $gray-200; border-radius: 99px; overflow: hidden; }
-  &__fill  { height: 100%; background: #185FA5; border-radius: 99px; transition: width .3s; }
+  &__fill  { height: 100%; background: #006F78; border-radius: 99px; transition: width .3s; }
   &__txt   { font-size: 11px; font-weight: 600; color: $gray-900; white-space: nowrap; }
 }
 
@@ -1289,7 +1289,7 @@ $radius-lg: 12px;
 
 .ei-chip {
   display: inline-flex; align-items: center; gap: 4px;
-  background: #E6F1FB; color: #185FA5; border-radius: 99px;
+  background: #E5F1F2; color: #006F78; border-radius: 99px;
   padding: 2px 8px; font-size: 11px; font-weight: 500;
   i { font-size: 12px; cursor: pointer; &:hover { color: #A32D2D; } }
 }
@@ -1304,12 +1304,12 @@ $radius-lg: 12px;
   border-bottom: 1px solid $gray-200;
   &:hover { background: #F8FAFC; }
   &:last-child { border-bottom: none; }
-  &--sel { background: #EEF4FD; }
+  &--sel { background: #EEF6F6; }
 }
 
 .ei-av {
   width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
-  background: #E6F1FB; color: #185FA5;
+  background: #E5F1F2; color: #006F78;
   display: flex; align-items: center; justify-content: center;
   font-size: 11px; font-weight: 700;
 }
@@ -1322,7 +1322,7 @@ $radius-lg: 12px;
   width: 18px; height: 18px; border-radius: 5px;
   border: 2px solid $gray-200; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center; font-size: 11px;
-  &.on { background: #185FA5; border-color: #185FA5; color: #fff; }
+  &.on { background: #006F78; border-color: #006F78; color: #fff; }
 }
 
 .ei-empty {
@@ -1336,7 +1336,7 @@ $radius-lg: 12px;
   display: flex; align-items: center; gap: 8px;
   padding: 8px 14px; font-size: 12px; flex-shrink: 0;
   &--err { background: #FCEBEB; color: #A32D2D; }
-  &--ok  { background: #E1F5EE; color: #0F6E56; }
+  &--ok  { background: #E1F5EE; color: #00565D; }
 }
 
 .ei-foot {
@@ -1356,8 +1356,8 @@ $radius-lg: 12px;
 .ei-btn-primary {
   display: flex; align-items: center; gap: 5px;
   padding: 6px 14px; border-radius: 7px; border: none;
-  background: #185FA5; color: #fff; font-size: 12px; font-weight: 500; cursor: pointer;
+  background: #006F78; color: #fff; font-size: 12px; font-weight: 500; cursor: pointer;
   i { font-size: 13px; }
-  &:hover { background: darken(#185FA5, 6%); }
+  &:hover { background: darken(#006F78, 6%); }
   &:disabled { opacity: .55; cursor: not-allowed; }
 }

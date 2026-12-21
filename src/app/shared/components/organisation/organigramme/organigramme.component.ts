@@ -195,7 +195,7 @@ export class OrganigrammeComponent implements AfterViewInit, OnChanges, OnDestro
         .onNodeClick((n: any) => composant.zone.run(() => composant.selectionner((n?.data ?? n) as NoeudOrganigramme)))
         .nodeUpdate(function (this: SVGGElement, d: any) {
           d3.select(this).select('.node-rect')
-            .attr('stroke', d.data._highlighted ? '#0f6e56' : 'none')
+            .attr('stroke', d.data._highlighted ? '#00565D' : 'none')
             .attr('stroke-width', d.data._highlighted ? 4 : 1);
           if (composant.editable && d.data.type !== 'entreprise') {
             composant.brancherGlisser(this, d);
@@ -445,10 +445,10 @@ export class OrganigrammeComponent implements AfterViewInit, OnChanges, OnDestro
 
 const COULEURS: Record<string, string> = {
   entreprise: '#1a1a1a',
-  direction: '#0f6e56',
-  sous_direction: '#185fa5',
+  direction: '#00565D',
+  sous_direction: '#006F78',
   departement: '#854f0b',
-  personne: '#534ab7',
+  personne: '#D4AF37',   // or de la charte : les personnes se distinguent des entités (vert)
 };
 
 function echapper(texte: string): string {

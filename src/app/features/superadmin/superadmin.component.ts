@@ -22,6 +22,8 @@ import { DemandeFormationService } from '../../shared/service/demande/demande-fo
     providers: [DecimalPipe]
 })
 export class SuperadminComponent implements OnInit {
+  /** Année affichée dans le pied de page. */
+  readonly annee = new Date().getFullYear();
   public routes = routes;
   public last: string = '';
   superAdminProfile: User | null = null;

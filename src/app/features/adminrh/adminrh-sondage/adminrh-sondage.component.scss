@@ -293,8 +293,8 @@ $danger:     #DC3545;
   text-transform:uppercase; letter-spacing:.04em; margin-top:6px;
   i { font-size:12px; }
   &--chaud   { background:#FEF3C7; color:#D97706; }
-  &--froid   { background:#EFF6FF; color:#1D6EBF; }
-  &--enquete { background:#F5F3FF; color:#7C3AED; }
+  &--froid   { background:#EFF6FF; color:#006F78; }
+  &--enquete { background:#F5F3FF; color:#8A6D12; }
 }
 
 // ── Champ lecture seule (déclenchement) ──────────────────────────────────────
@@ -317,11 +317,11 @@ $danger:     #DC3545;
 }
 
 // ── Tag info ──────────────────────────────────────────────────────────────────
-.ip-tag--info { background:#EFF6FF; color:#1D6EBF; }
+.ip-tag--info { background:#EFF6FF; color:#006F78; }
 
 // ── Boutons action spéciaux ───────────────────────────────────────────────────
-.ip-action-btn--send    { &:hover { border-color:#069b8f; color:#069b8f; background:#f0fdf4; } }
-.ip-action-btn--results { &:hover { border-color:#7c3aed; color:#7c3aed; background:#f5f3ff; } }
+.ip-action-btn--send    { &:hover { border-color:#006F78; color:#006F78; background:#f0fdf4; } }
+.ip-action-btn--results { &:hover { border-color:#8a6d12; color:#8a6d12; background:#f5f3ff; } }
 
 // ── Alertes ───────────────────────────────────────────────────────────────────
 .ip-alert {
@@ -331,7 +331,7 @@ $danger:     #DC3545;
   &--success { background:#d1fae5; color:#065f46; border:1px solid #6ee7b7; }
   &--danger  { background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; }
   &--warn    { background:#fef3c7; color:#92400e; border:1px solid #fcd34d; }
-  &--info    { background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; }
+  &--info    { background:#eff6ff; color:#006f78; border:1px solid #cce2e4; }
 }
 
 // ── Vue Envoyer ───────────────────────────────────────────────────────────────

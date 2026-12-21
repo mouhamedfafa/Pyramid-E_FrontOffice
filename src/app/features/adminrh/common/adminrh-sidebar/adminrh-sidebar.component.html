@@ -2,9 +2,8 @@
 
   <!-- ── LOGO ── -->
   <div class="sb-logo">
-    <div class="sb-logo-mark">P</div>
     <div>
-      <div class="sb-logo-text">Pyramide LMS</div>
+      <img class="sb-logo-img" src="assets/img/marque/pyramide-logo-blanc.svg" alt="Pyramide LMS">
       <span class="sb-logo-badge" [title]="'Espace ' + getEspaceLabel()">Espace {{ getEspaceLabel() }}</span>
     </div>
   </div>
@@ -315,6 +314,12 @@
     <div class="sb-theme">
       <div class="sb-theme-label">THÈME</div>
       <div class="sb-theme-options">
+        <button type="button" class="sb-theme-dot sb-theme-dot--nuit"
+                [class.active]="sidebarTheme === 'nuit'"
+                (click)="setTheme('nuit')" aria-label="Thème Pyramide nuit (couleurs des dashboards)" title="Pyramide nuit"></button>
+        <button type="button" class="sb-theme-dot sb-theme-dot--pyramide"
+                [class.active]="sidebarTheme === 'pyramide'"
+                (click)="setTheme('pyramide')" aria-label="Thème Pyramide (charte graphique)" title="Pyramide"></button>
         <button type="button" class="sb-theme-dot sb-theme-dot--navy"
                 [class.active]="sidebarTheme === 'navy'"
                 (click)="setTheme('navy')" aria-label="Thème bleu nuit"></button>

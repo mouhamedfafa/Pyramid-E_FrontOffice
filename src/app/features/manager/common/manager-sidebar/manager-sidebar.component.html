@@ -1,10 +1,9 @@
-<div class="sb-shell">
+<div class="sb-shell" [ngClass]="'theme-' + sidebarTheme">
 
   <!-- ── LOGO ── -->
   <div class="sb-logo">
-    <div class="sb-logo-mark"><i class="isax isax-hierarchy"></i></div>
     <div>
-      <div class="sb-logo-text">Pyramide LMS</div>
+      <img class="sb-logo-img" src="assets/img/marque/pyramide-logo-blanc.svg" alt="Pyramide LMS">
       <span class="sb-logo-badge">Espace Manager</span>
     </div>
   </div>
@@ -97,6 +96,24 @@
 
   <!-- ── BOTTOM ── -->
   <div class="sb-bottom">
+    <!-- Choix du thème du menu (les dashboards KPI de l'espace suivent le même thème) -->
+    <div class="sb-theme">
+      <div class="sb-theme-label">THÈME</div>
+      <div class="sb-theme-options">
+        <button type="button" class="sb-theme-dot sb-theme-dot--nuit"
+                [class.active]="sidebarTheme === 'nuit'"
+                (click)="setTheme('nuit')" aria-label="Thème Pyramide nuit (couleurs des dashboards)" title="Pyramide nuit (couleurs des dashboards)"></button>
+        <button type="button" class="sb-theme-dot sb-theme-dot--pyramide"
+                [class.active]="sidebarTheme === 'pyramide'"
+                (click)="setTheme('pyramide')" aria-label="Thème Pyramide" title="Pyramide"></button>
+        <button type="button" class="sb-theme-dot sb-theme-dot--indigo"
+                [class.active]="sidebarTheme === 'indigo'"
+                (click)="setTheme('indigo')" aria-label="Thème Indigo" title="Indigo"></button>
+        <button type="button" class="sb-theme-dot sb-theme-dot--prune"
+                [class.active]="sidebarTheme === 'prune'"
+                (click)="setTheme('prune')" aria-label="Thème Prune" title="Prune"></button>
+      </div>
+    </div>
     <a href="javascript:void(0);" (click)="logout()" class="sb-bottom-item logout">
       <i class="isax isax-logout"></i> Déconnexion
     </a>

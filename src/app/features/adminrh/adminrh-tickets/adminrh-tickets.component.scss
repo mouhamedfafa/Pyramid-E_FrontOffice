@@ -5,7 +5,7 @@ $border:    #E2E8F0;
 $text:      #1E293B;
 $text-muted:#64748B;
 $radius:    10px;
-$accent:    #1D4ED8;
+$accent:    #006F78;
 
 // ── PAGE ─────────────────────────────────────────────────────────────────────
 .tk-page { background: $bg; min-height: 100vh; padding: 24px; }
@@ -24,7 +24,7 @@ $accent:    #1D4ED8;
   background: $accent; color: #fff; font-size: 13px; font-weight: 500;
   cursor: pointer; transition: background .1s;
   i { font-size: 16px; }
-  &:hover { background: #1E40AF; }
+  &:hover { background: #006F78; }
 }
 
 // ── KPI ───────────────────────────────────────────────────────────────────────
@@ -41,7 +41,7 @@ $accent:    #1D4ED8;
     display: flex; align-items: center; justify-content: center;
     font-size: 18px; flex-shrink: 0;
 
-    &.ki-total { background: #EFF6FF; color: #1D4ED8; }
+    &.ki-total { background: #EFF6FF; color: #006F78; }
     &.ki-open  { background: #FEF3C7; color: #B45309; }
     &.ki-done  { background: #D1FAE5; color: #065F46; }
   }
@@ -152,7 +152,7 @@ $accent:    #1D4ED8;
 
 .tk-av {
   width: 34px; height: 34px; border-radius: 50%;
-  background: #534AB7; color: #CECBF6;
+  background: #006F78; color: #E5F1F2;
   display: flex; align-items: center; justify-content: center;
   font-size: 12px; font-weight: 500; flex-shrink: 0;
 }
@@ -252,7 +252,7 @@ $accent:    #1D4ED8;
   border-radius: 6px; font-size: 12px; cursor: pointer;
   background: #fff; color: $text; transition: background .1s;
   &:hover   { background: #F1F5F9; }
-  &.primary { background: $accent; color: #fff; border-color: $accent; &:hover { background: #1E40AF; } }
+  &.primary { background: $accent; color: #fff; border-color: $accent; &:hover { background: #006F78; } }
   &:disabled { opacity: .5; cursor: not-allowed; }
 }
 
@@ -261,13 +261,13 @@ $accent:    #1D4ED8;
   background: $accent; color: #fff; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
-  &:hover { background: #1E40AF; }
-  &:disabled { background: #93C5FD; cursor: not-allowed; }
+  &:hover { background: #006F78; }
+  &:disabled { background: #CCE2E4; cursor: not-allowed; }
 }
 
 // ── BADGES ────────────────────────────────────────────────────────────────────
 .s-ouvert   { background: #FEF3C7; color: #92400E; }
-.s-encours  { background: #DBEAFE; color: #1E40AF; }
+.s-encours  { background: #E5F1F2; color: #006F78; }
 .s-attente  { background: #F3F4F6; color: #374151; }
 .s-resolu   { background: #D1FAE5; color: #065F46; }
 .s-ferme    { background: #F1F5F9; color: #475569; }

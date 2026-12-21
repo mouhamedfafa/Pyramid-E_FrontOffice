@@ -17,7 +17,7 @@
 }
 
 // ── TOKENS ────────────────────────────────────────────────────────────────────
-$gold:       #BA7517;
+$gold:       #9A7A16;
 $gold-lt:    #FAEEDA;
 $gold-bd:    #E9C97E;
 $gold-dark:  #8C5410;
@@ -485,7 +485,7 @@ $radius:     12px;
   &[data-type="image"] { background: rgba(#059669,.1); color: #059669; }
   &[data-type="fichier"] { background: rgba($gold,.1); color: $gold; }
   &[data-type="quiz"],
-  &[data-type="assignment"] { background: rgba(#4f46e5,.1); color: #4f46e5; }
+  &[data-type="assignment"] { background: rgba(#006F78,.1); color: #006F78; }
 }
 
 .cd-modal__title {

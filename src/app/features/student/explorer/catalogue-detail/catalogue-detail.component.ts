@@ -298,7 +298,7 @@ export class CatalogueDetailComponent implements OnInit, OnDestroy {
   getProgressionColor(statut: string): string {
     return ({
       termine:      '#16a34a',
-      en_cours:     '#069b8f',
+      en_cours:     '#006F78',
       non_commence: '#e5e7eb',
     } as any)[statut] ?? '#e5e7eb';
   }

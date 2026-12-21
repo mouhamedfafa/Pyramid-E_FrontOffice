@@ -60,7 +60,7 @@ interface Annonce {
     .ann-content { flex: 1; }
     .ann-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
     .ann-badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 12px; text-transform: uppercase; letter-spacing: .03em; }
-    .ann-badge--update { background: #dbeafe; color: #1d4ed8; }
+    .ann-badge--update { background: #e5f1f2; color: #006f78; }
     .ann-badge--feature { background: #f0fdf4; color: #16a34a; }
     .ann-badge--info { background: #fef3c7; color: #92400e; }
     .ann-badge--maintenance { background: #fee2e2; color: #dc2626; }

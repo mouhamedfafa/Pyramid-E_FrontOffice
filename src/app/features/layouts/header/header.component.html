@@ -100,20 +100,20 @@
            </a>
            <div class="navbar-logo">
              <a *ngIf="base==='index-two' || base==='index-three' || base==='index-four' || base==='index-five' || base==='index-six' || base==='courses' || base==='pages' || base==='blog'" class="logo-white header-logo" [routerLink]="routes.home">
-               <img src="assets/img/logo.png" class="logo" alt="Logo" style="max-height:56px">
+               <img src="assets/img/marque/pyramide-logo.svg" class="logo" alt="Logo">
              </a>
              <a *ngIf="base==='index'" class="logo-white header-logo" [routerLink]="routes.home">
-               <img src="assets/img/logo-white.png" class="logo" alt="Logo" style="max-height:106px">
+               <img src="assets/img/marque/pyramide-logo-blanc.svg" class="logo" alt="Logo">
              </a>
              <a  class="logo-dark header-logo" [routerLink]="routes.home">
-               <img src="assets/img/logo-white.png" class="logo" alt="Logo" style="max-height:106px">
+               <img src="assets/img/marque/pyramide-logo-blanc.svg" class="logo" alt="Logo">
              </a>
            </div>
          </div>
          <div class="main-menu-wrapper" [ngClass]="{ 'active': isHovered }">								
            <div class="menu-header">
              <a [routerLink]="routes.home" class="menu-logo">
-               <img src="assets/img/logo.png" class="img-fluid" alt="Logo" style="max-height:106px">
+               <img src="assets/img/marque/pyramide-logo.svg" class="img-fluid" alt="Logo">
              </a>
              <a id="menu_close" class="menu-close" href="javascript:void(0);" (click)="hideSidebar()">
                <i class="fas fa-times"></i>

@@ -139,7 +139,7 @@ export class StudentDashboardComponent implements OnInit, OnDestroy, AfterViewCh
 
   badges: Badge[] = [
     { id: 1, nom: 'Premier pas',  description: 'Première formation terminée', icone: 'isax-medal-star', couleur: '#f59e0b', obtenu: true,  date: '2025-01-15' },
-    { id: 2, nom: 'Expert',       description: '10 formations terminées',     icone: 'isax-award',      couleur: '#7c3aed', obtenu: false },
+    { id: 2, nom: 'Expert',       description: '10 formations terminées',     icone: 'isax-award',      couleur: '#8a6d12', obtenu: false },
   ];
 
   classement: ClassementEntry[] = [
@@ -400,14 +400,14 @@ export class StudentDashboardComponent implements OnInit, OnDestroy, AfterViewCh
     if (this.activeTab === 'progression') {
 
       // ── Radials ───────────────────────────────────────────────────────────
-      this.renderRadial('radial-formations', this.stats.kpi.formations.taux_completion, '#069b8f');
-      this.renderRadial('radial-sessions',   this.stats.kpi.sessions.taux,             '#3b82f6');
-      this.renderRadial('radial-parcours',   this.stats.kpi.parcours.progression,      '#7c3aed');
+      this.renderRadial('radial-formations', this.stats.kpi.formations.taux_completion, '#006F78');
+      this.renderRadial('radial-sessions',   this.stats.kpi.sessions.taux,             '#2f8a92');
+      this.renderRadial('radial-parcours',   this.stats.kpi.parcours.progression,      '#8a6d12');
       this.renderRadial('radial-catalogues', this.stats.kpi.catalogues.taux,           '#10b981');
 
       // ── Taux de complétion global + Taux d'abandon ────────────────────────
       this.renderChart('chart-completion', this.buildAreaConfig(
-        c.labels, [{ name: 'Taux (%)', data: c.tauxCompletion, color: '#069b8f' }], 'Taux de complétion global'
+        c.labels, [{ name: 'Taux (%)', data: c.tauxCompletion, color: '#006F78' }], 'Taux de complétion global'
       ));
       this.renderChart('chart-taux-abandon', this.buildAreaConfig(
         c.labels, [{ name: 'Taux abandon (%)', data: c.tauxAbandonCourbe, color: '#ef4444' }], "Taux d'abandon"
@@ -415,13 +415,13 @@ export class StudentDashboardComponent implements OnInit, OnDestroy, AfterViewCh
 
       // ── Éléments terminés ─────────────────────────────────────────────────
       this.renderChart('chart-formations-terminees', this.buildBarConfig(
-        c.labels, [{ name: 'Formations', data: c.formationsTerminees, color: '#069b8f' }], 'Formations terminées'
+        c.labels, [{ name: 'Formations', data: c.formationsTerminees, color: '#006F78' }], 'Formations terminées'
       ));
       this.renderChart('chart-sessions-terminees', this.buildBarConfig(
-        c.labels, [{ name: 'Sessions', data: c.sessionsTerminees, color: '#3b82f6' }], 'Sessions terminées'
+        c.labels, [{ name: 'Sessions', data: c.sessionsTerminees, color: '#2f8a92' }], 'Sessions terminées'
       ));
       this.renderChart('chart-parcours-termines', this.buildBarConfig(
-        c.labels, [{ name: 'Parcours', data: c.progressionParcours, color: '#7c3aed' }], 'Parcours terminés'
+        c.labels, [{ name: 'Parcours', data: c.progressionParcours, color: '#8a6d12' }], 'Parcours terminés'
       ));
       this.renderChart('chart-catalogues-termines', this.buildBarConfig(
         c.labels, [{ name: 'Catalogues', data: c.progressionCatalogues, color: '#10b981' }], 'Catalogues terminés'
@@ -444,7 +444,7 @@ export class StudentDashboardComponent implements OnInit, OnDestroy, AfterViewCh
         this.renderChart('chart-score-moyen-bar', {
           series: [{ name: 'Score moyen', data: c.scoresQuiz }],
           chart:  { type: 'bar', height: 240, toolbar: { show: false } },
-          colors: ['#7c3aed'],
+          colors: ['#8a6d12'],
           xaxis:  { categories: c.labels },
           yaxis:  { min: 0, max: 100, tickAmount: 5 },
           plotOptions: {
@@ -530,7 +530,7 @@ export class StudentDashboardComponent implements OnInit, OnDestroy, AfterViewCh
       stroke: { curve: 'smooth', width: 2 },
       fill:   { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.05 } },
       title:  { text: title },
-      colors: series.map((s: any) => s.color ?? '#069b8f'),
+      colors: series.map((s: any) => s.color ?? '#006F78'),
     };
   }
 
@@ -539,7 +539,7 @@ export class StudentDashboardComponent implements OnInit, OnDestroy, AfterViewCh
       series,
       chart:  { type: 'bar', height: 200, toolbar: { show: false } },
       xaxis:  { categories: labels },
-      colors: series.map((s: any) => s.color ?? '#069b8f'),
+      colors: series.map((s: any) => s.color ?? '#006F78'),
       title:  { text: title },
       plotOptions: { bar: { borderRadius: 4 } },
     };
@@ -749,7 +749,7 @@ export class StudentDashboardComponent implements OnInit, OnDestroy, AfterViewCh
     return { obligatoire: 'Obligatoire', formation: 'Formation', parcours: 'Parcours', catalogue: 'Catalogue', session: 'Session' }[type] ?? type;
   }
   getTypeColor(type: Echeance['type']): string {
-    return { obligatoire: '#ef4444', formation: '#069b8f', parcours: '#7c3aed', catalogue: '#3b82f6', session: '#f59e0b' }[type] ?? '#9ca3af';
+    return { obligatoire: '#ef4444', formation: '#006F78', parcours: '#8a6d12', catalogue: '#2f8a92', session: '#f59e0b' }[type] ?? '#9ca3af';
   }
   hasProgression(type: Echeance['type']): boolean { return type !== 'catalogue'; }
 

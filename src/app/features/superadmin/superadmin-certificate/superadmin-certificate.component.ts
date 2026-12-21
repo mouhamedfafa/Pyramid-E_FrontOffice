@@ -9,10 +9,11 @@ import { environment } from '../../../../environments/environment';
 import { TriTableau, OptionTri, nomPersonne } from '../../../shared/components/tri/tri-tableau';
 import { ThTriComponent } from '../../../shared/components/tri/th-tri.component';
 import { SelectTriComponent } from '../../../shared/components/tri/select-tri.component';
+import { CertificatApercuComponent } from '../../../shared/components/certificat-apercu/certificat-apercu.component';
 
 @Component({
   selector: 'app-superadmin-certificate',
-  imports: [CommonModule, FormsModule, ThTriComponent, SelectTriComponent],
+  imports: [CertificatApercuComponent, CommonModule, FormsModule, ThTriComponent, SelectTriComponent],
   templateUrl: './superadmin-certificate.component.html',
   styleUrl: './superadmin-certificate.component.scss'
 })
@@ -162,7 +163,7 @@ export class SuperadminCertificateComponent implements OnInit {
     return name?.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() || '?';
   }
 
-  avatarColors = ['#E6F1FB,#0C447C', '#E1F5EE,#085041', '#EEEDFE,#3C3489', '#FAEEDA,#633806', '#F1EFE8,#444441'];
+  avatarColors = ['#E5F1F2,#00565D', '#E1F5EE,#085041', '#EEF6F6,#006F78', '#FAEEDA,#633806', '#F1EFE8,#444441'];
   getAvatarStyle(id: number): { bg: string; color: string } {
     const pair = this.avatarColors[id % this.avatarColors.length].split(',');
     return { bg: pair[0], color: pair[1] };

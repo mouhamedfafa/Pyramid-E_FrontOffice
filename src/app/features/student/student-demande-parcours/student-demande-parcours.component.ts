@@ -302,7 +302,7 @@ export class StudentDemandeParcoursComponent implements OnInit {
       const categorieLocale = {
         id:     parcours.categorie_id,
         nom:    parcours.categorie ?? 'Catégorie',
-        couleur: '#7c3aed',
+        couleur: '#8a6d12',
         icone:  'isax-category',
       };
       this.categories = [categorieLocale];

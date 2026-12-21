@@ -1,5 +1,5 @@
-$primary:   #069b8f;
-$blue:      #185FA5;
+$primary:   #006F78;
+$blue:      #006F78;
 $gray-50:   #f9fafb;
 $gray-100:  #f3f4f6;
 $gray-200:  #e5e7eb;
@@ -56,8 +56,8 @@ $radius-lg: 12px;
 
   b { font-size: 16px; font-weight: 700; color: $primary; }
 
-  &--roles { background: #e6f1fb; border-color: #b9d6f2; b { color: $blue; } }
-  &--ent   { background: #fdf3e3; border-color: #f0d9b0; b { color: #BA7517; } }
+  &--roles { background: #F8EFCF; border-color: #E9CB66; b { color: #9A7A16; } }
+  &--ent   { background: #F2F5F5; border-color: #DCE6E7; b { color: #0E2A2E; } }
 }
 
 // Barre au-dessus du tableau : nombre d'utilisateurs, éléments par page
@@ -193,7 +193,7 @@ $radius-lg: 12px;
   &--on {
     border-color: $blue;
     color: $blue;
-    background: #e6f1fb;
+    background: #E5F1F2;
   }
 
   &__chip {
@@ -215,14 +215,14 @@ $radius-lg: 12px;
   font-size: 12px;
   font-weight: 500;
   color: $blue;
-  background: #e6f1fb;
+  background: #E5F1F2;
   border: 1px solid $blue;
   border-radius: $radius-md;
   cursor: pointer;
   margin-left: auto;
   transition: background .15s;
 
-  &:hover { background: darken(#e6f1fb, 5%); }
+  &:hover { background: darken(#E5F1F2, 5%); }
   i { font-size: 13px; }
 }
 
@@ -234,7 +234,7 @@ $radius-lg: 12px;
   font-size: 12px;
   font-weight: 500;
   color: #fff;
-  background: linear-gradient(135deg, #BA7517, #D4941E);
+  background: linear-gradient(135deg, #8A6D12, #9A7A16);
   border: 1px solid #8C5410;
   border-radius: $radius-md;
   cursor: pointer;
@@ -305,7 +305,7 @@ $radius-lg: 12px;
     transition: background .1s;
 
     &:hover       { background: $gray-50; }
-    &--on         { color: $blue; font-weight: 500; background: #e6f1fb; }
+    &--on         { color: $blue; font-weight: 500; background: #E5F1F2; }
   }
 }
 
@@ -419,8 +419,8 @@ $radius-lg: 12px;
   font-weight: 600;
   flex-shrink: 0;
 
-  &[data-role="superadmin"] { background: #eeedfe; color: #3c3489; }
-  &[data-role="adminrh"]    { background: #e6f1fb; color: #0c447c; }
+  &[data-role="superadmin"] { background: #eef6f6; color: #006f78; }
+  &[data-role="adminrh"]    { background: #E5F1F2; color: #00565D; }
   &[data-role="formateur"]  { background: #e1f5ee; color: #085041; }
   &[data-role="employe"]    { background: #faeeda; color: #633806; }
   &[data-role="default"]    { background: $gray-100; color: $gray-600; }
@@ -440,8 +440,8 @@ $radius-lg: 12px;
 
   i { font-size: 11px; }
 
-  &[data-role="superadmin"] { background: #eeedfe; color: #3c3489; }
-  &[data-role="adminrh"]    { background: #e6f1fb; color: #0c447c; }
+  &[data-role="superadmin"] { background: #eef6f6; color: #006f78; }
+  &[data-role="adminrh"]    { background: #E5F1F2; color: #00565D; }
   &[data-role="formateur"]  { background: #e1f5ee; color: #085041; }
   &[data-role="employe"]    { background: #f1efe8; color: #444441; }
   &[data-role="default"]    { background: $gray-100; color: $gray-600; }
@@ -588,8 +588,8 @@ $radius-lg: 12px;
 .ul-hier-arrow { color: #aaa; font-size: 12px; }
 
 .ul-hier--sa      { background: #fff0f0; color: #c0392b; border: 1px solid #f5c6c6; }
-.ul-hier--holding { background: #fdf3ff; color: #8e44ad; border: 1px solid #e8c6f5; }
-.ul-hier--rh      { background: #eef4ff; color: #2563eb; border: 1px solid #bfdbfe; }
+.ul-hier--holding { background: #fdf3ff; color: #6b550f; border: 1px solid #f2e7c3; }
+.ul-hier--rh      { background: #eef4ff; color: #006f78; border: 1px solid #cce2e4; }
 .ul-hier--it      { background: #f0fff4; color: #16a34a; border: 1px solid #bbf7d0; }
 .ul-hier--mgr     { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
 .ul-hier--form    { background: #f0fdfd; color: #0891b2; border: 1px solid #a5f3fc; }
@@ -605,8 +605,8 @@ $radius-lg: 12px;
   letter-spacing: .04em;
 }
 .ul-mh--sa      { background: #fff0f0; color: #c0392b; }
-.ul-mh--holding { background: #fdf3ff; color: #8e44ad; }
-.ul-mh--rh      { background: #eef4ff; color: #2563eb; }
+.ul-mh--holding { background: #fdf3ff; color: #6b550f; }
+.ul-mh--rh      { background: #eef4ff; color: #006f78; }
 .ul-mh--it      { background: #f0fff4; color: #16a34a; }
 .ul-mh--mgr     { background: #fffbeb; color: #d97706; }
 .ul-mh--form    { background: #f0fdfd; color: #0891b2; }
@@ -677,7 +677,7 @@ $radius-lg: 12px;
 
 .ul-c-yes     { color: #3b6d11; font-size: 15px; font-weight: 700; }
 .ul-c-no      { color: #d3d1c7; font-size: 15px; }
-.ul-c-partial { color: #ba7517; font-size: 15px; }
+.ul-c-partial { color: #9A7A16; font-size: 15px; }
 
 // ─────────────────────────────────────────
 // MODAL IMPORT

@@ -1,12 +1,12 @@
 // ── Design tokens ──────────────────────────────────────────────
-$amber:     #BA7517;
+$amber:     #9A7A16;
 $amber-bg:  #FEF3C7;
-$blue:      #185FA5;
-$blue-bg:   #DBEAFE;
+$blue:      #006F78;
+$blue-bg:   #E5F1F2;
 $teal:      #0F766E;
 $teal-bg:   #CCFBF1;
-$purple:    #7C3AED;
-$purple-bg: #EDE9FE;
+$purple:    #8A6D12;
+$purple-bg: #FBF7EB;
 $green:     #166534;
 $green-bg:  #DCFCE7;
 $red:       #991B1B;
@@ -481,7 +481,7 @@ $radius-xl: 16px;
   white-space: nowrap;
 
   &-pending  { background: $amber-bg;  color: $amber; }
-  &-manager  { background: #eef2ff;    color: #4338ca; }
+  &-manager  { background: #E5F1F2;    color: #00565D; }
   &-approved { background: $green-bg;  color: $green; }
   &-rejected { background: $red-bg;    color: $red; }
   &-cancelled { background: $gray-100; color: $gray-600; }
@@ -567,13 +567,13 @@ $radius-xl: 16px;
   &.act-view:not(:disabled):hover {
     background: $blue-bg;
     color: $blue;
-    border-color: #93C5FD;
+    border-color: #CCE2E4;
   }
 
   &.act-people:not(:disabled):hover {
     background: $purple-bg;
     color: $purple;
-    border-color: #C4B5FD;
+    border-color: #F2E7C3;
   }
 }
 
@@ -649,8 +649,8 @@ $radius-xl: 16px;
 
 // ── Formation list avatar ──────────────────────────────────────
 .d-av--form {
-  background: #EDE9FE;
-  color: #7C3AED;
+  background: #FBF7EB;
+  color: #8A6D12;
   i { font-size: 15px; }
 }
 

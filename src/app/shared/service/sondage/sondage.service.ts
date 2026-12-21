@@ -182,7 +182,7 @@ export class SondageService {
   getTypeColor(type: string): string {
     const map: Record<string, string> = {
       satisfaction: '#059669',
-      evaluation: '#1D6EBF',
+      evaluation: '#006F78',
       feedback: '#7B5EA7',
       quiz: '#D97706',
       enquete: '#C0392B',

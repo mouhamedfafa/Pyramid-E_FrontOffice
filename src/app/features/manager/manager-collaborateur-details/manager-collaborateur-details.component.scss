@@ -11,7 +11,7 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #4F46E5;
+  background: #006F78;
   color: #fff;
   display: flex;
   align-items: center;
@@ -37,8 +37,8 @@
   margin-bottom: 4px;
 
   span { display: inline-flex; align-items: center; gap: 5px; }
-  i { color: #4F46E5; font-size: 14px; }
-  a { color: #4F46E5; font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } }
+  i { color: #006F78; font-size: 14px; }
+  a { color: #006F78; font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } }
 }
 
 .cd-tabs { flex-wrap: wrap; }

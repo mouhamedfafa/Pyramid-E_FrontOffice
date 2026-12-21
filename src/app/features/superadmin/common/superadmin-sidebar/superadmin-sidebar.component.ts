@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonService } from '../../../../shared/service/common/common.service';
 import { routes } from '../../../../shared/service/routes/routes';
@@ -11,6 +11,7 @@ import { RoleRedirectService } from '../../../../core/services/role-redirect.ser
 import { ManagerService } from '../../../../shared/service/manager/manager.service';
 import { ManagerStatut } from '../../../../shared/models/manager.models';
 
+import { SuperadminThemeService, SuperadminTheme } from '../superadmin-theme.service';
 @Component({
     selector: 'app-superadmin-sidebar',
     templateUrl: './superadmin-sidebar.component.html',
@@ -18,6 +19,15 @@ import { ManagerStatut } from '../../../../shared/models/manager.models';
     imports: [CommonModule, RouterLink, RouterLinkActive, HasPermissionDirective]
 })
 export class SuperadminSidebarComponent implements OnInit, OnDestroy {
+  /** Thème du menu (les dashboards KPI de l'espace suivent le même thème). */
+  private readonly themeService = inject(SuperadminThemeService);
+  sidebarTheme: SuperadminTheme = this.themeService.theme$.value;
+
+  setTheme(theme: SuperadminTheme): void {
+    this.sidebarTheme = theme;
+    this.themeService.setTheme(theme);
+  }
+
   public routes = routes;
   // Dashboards KPI du menu : celui du rôle (tous ceux autorisés pour le Super Admin)
   public dashboards: KpiRoute[] = [];

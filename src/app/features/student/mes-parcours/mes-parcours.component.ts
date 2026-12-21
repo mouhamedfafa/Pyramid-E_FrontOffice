@@ -400,16 +400,16 @@ export class MesParcoursComponent implements OnInit, OnDestroy {
 
   // ── Helpers couleur / icône catégorie ──────────────────────
   getCategorieColor(categorie: string | null): string {
-    if (!categorie) return '#069b8f';
+    if (!categorie) return '#006F78';
     const c = categorie.toLowerCase();
-    if (c.includes('technique') || c.includes('dev') || c.includes('web'))  return '#0369a1';
+    if (c.includes('technique') || c.includes('dev') || c.includes('web'))  return '#00565d';
     if (c.includes('management') || c.includes('leadership'))                return '#b45309';
     if (c.includes('securit')    || c.includes('cyber'))                     return '#dc2626';
-    if (c.includes('certif'))                                                 return '#7c3aed';
+    if (c.includes('certif'))                                                 return '#8a6d12';
     if (c.includes('soft')       || c.includes('communication'))             return '#0d9488';
-    if (c.includes('data')       || c.includes('analyse'))                   return '#6d28d9';
+    if (c.includes('data')       || c.includes('analyse'))                   return '#8a6d12';
     if (c.includes('marketing')  || c.includes('commercial'))                return '#b45309';
-    return '#069b8f';
+    return '#006F78';
   }
 
   getCategorieIcon(categorie: string | null): string {

@@ -32,7 +32,7 @@ type OptionDirection = Direction & { niveau: number };
       background: var(--color-background-primary, #fff);
       color: var(--color-text-primary, #1a1a1a);
     }
-    .form-input:focus { outline: none; border-color: #0f6e56; box-shadow: 0 0 0 2px rgba(15, 110, 86, 0.12); }
+    .form-input:focus { outline: none; border-color: #00565D; box-shadow: 0 0 0 2px rgba(0,86,93, 0.12); }
   `],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SelecteurDirectionComponent), multi: true }],
 })

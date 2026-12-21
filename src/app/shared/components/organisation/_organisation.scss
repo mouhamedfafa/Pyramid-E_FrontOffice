@@ -1,10 +1,10 @@
 // Styles communs aux composants d'organisation (repris de la page Directions).
 
-$vert: #0f6e56;
+$vert: #00565D;
 $vert-fonce: #0b5a46;
 $vert-clair: #e1f5ee;
-$bleu: #185fa5;
-$bleu-clair: #e6f1fb;
+$bleu: #006F78;
+$bleu-clair: #E5F1F2;
 $ambre: #854f0b;
 $ambre-clair: #faeeda;
 $rouge: #a32d2d;
@@ -39,7 +39,7 @@ $texte-2: var(--color-text-secondary, #6b6b6b);
     font-weight: 500;
     color: #fff;
     background: $vert;
-    &:hover:not(:disabled) { background: $vert-fonce; }
+    &:hover:not(:disabled) { background: #00565D; }
   }
   .btn-d {
     border: none;
@@ -117,7 +117,7 @@ $texte-2: var(--color-text-secondary, #6b6b6b);
     font-size: 13px;
     background: $fond;
     color: $texte;
-    &:focus { outline: none; border-color: $vert; box-shadow: 0 0 0 2px rgba(15, 110, 86, 0.12); }
+    &:focus { outline: none; border-color: $vert; box-shadow: 0 0 0 2px rgba(0,86,93, 0.12); }
   }
   .form-aide { font-size: 11px; color: $texte-2; margin-top: 4px; }
 }

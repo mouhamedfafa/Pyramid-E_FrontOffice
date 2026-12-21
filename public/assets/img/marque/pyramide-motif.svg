@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- Motif de la charte graphique Pyramide (page « Pattern ») : triangles vert pointe en bas, or pointe en haut. -->
+  <path d="M0 0 L24 0 L12 20 Z" fill="#006F78"/>
+  <path d="M12 20 L24 0 L36 20 Z M-12 20 L0 0 L12 20 Z" fill="#D4AF37"/>
+</svg>

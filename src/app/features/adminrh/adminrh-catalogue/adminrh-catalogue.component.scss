@@ -2,8 +2,8 @@
 
 // ── Pool override (blue theme) ────────────────
 .cw-pool__item.checked,
-.cw-pool__item:hover { background: #e6f1fb; }
-.cw-pool__check.on   { background: #185fa5; border-color: #185fa5; color: #fff; }
+.cw-pool__item:hover { background: #E5F1F2; }
+.cw-pool__check.on   { background: #006F78; border-color: #006F78; color: #fff; }
 
 // ── Selected chips ────────────────────────────
 .cw-pool-chips {
@@ -18,8 +18,8 @@
   align-items: center;
   gap: 5px;
   padding: 4px 10px;
-  background: #e6f1fb;
-  color: #185fa5;
+  background: #E5F1F2;
+  color: #006F78;
   border-radius: 20px;
   font-size: 11px;
   font-weight: 500;
@@ -28,7 +28,7 @@
     background: none;
     border: none;
     cursor: pointer;
-    color: #185fa5;
+    color: #006F78;
     padding: 0;
     line-height: 1;
     font-size: 13px;
@@ -79,7 +79,7 @@
   cursor: pointer;
   transition: border-color .15s;
 
-  &:focus { border-color: #0f6e56; }
+  &:focus { border-color: #00565D; }
 }
 
 // ── Alert inline ─────────────────────────────
@@ -147,7 +147,7 @@
   gap: 10px;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 0.5px solid #85b7eb;
+  border: 0.5px solid #80b7bc;
   margin-top: 12px;
   font-size: 12px;
   line-height: 1.5;

@@ -2,9 +2,8 @@
 
   <!-- LOGO -->
   <div class="sb-logo">
-    <div class="sb-logo-mark"><i class="isax isax-teacher"></i></div>
     <div>
-      <div class="sb-logo-text">PYRAMIDE LMS </div>
+      <img class="sb-logo-img" src="assets/img/marque/pyramide-logo-blanc.svg" alt="Pyramide LMS">
       <div class="sb-logo-sub">Espace Formateur</div>
     </div>
   </div>
@@ -250,6 +249,12 @@
   <!-- Theme Switcher -->
   <div class="sb-theme">
     <span class="sb-theme__label">Th&egrave;me</span>
+    <button type="button" class="sb-theme__dot sb-theme__dot--nuit"
+            [class.active]="sidebarTheme === 'nuit'"
+            (click)="setTheme('nuit')" title="Pyramide nuit (couleurs des dashboards)"></button>
+    <button type="button" class="sb-theme__dot sb-theme__dot--pyramide"
+            [class.active]="sidebarTheme === 'pyramide'"
+            (click)="setTheme('pyramide')" title="Pyramide (charte graphique)"></button>
     <button type="button" class="sb-theme__dot sb-theme__dot--caramel"
             [class.active]="sidebarTheme === 'caramel'"
             (click)="setTheme('caramel')" title="Caramel"></button>

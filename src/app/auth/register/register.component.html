@@ -12,8 +12,8 @@
           <div class="loginbox">
             <div class="w-100">
               <div class="d-flex align-items-center justify-content-between login-header">
-                <img src="assets/img/logo.png" class="img-fluid auth-logo" alt="Logo">
-                <a [routerLink]="routes.home" class="link-1">Back to Home</a>
+                <img src="assets/img/marque/pyramide-logo.svg" class="img-fluid auth-logo" alt="Logo">
+                <a [routerLink]="routes.home" class="link-1">Retour à l'accueil</a>
               </div>
 
               <h1 class="fs-32 fw-bold topic text-center">Ajouter l'employé</h1>
@@ -32,76 +32,76 @@
               <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="mb-3 pb-3" *ngIf="isAdmin">
                 <!-- Prenom -->
                 <div class="mb-3 position-relative">
-                  <label class="form-label">First Name<span class="text-danger ms-1">*</span></label>
+                  <label class="form-label">Prénom<span class="text-danger ms-1">*</span></label>
                   <div class="position-relative">
-                    <input type="text" class="form-control form-control-lg" formControlName="prenom" [class.is-invalid]="f['prenom'].invalid && f['prenom'].touched" placeholder="Enter your first name">
+                    <input type="text" class="form-control form-control-lg" formControlName="prenom" [class.is-invalid]="f['prenom'].invalid && f['prenom'].touched" placeholder="Saisissez le prénom">
                     <span><i class="isax isax-user input-icon text-gray-7 fs-14"></i></span>
                   </div>
                   <div *ngIf="f['prenom'].invalid && f['prenom'].touched" class="invalid-feedback d-block">
-                    <small>First name is required</small>
+                    <small>Le prénom est obligatoire</small>
                   </div>
                 </div>
 
                 <!-- Nom -->
                 <div class="mb-3 position-relative">
-                  <label class="form-label">Last Name<span class="text-danger ms-1">*</span></label>
+                  <label class="form-label">Nom<span class="text-danger ms-1">*</span></label>
                   <div class="position-relative">
-                    <input type="text" class="form-control form-control-lg" formControlName="nom" [class.is-invalid]="f['nom'].invalid && f['nom'].touched" placeholder="Enter your last name">
+                    <input type="text" class="form-control form-control-lg" formControlName="nom" [class.is-invalid]="f['nom'].invalid && f['nom'].touched" placeholder="Saisissez le nom">
                     <span><i class="isax isax-user input-icon text-gray-7 fs-14"></i></span>
                   </div>
                   <div *ngIf="f['nom'].invalid && f['nom'].touched" class="invalid-feedback d-block">
-                    <small>Last name is required</small>
+                    <small>Le nom est obligatoire</small>
                   </div>
                 </div>
 
                 <!-- Email -->
                 <div class="mb-3 position-relative">
-                  <label class="form-label">Email<span class="text-danger ms-1">*</span></label>
+                  <label class="form-label">E-mail<span class="text-danger ms-1">*</span></label>
                   <div class="position-relative">
-                    <input type="email" class="form-control form-control-lg" formControlName="email" [class.is-invalid]="f['email'].invalid && f['email'].touched" placeholder="Enter your email">
+                    <input type="email" class="form-control form-control-lg" formControlName="email" [class.is-invalid]="f['email'].invalid && f['email'].touched" placeholder="Saisissez l'adresse e-mail">
                     <span><i class="isax isax-sms input-icon text-gray-7 fs-14"></i></span>
                   </div>
                   <div *ngIf="f['email'].invalid && f['email'].touched" class="invalid-feedback d-block">
-                    <small *ngIf="f['email'].hasError('required')">Email is required</small>
-                    <small *ngIf="f['email'].hasError('email')">Please enter a valid email</small>
+                    <small *ngIf="f['email'].hasError('required')">L'adresse e-mail est obligatoire</small>
+                    <small *ngIf="f['email'].hasError('email')">Saisissez une adresse e-mail valide</small>
                   </div>
                 </div>
 
                 <!-- Numero -->
                 <div class="mb-3 position-relative">
-                  <label class="form-label">Phone Number<span class="text-danger ms-1">*</span></label>
+                  <label class="form-label">Téléphone<span class="text-danger ms-1">*</span></label>
                   <div class="position-relative">
-                    <input type="text" class="form-control form-control-lg" formControlName="numero" [class.is-invalid]="f['numero'].invalid && f['numero'].touched" placeholder="Enter your phone number">
+                    <input type="text" class="form-control form-control-lg" formControlName="numero" [class.is-invalid]="f['numero'].invalid && f['numero'].touched" placeholder="Saisissez le numéro de téléphone">
                     <span><i class="isax isax-call input-icon text-gray-7 fs-14"></i></span>
                   </div>
                   <div *ngIf="f['numero'].invalid && f['numero'].touched" class="invalid-feedback d-block">
-                    <small>Phone number is required</small>
+                    <small>Le téléphone est obligatoire</small>
                   </div>
                 </div>
 
                 <!-- Fonction -->
                 <div class="mb-3 position-relative">
-                  <label class="form-label">Function<span class="text-danger ms-1">*</span></label>
+                  <label class="form-label">Fonction<span class="text-danger ms-1">*</span></label>
                   <div class="position-relative">
-                    <input type="text" class="form-control form-control-lg" formControlName="fonction" [class.is-invalid]="f['fonction'].invalid && f['fonction'].touched" placeholder="Enter your function">
+                    <input type="text" class="form-control form-control-lg" formControlName="fonction" [class.is-invalid]="f['fonction'].invalid && f['fonction'].touched" placeholder="Saisissez la fonction">
                     <span><i class="isax isax-briefcase input-icon text-gray-7 fs-14"></i></span>
                   </div>
                   <div *ngIf="f['fonction'].invalid && f['fonction'].touched" class="invalid-feedback d-block">
-                    <small>Function is required</small>
+                    <small>La fonction est obligatoire</small>
                   </div>
                 </div>
 
                 <!-- Role Selection (visible) -->
                 <div class="mb-3">
-                  <label class="form-label">User Role<span class="text-danger ms-1">*</span></label>
+                  <label class="form-label">Rôle<span class="text-danger ms-1">*</span></label>
                   <select class="form-control form-control-lg" formControlName="role_id">
-                    <option value="">Select a role</option>
-                    <option value="3">Student</option>
-                    <option value="2">Instructor</option>
-                    <option value="1">Administrator</option>
+                    <option value="">Choisissez un rôle</option>
+                    <option value="3">Employé</option>
+                    <option value="2">Formateur</option>
+                    <option value="1">Administrateur</option>
                   </select>
                   <div *ngIf="f['role_id'].invalid && f['role_id'].touched" class="invalid-feedback d-block">
-                    <small>Please select a role</small>
+                    <small>Choisissez un rôle</small>
                   </div>
                 </div>
 
@@ -111,29 +111,29 @@
 
                 <!-- Password -->
                 <div class="mb-3 position-relative">
-                  <label class="form-label">New Password <span class="text-danger"> *</span></label>
+                  <label class="form-label">Mot de passe <span class="text-danger"> *</span></label>
                   <div class="position-relative">
-                    <input [type]="password[0] ? 'text' : 'password'" class="form-control form-control-lg" formControlName="password" [class.is-invalid]="f['password'].invalid && f['password'].touched" (input)="checkPasswordStrength($event)" placeholder="Enter your password">
+                    <input [type]="password[0] ? 'text' : 'password'" class="form-control form-control-lg" formControlName="password" [class.is-invalid]="f['password'].invalid && f['password'].touched" (input)="checkPasswordStrength($event)" placeholder="Saisissez le mot de passe">
                     <span class="isax toggle-password fs-14" [ngClass]="password[0] ? 'isax-eye' : 'isax-eye-slash'" (click)="togglePassword(0)" tabindex="0"></span>
                   </div>
                   <div *ngIf="f['password'].invalid && f['password'].touched" class="invalid-feedback d-block">
-                    <small *ngIf="f['password'].hasError('required')">Password is required</small>
-                    <small *ngIf="f['password'].hasError('minlength')">Password must be at least 8 characters</small>
+                    <small *ngIf="f['password'].hasError('required')">Le mot de passe est obligatoire</small>
+                    <small *ngIf="f['password'].hasError('minlength')">Le mot de passe doit contenir au moins 8 caractères</small>
                   </div>
                 </div>
 
                 <!-- Confirm Password -->
                 <div class="mb-3 position-relative">
-                  <label class="form-label">Confirm Password <span class="text-danger"> *</span></label>
+                  <label class="form-label">Confirmez le mot de passe <span class="text-danger"> *</span></label>
                   <div class="position-relative">
-                    <input [type]="password[1] ? 'text' : 'password'" class="form-control form-control-lg" formControlName="password_confirmation" [class.is-invalid]="f['password_confirmation'].invalid && f['password_confirmation'].touched" placeholder="Confirm your password">
+                    <input [type]="password[1] ? 'text' : 'password'" class="form-control form-control-lg" formControlName="password_confirmation" [class.is-invalid]="f['password_confirmation'].invalid && f['password_confirmation'].touched" placeholder="Confirmez le mot de passe">
                     <span class="isax toggle-passwords fs-14" [ngClass]="password[1] ? 'isax-eye' : 'isax-eye-slash'" (click)="togglePassword(1)" tabindex="0"></span>
                   </div>
                   <div *ngIf="f['password_confirmation'].invalid && f['password_confirmation'].touched" class="invalid-feedback d-block">
-                    <small>Password confirmation is required</small>
+                    <small>La confirmation du mot de passe est obligatoire</small>
                   </div>
                   <div *ngIf="registerForm.hasError('mismatch') && f['password_confirmation'].touched" class="invalid-feedback d-block">
-                    <small>Passwords do not match</small>
+                    <small>Les mots de passe ne correspondent pas</small>
                   </div>
                 </div>
 

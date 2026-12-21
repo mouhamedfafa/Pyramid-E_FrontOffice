@@ -109,7 +109,7 @@ interface Tutoriel {
     .manage-tuto { background: #fff; border-radius: 12px; border: 1px solid #e5e7eb; }
     .mt-header { padding: 20px 24px; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; justify-content: space-between; }
     .mt-header h4 { font-size: 16px; font-weight: 700; color: #1a1a2e; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
-    .mt-header h4 i { font-size: 18px; color: #6366f1; }
+    .mt-header h4 i { font-size: 18px; color: #006F78; }
     .mt-sub { font-size: 13px; color: #6b7280; margin: 0; }
     .mt-body { padding: 16px 24px; }
     .mt-item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
@@ -119,29 +119,29 @@ interface Tutoriel {
     .mt-info p { font-size: 12px; color: #6b7280; margin: 0 0 2px; }
     .mt-url { font-size: 11px; color: #9ca3af; word-break: break-all; display: flex; align-items: center; gap: 6px; }
     .mt-type-badge { font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 4px; text-transform: uppercase; flex-shrink: 0; }
-    .mt-type-badge--url { background: #dbeafe; color: #1d4ed8; }
+    .mt-type-badge--url { background: #e5f1f2; color: #006f78; }
     .mt-type-badge--upload { background: #f0fdf4; color: #16a34a; }
     .mt-actions { display: flex; gap: 6px; flex-shrink: 0; margin-left: 12px; }
     .mt-actions .btn { padding: 4px 8px; font-size: 14px; }
     .mt-form { display: flex; flex-direction: column; gap: 10px; }
     .mt-input { width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; outline: none; }
-    .mt-input:focus { border-color: #6366f1; }
+    .mt-input:focus { border-color: #006F78; }
     .mt-textarea { resize: vertical; }
     .mt-hint { font-size: 11px; color: #9ca3af; margin-top: 2px; display: block; }
     .mt-source-toggle { display: flex; gap: 8px; }
     .mt-source-btn { padding: 8px 16px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; font-size: 12px; font-weight: 500; color: #6b7280; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all .15s; }
-    .mt-source-btn.active { border-color: #6366f1; background: #eef2ff; color: #4f46e5; }
-    .mt-source-btn:hover { border-color: #a5b4fc; }
+    .mt-source-btn.active { border-color: #006F78; background: #E5F1F2; color: #006F78; }
+    .mt-source-btn:hover { border-color: #80B7BC; }
     .mt-upload-zone { }
     .mt-dropzone { border: 2px dashed #d1d5db; border-radius: 10px; padding: 24px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
-    .mt-dropzone:hover { border-color: #6366f1; background: #fafafe; }
+    .mt-dropzone:hover { border-color: #006F78; background: #fafafe; }
     .mt-dropzone i { font-size: 32px; color: #9ca3af; display: block; margin-bottom: 8px; }
     .mt-dropzone p { font-size: 13px; color: #374151; margin: 0 0 4px; }
     .mt-dropzone small { font-size: 11px; color: #9ca3af; }
     .mt-progress { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
     .mt-progress-bar { flex: 1; height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
-    .mt-progress-fill { height: 100%; background: #6366f1; border-radius: 3px; transition: width .2s; }
-    .mt-progress-text { font-size: 12px; font-weight: 600; color: #4f46e5; min-width: 36px; }
+    .mt-progress-fill { height: 100%; background: #006F78; border-radius: 3px; transition: width .2s; }
+    .mt-progress-text { font-size: 12px; font-weight: 600; color: #006F78; min-width: 36px; }
     .mt-form-actions { display: flex; gap: 8px; }
     .mt-form-actions .btn { font-size: 12px; }
     .mt-empty { padding: 40px; text-align: center; color: #9ca3af; font-size: 13px; }

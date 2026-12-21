@@ -1,19 +1,19 @@
 // ================================================
 // VARIABLES
 // ================================================
-$primary:    #069b8f;
+$primary:    #006F78;
 $primary-lt: #e6f7f5;
-$primary-dk: #047a6f;
+$primary-dk: #00565D;
 $success:    #16a34a;
 $success-lt: #f0fdf4;
 $warning:    #d97706;
 $warning-lt: #fffbeb;
 $danger:     #dc2626;
 $danger-lt:  #fef2f2;
-$purple:     #7c3aed;
+$purple:     #8a6d12;
 $purple-lt:  #f5f3ff;
-$orange:     #D4AF37;
-$orange-lt:  #fdf8e7;
+$orange:     #9A7A16;
+$orange-lt:  #FBF7EB;
 $gray-50:    #f9fafb;
 $gray-100:   #f3f4f6;
 $gray-200:   #e5e7eb;
@@ -37,17 +37,17 @@ $transition: all .2s ease;
 @keyframes slideIn        { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
 
 
-$primary:      #069b8f;
+$primary:      #006F78;
 $primary-lt:   #e6f7f5;
-$primary-dk:   #047a6f;
+$primary-dk:   #00565D;
 $success:      #10b981;
 $success-lt:   #f0fdf4;
 $warning:      #f59e0b;
 $warning-lt:   #fffbeb;
 $danger:       #ef4444;
 $danger-lt:    #fef2f2;
-$indigo:       #4f46e5;
-$indigo-lt:    #eef2ff;
+$indigo:       #006F78;
+$indigo-lt:    #E5F1F2;
 $dark:         #0f172a;
 $gray-50:      #f8fafc;
 $gray-100:     #f1f5f9;

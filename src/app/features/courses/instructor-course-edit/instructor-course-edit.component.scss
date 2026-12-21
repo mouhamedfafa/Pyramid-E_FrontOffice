@@ -19,7 +19,7 @@
 // ── Tokens ────────────────────────────────────────────────────────────────
 $cream:        #F8F5F0;
 $border:       #E4DDD3;
-$amber:        #C4900A;
+$amber:        #9A7A16;
 $amber-lt:     #FDF3DC;
 $green:        #3D7A5F;
 $green-lt:     #EAF5F0;
@@ -310,10 +310,10 @@ textarea.form-control { resize: vertical; }
   &--indigo {
     background: #f0f0ff; border-color: #c7c7f7;
     color: #3730a3;
-    .stat-card__icon { background: #e0e0fc; color: #4338ca; }
+    .stat-card__icon { background: #e0e0fc; color: #00565D; }
   }
   &--teal {
-    background: #f0fdf9; border-color: #a7f3de;
+    background: #E5F1F2; border-color: #a7f3de;
     color: #065f46;
     .stat-card__icon { background: #ccfbef; color: #059669; }
   }

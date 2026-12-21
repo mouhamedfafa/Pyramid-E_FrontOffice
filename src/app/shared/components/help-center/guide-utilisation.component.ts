@@ -77,7 +77,7 @@ import { environment } from '../../../../environments/environment';
     .guide-iframe { width: 100%; min-height: 80vh; border: none; }
     .guide-download { padding: 40px 24px; }
     .guide-download-card { display: flex; align-items: center; gap: 16px; padding: 20px 24px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; }
-    .guide-download-card i { font-size: 36px; color: #6366f1; flex-shrink: 0; }
+    .guide-download-card i { font-size: 36px; color: #006F78; flex-shrink: 0; }
     .guide-download-card h5 { font-size: 14px; font-weight: 600; color: #1a1a2e; margin: 0 0 2px; }
     .guide-download-card p { font-size: 12px; color: #6b7280; margin: 0; }
     .guide-download-card .btn { flex-shrink: 0; margin-left: auto; }

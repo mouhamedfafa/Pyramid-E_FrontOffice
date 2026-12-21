@@ -51,3 +51,11 @@
     }
   }
 }
+
+// Tuile d'icône de la catégorie : vert clair de la charte, la couleur propre à la catégorie en filet à gauche.
+.categorie-icon {
+  background: #E5F1F2;
+  color: #006F78;
+  border-left: 4px solid #80B7BC;
+  i { color: #006F78 !important; }
+}

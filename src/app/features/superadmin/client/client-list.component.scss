@@ -1,4 +1,4 @@
-$primary:   #069b8f;
+$primary:   #006F78;
 $dark:      #0f172a;
 $gray-50:   #f8fafc;
 $gray-100:  #f1f5f9;
@@ -166,7 +166,7 @@ $shadow-sm: 0 1px 3px rgba(0,0,0,.08);
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    background: linear-gradient(135deg, #006F78, #006F78);
     color: #fff;
     display: flex;
     align-items: center;
@@ -175,8 +175,8 @@ $shadow-sm: 0 1px 3px rgba(0,0,0,.08);
     font-weight: 700;
     flex-shrink: 0;
 
-    &[data-type="groupe"]    { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
-    &[data-type="entreprise"]{ background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    &[data-type="groupe"]    { background: linear-gradient(135deg, #8a6d12, #8a6d12); }
+    &[data-type="entreprise"]{ background: linear-gradient(135deg, #2f8a92, #006f78); }
     &[data-type="association"]{ background: linear-gradient(135deg, $primary, darken($primary, 12%)); }
   }
 
@@ -211,8 +211,8 @@ $shadow-sm: 0 1px 3px rgba(0,0,0,.08);
     &[data-status="actif"]   { background: #22c55e; }
     &[data-status="inactif"] { background: $gray-300; }
     &[data-status="suspendu"]{ background: #f59e0b; }
-    &[data-status="renouvele"]{ background: #3b82f6; }
-    &[data-status="en_cours_renouvellement"]{ background: #8b5cf6; }
+    &[data-status="renouvele"]{ background: #2f8a92; }
+    &[data-status="en_cours_renouvellement"]{ background: #8a6d12; }
     &[data-status="litigieux"]{ background: #ef4444; }
   }
 
@@ -283,7 +283,7 @@ $shadow-sm: 0 1px 3px rgba(0,0,0,.08);
     width: 56px;
     height: 56px;
     border-radius: 14px;
-    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    background: linear-gradient(135deg, #006F78, #006F78);
     color: #fff;
     display: flex;
     align-items: center;
@@ -292,8 +292,8 @@ $shadow-sm: 0 1px 3px rgba(0,0,0,.08);
     font-weight: 700;
     flex-shrink: 0;
 
-    &[data-type="groupe"]     { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
-    &[data-type="entreprise"] { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    &[data-type="groupe"]     { background: linear-gradient(135deg, #8a6d12, #8a6d12); }
+    &[data-type="entreprise"] { background: linear-gradient(135deg, #2f8a92, #006f78); }
     &[data-type="association"]{ background: linear-gradient(135deg, $primary, darken($primary, 12%)); }
   }
 
@@ -352,10 +352,10 @@ $shadow-sm: 0 1px 3px rgba(0,0,0,.08);
     flex-shrink: 0;
     i { font-size: 1.2rem; }
 
-    &--purple { background: #ede9fe; color: #6d28d9; }
-    &--blue   { background: #eff6ff; color: #3b82f6; }
+    &--purple { background: #fbf7eb; color: #8a6d12; }
+    &--blue   { background: #eff6ff; color: #2f8a92; }
     &--teal   { background: rgba($primary, .1); color: $primary; }
-    &--orange { background: #fff7ed; color: #f97316; }
+    &--orange { background: #FBF7EB; color: #9A7A16; }
   }
 
   &__body { display: flex; flex-direction: column; }
@@ -479,11 +479,11 @@ $shadow-sm: 0 1px 3px rgba(0,0,0,.08);
   &[data-status="inactif"] { background: #f1f5f9; color: $gray-500; }
   &[data-status="suspendu"]{ background: #fff3cd; color: #92400e; }
   &[data-status="active"]  { background: #dcfce7; color: #166534; }
-  &[data-status="renouvele"]{ background: #dbeafe; color: #1e40af; }
-  &[data-status="en_cours_renouvellement"]{ background: #ede9fe; color: #6b21a8; }
+  &[data-status="renouvele"]{ background: #e5f1f2; color: #006f78; }
+  &[data-status="en_cours_renouvellement"]{ background: #fbf7eb; color: #6b550f; }
   &[data-status="litigieux"]{ background: #fee2e2; color: #991b1b; }
 
-  &--type { background: #ede9fe; color: #5b21b6; text-transform: capitalize; letter-spacing: 0; }
+  &--type { background: #fbf7eb; color: #6b550f; text-transform: capitalize; letter-spacing: 0; }
 }
 
 .cl-meta-chip {

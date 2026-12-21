@@ -1,23 +1,23 @@
 // ══════════════════════════════════════════════════════════════
 // VARIABLES — cohérentes avec le reste du LMS
 // ══════════════════════════════════════════════════════════════
-$primary:     #069b8f;
+$primary:     #006F78;
 $primary-lt:  #e6f7f5;
-$primary-dk:  #047a6f;
+$primary-dk:  #00565D;
 $success:     #16a34a;
 $success-lt:  #dcfce7;
 $warning:     #d97706;
 $warning-lt:  #fef3c7;
 $danger:      #dc2626;
-$info:        #0369a1;
-$blue:        #3b82f6;
-$blue-lt:     #dbeafe;
-$purple:      #7c3aed;
-$purple-lt:   #ede9fe;
-$indigo:      #4f46e5;
-$indigo-lt:   #e0e7ff;
-$orange:      #f59e0b;
-$orange-lt:   #fef3c7;
+$info:        #00565d;
+$blue:        #2f8a92;
+$blue-lt:     #e5f1f2;
+$purple:      #8a6d12;
+$purple-lt:   #fbf7eb;
+$indigo:      #006F78;
+$indigo-lt:   #CCE2E4;
+$orange:      #9A7A16;
+$orange-lt:   #F8EFCF;
 
 $gray-50:     #f9fafb;
 $gray-100:    #f3f4f6;
@@ -33,22 +33,22 @@ $radius-xl:   20px;
 $shadow-sm:   0 1px 3px rgba(0,0,0,.08);
 $shadow-md:   0 4px 16px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.05);
 $shadow-lg:   0 10px 30px rgba(0,0,0,.10), 0 4px 12px rgba(0,0,0,.06);
-$shadow-hover:0 16px 40px rgba(6,155,143,.15), 0 6px 16px rgba(0,0,0,.08);
+$shadow-hover:0 16px 40px rgba(0,111,120,.15), 0 6px 16px rgba(0,0,0,.08);
 $transition:  all .22s ease;
 
 
 
-$primary:      #069b8f;
+$primary:      #006F78;
 $primary-lt:   #e6f7f5;
-$primary-dk:   #047a6f;
+$primary-dk:   #00565D;
 $success:      #10b981;
 $success-lt:   #f0fdf4;
 $warning:      #f59e0b;
 $warning-lt:   #fffbeb;
 $danger:       #ef4444;
 $danger-lt:    #fef2f2;
-$indigo:       #4f46e5;
-$indigo-lt:    #eef2ff;
+$indigo:       #006F78;
+$indigo-lt:    #E5F1F2;
 $dark:         #0f172a;
 $gray-50:      #f8fafc;
 $gray-100:     #f1f5f9;
@@ -826,10 +826,12 @@ $t:            all .2s ease;
     }
 
     &--done {
-      background: $success;
+      background: #E6F4F5;
+      border: 1.5px solid #9DD4D8;
+      color: #006F78;
       box-shadow: 0 2px 8px rgba($success, .25);
       &:hover {
-        background: darken($success, 8%);
+        background: #D5ECEE;
         box-shadow: 0 4px 14px rgba($success, .35);
       }
     }
@@ -1003,20 +1005,22 @@ $t:            all .2s ease;
 
 // Bouton CTA — 3 états
 .catalogue-card__btn {
-  background:   #069b8f !important;
-  box-shadow:   0 2px 8px rgba(6,155,143,.25) !important;
+  background:   #006F78 !important;
+  box-shadow:   0 2px 8px rgba(0,111,120,.25) !important;
 
   &:hover {
-    background: #047a6f !important;
-    box-shadow: 0 4px 14px rgba(6,155,143,.35) !important;
+    background: #00565D !important;
+    box-shadow: 0 4px 14px rgba(0,111,120,.35) !important;
     transform:  translateY(-1px);
   }
 
   &--done {
-    background: #16a34a !important;
+    background: #E6F4F5 !important;
+    border: 1.5px solid #9DD4D8;
+    color: #006F78;
     box-shadow: 0 2px 8px rgba(22,163,74,.25) !important;
     &:hover {
-      background: #15803d !important;
+      background: #D5ECEE !important;
       box-shadow: 0 4px 14px rgba(22,163,74,.35) !important;
     }
   }

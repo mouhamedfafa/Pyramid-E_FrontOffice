@@ -1,10 +1,9 @@
-<div class="sb-shell">
+<div class="sb-shell" [ngClass]="'theme-' + sidebarTheme">
 
   <!-- ── LOGO ── -->
   <div class="sb-logo">
-    <div class="sb-logo-mark">L</div>
     <div>
-      <div class="sb-logo-text">PYRAMIDE LMS</div>
+      <img class="sb-logo-img" src="assets/img/marque/pyramide-logo-blanc.svg" alt="Pyramide LMS">
       <div class="sb-logo-sub">Superadmin</div>
     </div>
   </div>
@@ -205,6 +204,24 @@
        [class.active]="last==='superadmin-settings' || last==='superadmin-change-password'">
       <i class="isax isax-setting-2"></i> Paramètres
     </a> -->
+    <!-- Choix du thème du menu (les dashboards KPI de l'espace suivent le même thème) -->
+    <div class="sb-theme">
+      <div class="sb-theme-label">THÈME</div>
+      <div class="sb-theme-options">
+        <button type="button" class="sb-theme-dot sb-theme-dot--nuit"
+                [class.active]="sidebarTheme === 'nuit'"
+                (click)="setTheme('nuit')" aria-label="Thème Pyramide nuit (couleurs des dashboards)" title="Pyramide nuit (couleurs des dashboards)"></button>
+        <button type="button" class="sb-theme-dot sb-theme-dot--pyramide"
+                [class.active]="sidebarTheme === 'pyramide'"
+                (click)="setTheme('pyramide')" aria-label="Thème Pyramide" title="Pyramide"></button>
+        <button type="button" class="sb-theme-dot sb-theme-dot--ardoise"
+                [class.active]="sidebarTheme === 'ardoise'"
+                (click)="setTheme('ardoise')" aria-label="Thème Ardoise" title="Ardoise"></button>
+        <button type="button" class="sb-theme-dot sb-theme-dot--prune"
+                [class.active]="sidebarTheme === 'prune'"
+                (click)="setTheme('prune')" aria-label="Thème Prune" title="Prune"></button>
+      </div>
+    </div>
     <div class="sb-bottom-item logout" (click)="logout()">
       <i class="isax isax-logout"></i> Déconnexion
     </div>

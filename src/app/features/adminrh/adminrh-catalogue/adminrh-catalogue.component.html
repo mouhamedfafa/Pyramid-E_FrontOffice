@@ -270,8 +270,8 @@
 
           <!-- Aperçu -->
           <div class="cat-preview" *ngIf="catalogueForm.get('icone')?.value">
-            <div class="cat-icon" [style.background]="(catalogueForm.get('couleur')?.value || '#3B82F6') + '22'"
-                 [style.color]="catalogueForm.get('couleur')?.value || '#3B82F6'" style="width:44px;height:44px;font-size:20px;">
+            <div class="cat-icon" [style.background]="(catalogueForm.get('couleur')?.value || '#2F8A92') + '22'"
+                 [style.color]="catalogueForm.get('couleur')?.value || '#2F8A92'" style="width:44px;height:44px;font-size:20px;">
               <i [class]="getIconClass(catalogueForm.get('icone')?.value)"></i>
             </div>
             <div>
@@ -322,7 +322,7 @@
           <!-- ── Formations sélectionnées (chips) ── -->
           <div class="cw-pool-label">
             Formations sélectionnées
-            <span *ngIf="selectedFormationsInPool.length > 0" style="color:#185fa5;font-weight:500;margin-left:4px;">({{ selectedFormationsInPool.length }})</span>
+            <span *ngIf="selectedFormationsInPool.length > 0" style="color:#006F78;font-weight:500;margin-left:4px;">({{ selectedFormationsInPool.length }})</span>
           </div>
           <div class="cw-pool-chips" *ngIf="selectedFormationsInPool.length > 0">
             <span class="cw-pool-chip" *ngFor="let f of selectedFormationsInPool">
@@ -371,7 +371,7 @@
 
           <!-- Info catalogue -->
           <div class="wz-info-banner" style="background:#e1f5ee;border-color:#79c9ab;color:#085041;" *ngIf="selectedCatalogue">
-            <i class="isax isax-info-circle" style="color:#0f6e56;"></i>
+            <i class="isax isax-info-circle" style="color:#00565D;"></i>
             <div>
               <strong>{{ selectedCatalogue.titre }}</strong> —
               {{ selectedCatalogue.formations.length }} formations · {{ selectedCatalogue.duree_totale }}h · {{ getTypeLabel(selectedCatalogue.type) }}
@@ -629,7 +629,7 @@
   <div class="modal-dialog" style="max-width:420px;">
     <div class="cw-modal modal-content">
       <div class="cw-head">
-        <div class="cw-head__icon" style="background:#FAEEDA;color:#BA7517;"><i class="isax isax-archive"></i></div>
+        <div class="cw-head__icon" style="background:#FAEEDA;color:#9A7A16;"><i class="isax isax-archive"></i></div>
         <div class="cw-head__text">
           <div class="cw-head__title">Archiver le catalogue</div>
           <div class="cw-head__sub" *ngIf="selectedCatalogue">{{ selectedCatalogue.titre }}</div>

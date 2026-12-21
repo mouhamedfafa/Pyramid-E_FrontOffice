@@ -224,7 +224,7 @@ export class InstructorDashboardComponent implements OnInit {
       xaxis: { categories: items.map(f => this.shortTitle(f.titre)), max: 100,
                labels: { style: { fontSize: '11px', colors: '#64748B' } } },
       yaxis: { labels: { style: { fontSize: '11px', colors: '#64748B' } } },
-      colors: ['#185FA5'],
+      colors: ['#006F78'],
       grid:   { borderColor: '#E2E8F0', strokeDashArray: 4 },
       tooltip: { y: { formatter: (v: number) => `${v}%` } },
     };
@@ -238,7 +238,7 @@ export class InstructorDashboardComponent implements OnInit {
       series: [reussite, abandon],
       chart:  { type: 'donut', height: 220 },
       labels: ['Réussite', 'Abandon'],
-      colors: ['#185FA5', '#E24B4A'],
+      colors: ['#006F78', '#E24B4A'],
       legend: { position: 'bottom', fontSize: '12px' },
       dataLabels: { enabled: true, formatter: (v: number) => `${Math.round(v)}%` },
       plotOptions: { pie: { donut: { size: '60%' } } },
@@ -255,7 +255,7 @@ export class InstructorDashboardComponent implements OnInit {
       plotOptions: { bar: { borderRadius: 4, columnWidth: '55%' } },
       dataLabels: { enabled: false },
       xaxis: { categories: data.map(m => m.mois) },
-      colors: ['#185FA5'],
+      colors: ['#006F78'],
       grid:   { borderColor: '#E2E8F0' },
       tooltip: { theme: 'light' },
     };

@@ -1,18 +1,47 @@
 .footer-pyramide {
   background-color: #006F78;
-  padding: 80px 0 0;
+  padding: 0;
+  scroll-margin-top: 70px;
 
-  .footer-content {
-    max-width: 450px;
-    margin: 0 auto;
-    padding-bottom: 60px;
+  // Colonnes de la maquette « Site web » : présentation, Produit, Entreprise, Support
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding: 64px 0 48px;
+
+    @media (max-width: 991px) { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 575px) { grid-template-columns: 1fr; }
+  }
+
+  .footer-about { max-width: 380px; }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    a {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      &:hover { color: #fff; }
+    }
+  }
+
+  .footer-col-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #E9CB66;
+    margin: 0 0 6px;
   }
 
   .footer-logo {
-    width: 190px;
     height: 40px;
-    object-fit: cover;
-    object-position: center;
+    width: auto;
     margin-bottom: 20px;
   }
 

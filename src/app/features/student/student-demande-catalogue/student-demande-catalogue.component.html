@@ -435,7 +435,7 @@
           <div class="row g-2 mt-3">
             <div class="col-md-6" *ngIf="demandeSelectionnee.catalogue?.nombre_formations != null">
               <div class="lms-info-item">
-                <i class="isax isax-book" style="color:#069b8f"></i>
+                <i class="isax isax-book" style="color:#006F78"></i>
                 <div>
                   <small>Formations incluses</small>
                   <strong>{{ demandeSelectionnee.catalogue.nombre_formations }} formation(s)</strong>
@@ -445,7 +445,7 @@
 
             <div class="col-md-6" *ngIf="demandeSelectionnee.catalogue?.type_display">
               <div class="lms-info-item">
-                <i class="isax isax-tag" style="color:#069b8f"></i>
+                <i class="isax isax-tag" style="color:#006F78"></i>
                 <div>
                   <small>Type de catalogue</small>
                   <strong>{{ demandeSelectionnee.catalogue.type_display }}</strong>
@@ -455,7 +455,7 @@
 
             <div class="col-md-6" *ngIf="demandeSelectionnee.catalogue?.date_debut">
               <div class="lms-info-item">
-                <i class="isax isax-calendar-2" style="color:#069b8f"></i>
+                <i class="isax isax-calendar-2" style="color:#006F78"></i>
                 <div>
                   <small>Début prévu</small>
                   <strong>{{ demandeSelectionnee.catalogue.date_debut | date:'dd/MM/yyyy' }}</strong>
@@ -465,7 +465,7 @@
 
             <div class="col-md-6" *ngIf="demandeSelectionnee.catalogue?.date_fin">
               <div class="lms-info-item">
-                <i class="isax isax-calendar-tick" style="color:#069b8f"></i>
+                <i class="isax isax-calendar-tick" style="color:#006F78"></i>
                 <div>
                   <small>Fin prévue</small>
                   <strong>{{ demandeSelectionnee.catalogue.date_fin | date:'dd/MM/yyyy' }}</strong>
@@ -736,7 +736,7 @@
                 <img *ngIf="c.image_couverture" [src]="c.image_couverture"
                      class="lms-list-item__img" alt="">
                 <i *ngIf="!c.image_couverture" class="isax isax-book-saved"
-                   [style.color]="c.couleur || '#069b8f'"></i>
+                   [style.color]="c.couleur || '#006F78'"></i>
               </div>
               <div class="lms-list-item__body">
                 <div class="lms-list-item__title">{{ c.titre }}</div>
@@ -773,7 +773,7 @@
           <!-- Récap catalogue sélectionné -->
           <div class="lms-selected-recap mb-4">
             <div class="lms-selected-recap__icon"
-                 [style.background-color]="selectedCatalogue.couleur || '#069b8f'">
+                 [style.background-color]="selectedCatalogue.couleur || '#006F78'">
               <img *ngIf="selectedCatalogue.image_couverture"
                    [src]="selectedCatalogue.image_couverture"
                    class="lms-selected-recap__img" alt="">

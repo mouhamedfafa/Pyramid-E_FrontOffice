@@ -1,21 +1,21 @@
 // ═══════════════════════════════════════════════════════════════
 // SESSIONS ACCEPTÉES — Variables & Base
 // ═══════════════════════════════════════════════════════════════
-$primary:    #069b8f;
+$primary:    #006F78;
 $primary-lt: #e6f7f5;
-$primary-dk: #047a6f;
+$primary-dk: #00565D;
 $success:    #16a34a;
 $success-lt: #dcfce7;
 $warning:    #d97706;
 $danger:     #dc2626;
-$info:       #0369a1;
-$info-lt:    #dbeafe;
-$purple:     #7c3aed;
-$purple-lt:  #ede9fe;
-$indigo:     #4f46e5;
-$indigo-lt:  #e0e7ff;
-$orange:     #f59e0b;
-$orange-lt:  #fef3c7;
+$info:       #00565d;
+$info-lt:    #e5f1f2;
+$purple:     #8a6d12;
+$purple-lt:  #fbf7eb;
+$indigo:     #006F78;
+$indigo-lt:  #CCE2E4;
+$orange:     #9A7A16;
+$orange-lt:  #F8EFCF;
 $teal:       #0d9488;
 $gray-50:    #f9fafb;
 $gray-100:   #f3f4f6;
@@ -33,17 +33,17 @@ $shadow-sm:  0 1px 3px rgba(0,0,0,.08);
 $transition: all .2s ease;
 
 
-$primary:      #069b8f;
+$primary:      #006F78;
 $primary-lt:   #e6f7f5;
-$primary-dk:   #047a6f;
+$primary-dk:   #00565D;
 $success:      #10b981;
 $success-lt:   #f0fdf4;
 $warning:      #f59e0b;
 $warning-lt:   #fffbeb;
 $danger:       #ef4444;
 $danger-lt:    #fef2f2;
-$indigo:       #4f46e5;
-$indigo-lt:    #eef2ff;
+$indigo:       #006F78;
+$indigo-lt:    #E5F1F2;
 $dark:         #0f172a;
 $gray-50:      #f8fafc;
 $gray-100:     #f1f5f9;
@@ -318,7 +318,7 @@ $t:            all .2s ease;
   // ── Bannière ────────────────────────────────────────────────
   &__banner {
     position: relative; height: 160px; overflow: hidden;
-    background: linear-gradient(135deg, #069b8f 0%, #0ab09f 60%, #04c4b0 100%);
+    background: linear-gradient(135deg, #006F78 0%, #0ab09f 60%, #04c4b0 100%);
 
     &-bg {
       position: absolute; inset: 0;
@@ -436,7 +436,7 @@ $t:            all .2s ease;
     font-size: .85rem; font-weight: 600; transition: $transition;
     background: $primary; color: $white;
 
-    &--done   { background: $success; }
+    &--done   { background: #E6F4F5; border: 1.5px solid #9DD4D8; color: #006F78; }
     &--avenir { background: $info; }
 
     &:hover { opacity: .9; transform: translateX(2px); }

@@ -5,6 +5,7 @@ import { CertificatService, Certificat, CertConfig, DEFAULT_CERT_CONFIG } from '
 import { FormationsService } from '../../../shared/service/Formationsss/formations.service';
 import { AuthService } from '../../../shared/service/authentification/auth.service';
 import { catchError, of } from 'rxjs';
+import { CertificatApercuComponent } from '../../../shared/components/certificat-apercu/certificat-apercu.component';
 
 declare var bootstrap: any;
 
@@ -13,7 +14,7 @@ declare var bootstrap: any;
   selector: 'app-student-certificate',
   templateUrl: './student-certificate.component.html',
   styleUrl: './student-certificate.component.scss',
-  imports: [CommonModule, FormsModule]
+  imports: [CertificatApercuComponent, CommonModule, FormsModule]
 })
 export class StudentCertificateComponent implements OnInit {
 
@@ -233,7 +234,7 @@ export class StudentCertificateComponent implements OnInit {
   }
 
   accentColors = [
-    '#1D9E75', '#534AB7', '#185FA5', '#EF9F27', '#C0392B', '#2980B9'
+    '#1D9E75', '#006F78', '#006F78', '#EF9F27', '#C0392B', '#006F78'
   ];
 
   getAccentColor(cert: Certificat): string {
@@ -243,9 +244,9 @@ export class StudentCertificateComponent implements OnInit {
   }
 
   iconBgMap = [
-    { bg: '#E1F5EE', color: '#0F6E56', icon: 'isax-shield-tick' },
-    { bg: '#EEEDFE', color: '#534AB7', icon: 'isax-award' },
-    { bg: '#E6F1FB', color: '#185FA5', icon: 'isax-people' },
+    { bg: '#E1F5EE', color: '#00565D', icon: 'isax-shield-tick' },
+    { bg: '#EEF6F6', color: '#006F78', icon: 'isax-award' },
+    { bg: '#E5F1F2', color: '#006F78', icon: 'isax-people' },
     { bg: '#FAEEDA', color: '#854F0B', icon: 'isax-chart' },
     { bg: '#FCEBEB', color: '#A32D2D', icon: 'isax-medal' },
     { bg: '#EAF3DE', color: '#3B6D11', icon: 'isax-tick-circle' },

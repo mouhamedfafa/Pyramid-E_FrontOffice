@@ -8,7 +8,7 @@ $main-green-hover: #a3d9a5;
 // ═══════════════════════════════════════════════════════════════════════════════
 
 .sa-header {
-  background: #0f1b35;
+  background: #063B41;
   border-radius: 14px;
   padding: 18px 24px 16px;
   margin-bottom: 24px;
@@ -44,8 +44,8 @@ $main-green-hover: #a3d9a5;
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: #534AB7;
-  color: #CECBF6;
+  background: #D4AF37;
+  color: #0E2A2E;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -183,7 +183,7 @@ $main-green-hover: #a3d9a5;
   }
   &.sa-alert-info {
     background: rgba(59,130,246,.15);
-    color: #93c5fd;
+    color: #cce2e4;
   }
 }
 

@@ -294,8 +294,8 @@ $danger:     #DC3545;
   text-transform:uppercase; letter-spacing:.04em; margin-top:6px;
   i { font-size:12px; }
   &--chaud   { background:#FEF3C7; color:#D97706; }
-  &--froid   { background:#EFF6FF; color:#1D6EBF; }
-  &--enquete { background:#F5F3FF; color:#7C3AED; }
+  &--froid   { background:#EFF6FF; color:#006F78; }
+  &--enquete { background:#F5F3FF; color:#8A6D12; }
 }
 
 // ── Section header ────────────────────────────────────────────────────────────
@@ -336,8 +336,8 @@ $danger:     #DC3545;
   font-size:10px; font-weight:500; padding:2px 8px; border-radius:20px;
   background:#F8F9FA; color:$muted;
   &--warn     { background:#FFF9EC; color:#D97706; }
-  &--info     { background:#EFF6FF; color:#1D6EBF; }
-  &--enquete  { background:#F5F3FF; color:#7C3AED; }
+  &--info     { background:#EFF6FF; color:#006F78; }
+  &--enquete  { background:#F5F3FF; color:#8A6D12; }
   &--entreprise {
     background:#F0FDF4; color:#166534;
     display:inline-flex; align-items:center; gap:3px;
@@ -383,7 +383,7 @@ $danger:     #DC3545;
   &:hover { border-color:#059669; color:#059669; background:#ECFDF5; }
 }
 .ip-action-btn--results {
-  &:hover { border-color:#7C3AED; color:#7C3AED; background:#F5F3FF; }
+  &:hover { border-color:#8A6D12; color:#8A6D12; background:#F5F3FF; }
 }
 
 // ── Alertes inline ────────────────────────────────────────────────────────────
@@ -394,7 +394,7 @@ $danger:     #DC3545;
   &--success { background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; }
   &--danger  { background:#FFF5F5; border:1px solid #FCA5A5; color:#991B1B; }
   &--warn    { background:#FFF9EC; border:1px solid #FCD34D; color:#92400E; }
-  &--info    { background:#EFF6FF; border:1px solid #BFDBFE; color:#1E40AF; }
+  &--info    { background:#EFF6FF; border:1px solid #CCE2E4; color:#006F78; }
 }
 
 // ── Envoyer info ──────────────────────────────────────────────────────────────

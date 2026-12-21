@@ -1,5 +1,5 @@
 // ── TOKENS ──────────────────────────────────────────────────────────────────
-$primary:    #534AB7;
+$primary:    #006F78;
 $radius:     10px;
 $border:     #E9ECEF;
 $text-muted: #6C757D;
@@ -21,7 +21,7 @@ $text-muted: #6C757D;
 
 .ip-count {
   display: inline-flex; align-items: center; justify-content: center;
-  background: #EEF2FF; color: $primary;
+  background: #E5F1F2; color: $primary;
   font-size: 12px; font-weight: 500;
   padding: 1px 8px; border-radius: 20px; margin-left: 6px;
 }
@@ -37,7 +37,7 @@ $text-muted: #6C757D;
 
   &--outline {
     background: #fff; color: $primary; border: 1px solid $primary;
-    &:hover { background: #EEF2FF; }
+    &:hover { background: #E5F1F2; }
   }
 }
 
@@ -92,7 +92,7 @@ $text-muted: #6C757D;
 
 .ip-session-icon {
   width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
-  background: #EEF2FF; color: $primary;
+  background: #E5F1F2; color: $primary;
   display: flex; align-items: center; justify-content: center;
   font-size: 16px;
 }
@@ -114,7 +114,7 @@ $text-muted: #6C757D;
   display: inline-block; padding: 3px 8px; border-radius: 6px;
   font-size: 11px; font-weight: 500;
 
-  &.ip-type-presentiel  { background: #EFF6FF; color: #2563EB; }
+  &.ip-type-presentiel  { background: #EFF6FF; color: #006F78; }
   &.ip-type-distanciel  { background: #FFFBEB; color: #D97706; }
   &.ip-type-hybride     { background: #F0FDF4; color: #16A34A; }
 }
@@ -124,7 +124,7 @@ $text-muted: #6C757D;
   display: inline-block; padding: 3px 8px; border-radius: 6px;
   font-size: 11px; font-weight: 500;
 
-  &.ip-statut-planifiee { background: #EFF6FF; color: #2563EB; }
+  &.ip-statut-planifiee { background: #EFF6FF; color: #006F78; }
   &.ip-statut-en_cours  { background: #ECFDF5; color: #059669; }
   &.ip-statut-terminee  { background: #F8F9FA; color: #6C757D; }
   &.ip-statut-annulee   { background: #FFF5F5; color: #DC3545; }
@@ -151,7 +151,7 @@ $text-muted: #6C757D;
   background: #fff; color: $text-muted; cursor: pointer;
   font-size: 14px; transition: all .12s;
 
-  &:hover { border-color: $primary; color: $primary; background: #EEF2FF; }
+  &:hover { border-color: $primary; color: $primary; background: #E5F1F2; }
 }
 
 // ── EMPTY ROW ─────────────────────────────────────────────────────────────────
@@ -178,7 +178,7 @@ $text-muted: #6C757D;
   background: #fff; color: $text-muted; cursor: pointer;
   font-size: 12px; transition: all .12s; padding: 0 8px;
 
-  &:hover:not(:disabled) { border-color: $primary; color: $primary; background: #EEF2FF; }
+  &:hover:not(:disabled) { border-color: $primary; color: $primary; background: #E5F1F2; }
   &.active { background: $primary; border-color: $primary; color: #fff; }
   &:disabled { opacity: .4; cursor: not-allowed; }
 }
@@ -197,7 +197,7 @@ $text-muted: #6C757D;
 .ip-zoom-na   { color: #9ca3af; font-size: 12px; }
 
 .ip-zoom-spin {
-  color: #534AB7; font-size: 13px;
+  color: #006F78; font-size: 13px;
   i { display: inline-block; animation: spin .8s linear infinite; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -205,16 +205,16 @@ $text-muted: #6C757D;
 .ip-zoom-create {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 4px 10px; font-size: 11px; font-weight: 500;
-  color: #534AB7; background: #EEF2FF; border: 1px solid #c7d2fe;
+  color: #006F78; background: #E5F1F2; border: 1px solid #B3D4D7;
   border-radius: 20px; cursor: pointer; transition: background .15s;
-  &:hover { background: #e0e7ff; }
+  &:hover { background: #CCE2E4; }
   i { font-size: 13px; }
 }
 
 .ip-zoom-badge {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 500;
-  background: #f0f4ff; color: #534AB7; border: 1px solid #c7d2fe;
+  background: #EEF6F6; color: #006F78; border: 1px solid #B3D4D7;
   i { font-size: 12px; }
   &--live {
     background: #ecfdf5; color: #059669; border-color: #6ee7b7;
@@ -231,8 +231,8 @@ $text-muted: #6C757D;
   font-size: 11px; font-weight: 500; cursor: pointer; transition: opacity .15s;
   i { font-size: 13px; }
 
-  &--start { background: #EEF2FF; color: #534AB7; border-color: #c7d2fe; }
-  &--start.ip-zoom-btn--live { background: #534AB7; color: #fff; border-color: #534AB7; }
+  &--start { background: #E5F1F2; color: #006F78; border-color: #B3D4D7; }
+  &--start.ip-zoom-btn--live { background: #006F78; color: #fff; border-color: #006F78; }
   &--del   { background: #FEF2F2; color: #DC2626; border-color: #fecaca; padding: 4px 6px; }
   &:hover:not(:disabled) { opacity: .8; }
   &:disabled { opacity: .4; cursor: not-allowed; }
@@ -243,7 +243,7 @@ $text-muted: #6C757D;
   display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 4px 0;
   .label { color: #6c757d; min-width: 120px; }
 }
-.ip-zoom-link { color: #534AB7; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.ip-zoom-link { color: #006F78; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 
 .ip-zoom-badge--done {
   background: #F3F4F6; color: #9CA3AF; border-color: #E5E7EB;
@@ -268,7 +268,7 @@ $text-muted: #6C757D;
   align-items: center;
   gap: 14px;
   padding: 20px 24px;
-  background: linear-gradient(135deg, #BA7517 0%, #D4941E 60%, #E8B84B 100%);
+  background: linear-gradient(135deg, #00565D 0%, #006F78 70%, #2F8A92 100%);
   color: #fff;
   flex-shrink: 0;
 
@@ -367,10 +367,10 @@ $text-muted: #6C757D;
   &__val   { font-size: 13px; font-weight: 500; color: #1A1A2E; }
 }
 
-.sd-ic--blue   { background: #EFF6FF; color: #2563EB; }
-.sd-ic--purple { background: #F5F3FF; color: #7C3AED; }
+.sd-ic--blue   { background: #EFF6FF; color: #006F78; }
+.sd-ic--purple { background: #F5F3FF; color: #8A6D12; }
 .sd-ic--teal   { background: #F0FDFA; color: #0D9488; }
-.sd-ic--orange { background: #FFF7ED; color: #EA580C; }
+.sd-ic--orange { background: #FBF7EB; color: #9A7A16; }
 
 // Progress bar
 .sd-pbar-wrap {
@@ -380,7 +380,7 @@ $text-muted: #6C757D;
   flex: 1; height: 6px; background: #E9ECEF; border-radius: 10px; overflow: hidden;
 }
 .sd-pbar__fill {
-  height: 100%; background: #BA7517; border-radius: 10px;
+  height: 100%; background: #9A7A16; border-radius: 10px;
   transition: width .3s;
 }
 .sd-pbar__label { font-size: 12px; color: #6B7280; white-space: nowrap; }
@@ -399,8 +399,8 @@ $text-muted: #6C757D;
 .sd-tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
 .sd-tag {
   display: inline-flex; align-items: center;
-  background: #EFF6FF; color: #1D4ED8;
-  border: 1px solid #BFDBFE;
+  background: #EFF6FF; color: #006F78;
+  border: 1px solid #CCE2E4;
   font-size: 11px; font-weight: 500;
   padding: 3px 10px; border-radius: 20px;
 }

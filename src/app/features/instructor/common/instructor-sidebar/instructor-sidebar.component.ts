@@ -44,7 +44,7 @@ export class InstructorSidebarComponent implements OnInit, OnDestroy {
   sondagesRecusCount   = 0;
   progressBars: ProgressBar[] = [];
 
-  sidebarTheme: InstructorTheme = 'caramel';
+  sidebarTheme: InstructorTheme = 'nuit';
 
   openGroups: Record<string, boolean> = {
     formations: true,

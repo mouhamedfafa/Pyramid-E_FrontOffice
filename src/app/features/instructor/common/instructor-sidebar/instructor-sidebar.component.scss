@@ -1,6 +1,9 @@
 // ── TOKENS ──────────────────────────────────────────────────────────────────
 $radius:   8px;
 
+// Logo de la marque (version blanche), avec sa zone de respiration (charte) avant le badge de l'espace
+.sb-logo-img { display: block; height: 26px; width: auto; max-width: 150px; margin-bottom: 10px; }
+
 :host { display: block; padding: 0 !important; }
 
 // ── Theme definitions via CSS custom properties ──────────
@@ -20,6 +23,42 @@ $radius:   8px;
   --sb-badge-bg:     rgba(193,123,58,.3);
   --sb-badge-text:   rgba(255,220,160,.95);
   --sb-logo-shadow:  rgba(193,123,58,.4);
+
+  // Pyramide nuit (par défaut) : couleurs des dashboards KPI, vert nuit #063B41 et or #D4AF37
+  &.theme-nuit {
+    --sb-bg:           #063B41;
+    --sb-active:       #0B5B63;
+    --sb-active-bg:    rgba(212,175,55,.2);
+    --sb-border:       rgba(255,255,255,.1);
+    --sb-text:         rgba(255,255,255,.78);
+    --sb-text-hi:      #fff;
+    --sb-text-dim:     rgba(255,255,255,.55);
+    --sb-stat-val:     #F2DC8C;
+    --sb-progress:     #D4AF37;
+    --sb-period:       #E9CB66;
+    --sb-sub-active:   #E9CB66;
+    --sb-badge-bg:     rgba(212,175,55,.3);
+    --sb-badge-text:   #FFF1C2;
+    --sb-logo-shadow:  rgba(0,0,0,.2);
+  }
+
+  // Pyramide : charte graphique, vert #006F78 et or #D4AF37
+  &.theme-pyramide {
+    --sb-bg:           #006F78;
+    --sb-active:       #00565D;
+    --sb-active-bg:    rgba(212,175,55,.2);
+    --sb-border:       rgba(255,255,255,.14);
+    --sb-text:         rgba(255,255,255,.82);
+    --sb-text-hi:      #fff;
+    --sb-text-dim:     rgba(255,255,255,.6);
+    --sb-stat-val:     #F2DC8C;
+    --sb-progress:     #D4AF37;
+    --sb-period:       #E9CB66;
+    --sb-sub-active:   #E9CB66;
+    --sb-badge-bg:     rgba(212,175,55,.3);
+    --sb-badge-text:   #FFF1C2;
+    --sb-logo-shadow:  rgba(0,0,0,.18);
+  }
 
   &.theme-ember {
     --sb-bg:           #7C2D12;
@@ -271,6 +310,8 @@ $radius:   8px;
     &:hover { transform: scale(1.15); }
     &.active { border-color: #fff; transform: scale(1.15); }
 
+    &--nuit { background: linear-gradient(135deg, #063B41 0 55%, #D4AF37 55% 100%); }
+    &--pyramide { background: linear-gradient(135deg, #006F78 0 55%, #D4AF37 55% 100%); }
     &--caramel { background: #3D2B1F; }
     &--ember   { background: #7C2D12; }
     &--slate   { background: #1e293b; }
@@ -351,3 +392,21 @@ $radius:   8px;
   0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,.5); }
   50%       { box-shadow: 0 0 0 4px rgba(220,38,38,0); }
 }
+
+// ── Thème Pyramide (charte graphique) ────────────────
+// Sur le fond vert : liens de changement d'espace en blanc avec filet et icône or, déconnexion en rose clair.
+.sb-shell.theme-pyramide, .sb-shell.theme-nuit {
+  .sb-learner-switch, .sb-trainer-switch, .sb-manager-switch, .sb-rh-return {
+    color: rgba(255,255,255,.9) !important;
+    border-color: rgba(212,175,55,.45) !important;
+    i { color: #E9CB66 !important; }
+    &:hover { background: rgba(212,175,55,.16) !important; color: #fff !important; border-color: rgba(212,175,55,.7) !important; }
+  }
+  .logout {
+    color: #FFD2D2;
+    &:hover { background: rgba(220,38,38,.22); color: #fff; }
+  }
+}
+
+// Thème Pyramide nuit : même dégradé que les dashboards KPI
+.sb-shell.theme-nuit { background: linear-gradient(180deg, #0A4D55 0%, #063B41 38%, #042A2F 100%); background-color: #063B41; }

@@ -1,6 +1,6 @@
 // ── TOKENS ────────────────────────────────────────────────────────────────────
 $primary:   #534AB7;
-$primary-lt:#EEF2FF;
+$primary-lt:#E5F1F2;
 $border:    #E9ECEF;
 $radius:    8px;
 $text:      #1A1A2E;
@@ -121,7 +121,7 @@ $muted:     #6C757D;
 
 .icd-sec-badge {
   font-size: 10px; padding: 1px 6px; border-radius: 20px; flex-shrink: 0;
-  &.badge-vid  { background: #E6F1FB; color: #0C447C; }
+  &.badge-vid  { background: #E5F1F2; color: #00565D; }
   &.badge-doc  { background: #E1F5EE; color: #085041; }
   &.badge-quiz { background: #EEEDFE; color: #3C3489; }
 }
@@ -364,7 +364,7 @@ $muted:     #6C757D;
 .icd-qa-bar  { width: 80px; height: 6px; background: #F0F0F0; border-radius: 4px; overflow: hidden; flex-shrink: 0; }
 .icd-qa-fill { height: 100%; border-radius: 4px; }
 .fill-g { background: #639922; }
-.fill-a { background: #BA7517; }
+.fill-a { background: #9A7A16; }
 .fill-r { background: #E24B4A; }
 .icd-qa-pct { font-size: 12px; font-weight: 500; width: 36px; text-align: right; flex-shrink: 0;
   &.pct-g { color: #3B6D11; }
@@ -434,7 +434,7 @@ $muted:     #6C757D;
   margin-bottom: 10px;
   i { font-size: 13px; }
 
-  &.badge-vid { background: #E6F1FB; color: #0C447C; }
+  &.badge-vid { background: #E5F1F2; color: #00565D; }
   &.badge-doc { background: #E1F5EE; color: #085041; }
   &.badge-res { background: #FFF3E0; color: #7C4600; }
 

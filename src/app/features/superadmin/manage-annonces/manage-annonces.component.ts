@@ -69,14 +69,14 @@ interface Annonce {
     .manage-ann { background: #fff; border-radius: 12px; border: 1px solid #e5e7eb; }
     .ma-header { padding: 20px 24px; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; justify-content: space-between; }
     .ma-header h4 { font-size: 16px; font-weight: 700; color: #1a1a2e; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
-    .ma-header h4 i { font-size: 18px; color: #6366f1; }
+    .ma-header h4 i { font-size: 18px; color: #006F78; }
     .ma-sub { font-size: 13px; color: #6b7280; margin: 0; }
     .ma-body { padding: 16px 24px; }
     .ma-item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
     .ma-row { display: flex; align-items: flex-start; justify-content: space-between; }
     .ma-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
     .ma-badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 12px; text-transform: uppercase; }
-    .ma-badge--update { background: #dbeafe; color: #1d4ed8; }
+    .ma-badge--update { background: #e5f1f2; color: #006f78; }
     .ma-badge--feature { background: #f0fdf4; color: #16a34a; }
     .ma-badge--info { background: #fef3c7; color: #92400e; }
     .ma-badge--maintenance { background: #fee2e2; color: #dc2626; }
@@ -87,7 +87,7 @@ interface Annonce {
     .ma-actions .btn { padding: 4px 8px; font-size: 14px; }
     .ma-form { display: flex; flex-direction: column; gap: 8px; }
     .ma-input { width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; outline: none; }
-    .ma-input:focus { border-color: #6366f1; }
+    .ma-input:focus { border-color: #006F78; }
     .ma-textarea { resize: vertical; }
     .ma-form-actions { display: flex; gap: 8px; }
     .ma-form-actions .btn { font-size: 12px; }

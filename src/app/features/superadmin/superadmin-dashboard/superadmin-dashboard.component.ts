@@ -120,7 +120,7 @@ export class SuperAdminDashboardComponent implements OnInit, OnDestroy {
   }> = [];
 
   rhChartLegend = [
-    { name: 'Formations',   color: '#1D9CFD' },
+    { name: 'Formations',   color: '#2F8A92' },
     { name: 'Utilisateurs', color: '#00BFA5' },
     { name: 'Formateurs',   color: '#FFB64D' },
     { name: 'Sessions',     color: '#E91E63' }
@@ -142,7 +142,7 @@ export class SuperAdminDashboardComponent implements OnInit, OnDestroy {
       type: 'gradient',
       gradient: { shade: 'light', type: 'vertical', shadeIntensity: 0.1, opacityFrom: 0.45, opacityTo: 0.05, stops: [20, 100, 100, 100] }
     },
-    colors: ['#1D9CFD', '#00BFA5', '#FFB64D', '#E91E63'],
+    colors: ['#2F8A92', '#00BFA5', '#FFB64D', '#E91E63'],
     grid: {
       borderColor: '#f1f1f1', strokeDashArray: 3,
       row: { colors: ['transparent', 'transparent'], opacity: 0.5 },
@@ -259,7 +259,7 @@ Statisticschart: any = {
       stops: [20, 100, 100, 100]
     }
   },
-  colors: ['#C8B8A0', '#A8D5BA', '#F7D9C4', '#B4C7E7'], // Couleurs soft et elegantes
+  colors: ['#C8B8A0', '#A8D5BA', '#F7D9C4', '#CCE2E4'], // Couleurs soft et elegantes
   grid: {
     borderColor: '#f1f1f1',
     strokeDashArray: 3,
@@ -302,7 +302,7 @@ Statisticschart: any = {
     dataLabels: { enabled: false },
     xaxis: { categories: [], labels: { style: { fontSize: '11px' } } },
     yaxis: { labels: { style: { fontSize: '11px' } } },
-    colors: ['#1D9CFD'],
+    colors: ['#2F8A92'],
     grid: { borderColor: '#f1f1f1' },
     tooltip: { theme: 'light' },
   };

@@ -70,7 +70,7 @@ export class SetPasswordComponent implements OnInit {
     const hasSym  = /[#?!@$%^&*\-]/.test(value);
     if (len < 8)                             { this.strengthLevel = 'poor';   this.strengthMsg = 'Trop court (min. 8 caractères)';     this.strengthColor = '#dc2626'; }
     else if (hasLow && !hasNum && !hasSym)   { this.strengthLevel = 'weak';   this.strengthMsg = 'Moyen — ajoutez des chiffres';       this.strengthColor = '#f59e0b'; }
-    else if (hasLow && hasNum && !hasSym)    { this.strengthLevel = 'strong'; this.strengthMsg = 'Bien — ajoutez un symbole spécial';  this.strengthColor = '#3b82f6'; }
+    else if (hasLow && hasNum && !hasSym)    { this.strengthLevel = 'strong'; this.strengthMsg = 'Bien — ajoutez un symbole spécial';  this.strengthColor = '#2f8a92'; }
     else if (hasLow && hasNum && hasSym)     { this.strengthLevel = 'heavy';  this.strengthMsg = 'Excellent mot de passe !';           this.strengthColor = '#059669'; }
   }
 

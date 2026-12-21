@@ -44,8 +44,11 @@ export class RapportExportService {
     const pageH = 210;
     let y = 18;
 
-    doc.setFillColor(186, 117, 23);
+    // Charte graphique Pyramide : bandeau vert et filet or
+    doc.setFillColor(0, 111, 120);
     doc.rect(0, 0, pageW, 8, 'F');
+    doc.setFillColor(212, 175, 55);
+    doc.rect(0, 8, pageW, 1.2, 'F');
 
     y = 16;
 
@@ -63,7 +66,7 @@ export class RapportExportService {
       if (y > pageH - 20) { doc.addPage(); y = 14; }
 
       doc.setFontSize(11);
-      doc.setTextColor(186, 117, 23);
+      doc.setTextColor(0, 111, 120);
       doc.text(section.heading, marginL, y);
       y += 6;
 
@@ -80,7 +83,7 @@ export class RapportExportService {
 
       doc.setFontSize(7);
       doc.setTextColor(255, 255, 255);
-      doc.setFillColor(186, 117, 23);
+      doc.setFillColor(0, 111, 120);
       doc.rect(marginL, y, tableW, 6, 'F');
       let x = marginL;
       headers.forEach((h, i) => {

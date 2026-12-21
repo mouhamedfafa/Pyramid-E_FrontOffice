@@ -162,7 +162,7 @@
       <div class="catalogue-card__banner">
         <div class="catalogue-card__banner-bg"
              [style.background-image]="catalogue.image_couverture ? 'url(' + catalogue.image_couverture + ')' : 'none'"
-             [style.background-color]="!catalogue.image_couverture ? (catalogue.couleur || '#069b8f') : 'transparent'">
+             [style.background-color]="!catalogue.image_couverture ? (catalogue.couleur || '#006F78') : 'transparent'">
         </div>
         <div class="catalogue-card__banner-overlay"></div>
         <i [class]="(catalogue.icone || 'isax isax-book-1') + ' catalogue-card__banner-icon'"></i>
@@ -231,7 +231,7 @@
             <div class="catalogue-card__prog-header">
               <span class="catalogue-card__prog-label">Progression</span>
               <span class="catalogue-card__prog-pct"
-                    [style.color]="isExpire(catalogue) ? '#9ca3af' : (catalogue.progression > 0 ? '#069b8f' : '#9ca3af')">
+                    [style.color]="isExpire(catalogue) ? '#9ca3af' : (catalogue.progression > 0 ? '#006F78' : '#9ca3af')">
                 {{ catalogue.progression | number:'1.0-0' }}%
               </span>
             </div>

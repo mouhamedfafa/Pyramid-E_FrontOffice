@@ -20,9 +20,24 @@ app-student .content {
   --stu-accent-border: #b2e8e3;
   --stu-accent-text:  #047a6f;
   --stu-gold:         #D4AF37;
+  --stu-gold-texte: #9A7A16;
   --stu-btn-bg:       #1a3c34;
   --stu-btn-hover:    #15322c;
   --stu-btn-icon:     #069b8f;
+
+  // Pyramide (par défaut) : charte graphique, vert #006F78 et or #D4AF37
+  &.stu-theme-pyramide, &.stu-theme-nuit {
+    --stu-accent:       #006F78;
+    --stu-accent-dark:  #00565D;
+    --stu-accent-light: #e6f7f5;
+    --stu-accent-border: #B3D4D7;
+    --stu-accent-text:  #00565D;
+    --stu-gold:         #D4AF37;
+    --stu-gold-texte: #9A7A16;
+    --stu-btn-bg:       #1a3c34;
+    --stu-btn-hover:    #15322c;
+    --stu-btn-icon:     #006F78;
+  }
 
   &.stu-theme-navy {
     --stu-accent:       #D4A843;
@@ -31,6 +46,7 @@ app-student .content {
     --stu-accent-border: #f0ddb0;
     --stu-accent-text:  #92710a;
     --stu-gold:         #D4A843;
+    --stu-gold-texte: #92710a;
     --stu-btn-bg:       #161637;
     --stu-btn-hover:    #0f0f28;
     --stu-btn-icon:     #D4A843;
@@ -43,6 +59,7 @@ app-student .content {
     --stu-accent-border: #c7d2fe;
     --stu-accent-text:  #4f46e5;
     --stu-gold:         #818cf8;
+    --stu-gold-texte: #4f46e5;
     --stu-btn-bg:       #1e1b4b;
     --stu-btn-hover:    #171438;
     --stu-btn-icon:     #818cf8;
@@ -89,7 +106,7 @@ app-student .content {
     width: 180px;
     height: 180px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(6, 155, 143, .08) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(0,111,120, .08) 0%, transparent 70%);
     pointer-events: none;
   }
 
@@ -253,7 +270,7 @@ app-student .content {
   .emp-completion {
     font-size: 12px;
     font-weight: 600;
-    color: var(--stu-gold);
+    color: var(--stu-gold-texte, var(--stu-gold));
   }
 
   .emp-formations-list {
@@ -301,7 +318,7 @@ app-student .content {
     text-align: right;
 
     &.pct--bar--green  { color: var(--stu-accent); }
-    &.pct--bar--orange { color: var(--stu-gold); }
+    &.pct--bar--orange { color: var(--stu-gold-texte, var(--stu-gold)); }
     &.pct--bar--gray   { color: #94a3b8; }
   }
 

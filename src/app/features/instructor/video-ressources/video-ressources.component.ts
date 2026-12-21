@@ -501,8 +501,8 @@ export class VideoRessourcesComponent implements OnInit {
       case 'video': return '#F0CFA8';
       case 'pdf': return '#F0A8A8';
       case 'image': return '#A8F0C8';
-      case 'ressource': return this.isLien(r) ? '#C8A8F0' : '#A8C8F0';
-      default: return '#A8C8F0';
+      case 'ressource': return this.isLien(r) ? '#F2E7C3' : '#CCE2E4';
+      default: return '#CCE2E4';
     }
   }
 
@@ -513,8 +513,8 @@ export class VideoRessourcesComponent implements OnInit {
       case 'video': return '#FAEEDA';
       case 'pdf': return '#FCEBEB';
       case 'image': return '#EAF3DE';
-      case 'ressource': return this.isLien(r) ? '#EEEDFE' : '#E6F1FB';
-      default: return '#E6F1FB';
+      case 'ressource': return this.isLien(r) ? '#EEF6F6' : '#E5F1F2';
+      default: return '#E5F1F2';
     }
   }
 
@@ -525,8 +525,8 @@ export class VideoRessourcesComponent implements OnInit {
       case 'video': return '#854F0B';
       case 'pdf': return '#A32D2D';
       case 'image': return '#3B6D11';
-      case 'ressource': return this.isLien(r) ? '#534AB7' : '#185FA5';
-      default: return '#185FA5';
+      case 'ressource': return this.isLien(r) ? '#006F78' : '#006F78';
+      default: return '#006F78';
     }
   }
 

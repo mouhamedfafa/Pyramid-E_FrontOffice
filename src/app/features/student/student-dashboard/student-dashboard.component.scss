@@ -1,20 +1,20 @@
 // ══════════════════════════════════════════════════
 // VARIABLES
 // ══════════════════════════════════════════════════
-$teal:      #069b8f;
+$teal:      #006F78;
 $teal-lt:   #e6f7f6;
 $green:     #10b981;
 $green-lt:  #d1fae5;
-$purple:    #7c3aed;
-$purple-lt: #ede9fe;
-$orange:    #f59e0b;
-$orange-lt: #fef3c7;
-$blue:      #3b82f6;
-$blue-lt:   #dbeafe;
+$purple:    #8a6d12;
+$purple-lt: #fbf7eb;
+$orange:    #9A7A16;
+$orange-lt: #F8EFCF;
+$blue:      #2f8a92;
+$blue-lt:   #e5f1f2;
 $red:       #ef4444;
 $red-lt:    #fee2e2;
-$indigo:    #4f46e5;
-$indigo-lt: #eef2ff;
+$indigo:    #006F78;
+$indigo-lt: #E5F1F2;
 
 $gray-50:  #f8fafc;
 $gray-100: #f1f5f9;
@@ -27,7 +27,7 @@ $gray-700: #334155;
 $gray-800: #1e293b;
 $gray-900: #0f172a;
 
-$primary:    #069b8f;
+$primary:    #006F78;
 $primary-lt: #e6f7f5;
 $success:    #10b981;
 $warning:    #f59e0b;
@@ -458,7 +458,7 @@ $t: all .2s ease;
   &__label {
     font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 20px; white-space: nowrap;
     &--rouge  { background: #FCEBEB; color: #A32D2D; }
-    &--orange { background: #FAEEDA; color: #854F0B; }
+    &--orange { background: #FBF7EB; color: #7A6012; }
     &--vert   { background: #EAF3DE; color: #3B6D11; }
   }
 }
@@ -549,8 +549,8 @@ $t: all .2s ease;
   white-space: nowrap;
 
   &--indigo {
-    background: #eef2ff; color: #4f46e5;
-    border-color: #c7d2fe;
+    background: #E5F1F2; color: #006F78;
+    border-color: #B3D4D7;
   }
 }
 
@@ -655,9 +655,9 @@ $t: all .2s ease;
   &:hover { box-shadow: 0 2px 10px rgba(0,0,0,.06); }
 
   &--me {
-    border-color: #069b8f;
+    border-color: #006F78;
     background: linear-gradient(135deg, #e6f7f5 0%, #fff 60%);
-    box-shadow: 0 0 0 2px rgba(6,155,143,.15);
+    box-shadow: 0 0 0 2px rgba(0,111,120,.15);
   }
 
   &--gold   { .db-cl-entry__rang { color: #d97706; } }
@@ -676,7 +676,7 @@ $t: all .2s ease;
     font-size: 11px; font-weight: 800; flex-shrink: 0;
 
     &--me {
-      background: #069b8f; color: #fff;
+      background: #006F78; color: #fff;
     }
   }
 
@@ -687,7 +687,7 @@ $t: all .2s ease;
 
   &__me-badge {
     font-size: 10px; font-weight: 700; padding: 2px 8px;
-    background: #069b8f; color: #fff; border-radius: 99px;
+    background: #006F78; color: #fff; border-radius: 99px;
   }
 
   &__score {
@@ -721,7 +721,7 @@ $t: all .2s ease;
   padding: 18px;
   background: linear-gradient(135deg, #e6f7f5 0%, #f0fdf4 100%);
   border-radius: 12px;
-  border: 1.5px solid #069b8f;
+  border: 1.5px solid #006F78;
 
   &__medal {
     font-size: 40px;
@@ -735,7 +735,7 @@ $t: all .2s ease;
   &__value {
     font-size: 32px;
     font-weight: 900;
-    color: #069b8f;
+    color: #006F78;
     line-height: 1;
   }
 

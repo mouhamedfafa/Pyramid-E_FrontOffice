@@ -7,10 +7,18 @@
           <!-- Logo/Brand Section -->
           <div class="header-brand">
             <a [routerLink]="routes.home" class="brand-logo d-flex align-items-center">
-              <img src="assets/img/logo.png" alt="Logo" class="logo-img me-2">
+              <img src="assets/img/marque/pyramide-logo.svg" alt="Logo" class="logo-img me-2">
               <!-- <span class="brand-text">Pyramide Admin</span> -->
             </a>
           </div>
+
+          <!-- Navigation publique (maquette « Site web » de la charte), pour les visiteurs non connectés -->
+          <nav *ngIf="!isLoggedIn" class="header-nav d-none d-lg-flex" aria-label="Navigation principale">
+            <a [routerLink]="routes.home">Accueil</a>
+            <a [routerLink]="routes.home" fragment="solutions">Nos solutions</a>
+            <a [routerLink]="routes.home" fragment="a-propos">À propos</a>
+            <a [routerLink]="routes.home" fragment="contact">Nous contacter</a>
+          </nav>
 
           <!-- Header Actions -->
           <div class="header-actions d-flex align-items-center">
@@ -81,10 +89,10 @@
               <div class="dropdown profile-dropdown">
                 <button class="profile-btn d-flex align-items-center" type="button" data-bs-toggle="dropdown">
                   <div class="profile-avatar me-2">
-                    <img [src]="currentUser?.avatar || getDefaultAvatar()" alt="Profile" class="avatar-img">
+                    <img [src]="currentUser?.avatar || getDefaultAvatar()" alt="Photo de profil" class="avatar-img">
                   </div>
                   <div class="profile-info d-none d-md-block">
-                    <span class="profile-name">{{ currentUser?.prenom || 'User' }} {{ currentUser?.nom || 'Name' }}</span>
+                    <span class="profile-name">{{ currentUser?.prenom || '' }} {{ currentUser?.nom || '' }}</span>
                     <small class="profile-role">{{ getRoleLabel() }}</small>
                   </div>
                   <i class="isax isax-arrow-down-1 ms-2"></i>
@@ -95,11 +103,11 @@
                   <div class="profile-menu-header">
                     <div class="d-flex align-items-center">
                       <div class="profile-avatar me-3">
-                        <img [src]="currentUser?.avatar || getDefaultAvatar()" alt="Profile" class="avatar-img">
+                        <img [src]="currentUser?.avatar || getDefaultAvatar()" alt="Photo de profil" class="avatar-img">
                       </div>
                       <div class="profile-details">
-                        <h6 class="profile-name mb-0">{{ currentUser?.prenom || 'User' }} {{ currentUser?.nom || 'Name' }}</h6>
-                        <p class="profile-email mb-1">{{ currentUser?.email || 'user@example.com' }}</p>
+                        <h6 class="profile-name mb-0">{{ currentUser?.prenom || '' }} {{ currentUser?.nom || '' }}</h6>
+                        <p class="profile-email mb-1">{{ currentUser?.email || '' }}</p>
                         <span class="badge bg-primary">{{ getRoleLabel() }}</span>
                       </div>
                     </div>

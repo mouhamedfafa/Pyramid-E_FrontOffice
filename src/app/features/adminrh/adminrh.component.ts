@@ -21,10 +21,12 @@ import { AdminrhThemeService, AdminrhTheme } from './common/adminrh-theme.servic
     providers: [DecimalPipe]
 })
 export class AdminrhComponent implements OnInit, OnDestroy {
+  /** Année affichée dans le pied de page. */
+  readonly annee = new Date().getFullYear();
   public routes = routes;
   public last: string = '';
   superAdminProfile: User | null = null;
-  currentTheme: AdminrhTheme = 'navy';
+  currentTheme: AdminrhTheme = 'nuit';
   private themeSub?: Subscription;
 
   headerStats = {

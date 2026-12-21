@@ -303,7 +303,7 @@
             <span class="db-objectif-progress__target">{{ myScore }} / 100</span>
           </div>
           <div class="db-objectif-progress__bar">
-            <div class="db-objectif-progress__fill" [style.width.%]="myScore" style="background:#069b8f"></div>
+            <div class="db-objectif-progress__fill" [style.width.%]="myScore" style="background:#006F78"></div>
             <span class="db-objectif-progress__pct">{{ myScore }}%</span>
           </div>
         </div>
@@ -465,13 +465,13 @@
           <!-- 4 chiffres clés -->
           <div class="db-pdi-grid mb-3">
             <div class="db-pdi-kpi">
-              <div class="db-pdi-kpi__value" style="color:#069b8f">
+              <div class="db-pdi-kpi__value" style="color:#006F78">
                 {{ stats.kpi.ecart_competences.total_acquises }}
               </div>
               <div class="db-pdi-kpi__label">Acquises</div>
             </div>
             <div class="db-pdi-kpi">
-              <div class="db-pdi-kpi__value" style="color:#3b82f6">
+              <div class="db-pdi-kpi__value" style="color:#2f8a92">
                 {{ stats.kpi.ecart_competences.total_visees }}
               </div>
               <div class="db-pdi-kpi__label">Recommandées</div>
@@ -587,7 +587,7 @@
       <div class="db-donut-legend-layout">
         <div class="db-donut-legend-layout__legend">
           <div class="db-legend-item">
-            <span class="db-legend-dot" style="background:#3b82f6"></span>
+            <span class="db-legend-dot" style="background:#2f8a92"></span>
             <span class="db-legend-label">Heures dues</span>
             <span class="db-legend-val">{{ stats.kpi.heures.heures_dues_periode }}h</span>
           </div>

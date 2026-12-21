@@ -227,15 +227,15 @@ export class SessionsAccepteesComponent implements OnInit {
   // ════════════════════════════════════════════════════════
   getTypeColor(type: string): string {
     switch (type) {
-      case 'presentiel': return '#0369a1';
-      case 'distanciel': return '#7c3aed';
+      case 'presentiel': return '#00565d';
+      case 'distanciel': return '#8a6d12';
       case 'hybride':    return '#0d9488';
-      default:           return '#069b8f';
+      default:           return '#006F78';
     }
   }
 
   getTypeGradient(type: string): string {
-    return 'linear-gradient(135deg, #069b8f, #0ab09f)';
+    return 'linear-gradient(135deg, #006F78, #0ab09f)';
   }
 
   getTypeIcon(type: string): string {

@@ -1,7 +1,7 @@
 // ================================================
 // VARIABLES
 // ================================================
-$primary:      #069b8f;
+$primary:      #006F78;
 $primary-lt:   #e6f7f5;
 $success:      #16a34a;
 $success-lt:   #f0fdf4;
@@ -71,7 +71,7 @@ $transition:   all .2s ease;
 
   &__overlay {
     position: absolute; inset: 0;
-    background: linear-gradient(135deg, rgba(6,155,143,.72) 0%, rgba(15,23,42,.92) 65%);
+    background: linear-gradient(135deg, rgba(0,111,120,.72) 0%, rgba(15,23,42,.92) 65%);
   }
 
   &__badges  { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }

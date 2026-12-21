@@ -1,6 +1,6 @@
 // ── Tokens ────────────────────────────────────────────────────────
-$purple:  #534AB7;
-$purple-l:#EEEDFE;
+$purple:  #006F78;
+$purple-l:#EEF6F6;
 $red:     #A32D2D;
 $red-l:   #FCEBEB;
 $excel:   #3B6D11;
@@ -101,8 +101,8 @@ $card:    #FFFFFF;
   &--purple { background: $purple-l; color: $purple;  }
   &--orange { background: $csv-l;    color: $csv;     }
   &--gray   { background: #F1EFE8;   color: #5F5E5A;  }
-  &--green  { background: #E1F5EE;   color: #0F6E56;  }
-  &--blue   { background: #E6F1FB;   color: #185FA5;  }
+  &--green  { background: #E1F5EE;   color: #00565D;  }
+  &--blue   { background: #E5F1F2;   color: #006F78;  }
   &--gold   { background: #FFFBEB;   color: #B7891A;  }
 }
 
@@ -189,7 +189,7 @@ $card:    #FFFFFF;
 .rp-bar-fill {
   height: 100%; border-radius: 99px; transition: width .4s;
   &--purple { background: $purple; }
-  &--orange { background: #E5820A; }
+  &--orange { background: #9A7A16; }
   &--ko     { background: #E24B4A; }
 }
 .rp-bar-pct { font-size: 11px; font-weight: 600; color: $text; width: 30px; text-align: right; }

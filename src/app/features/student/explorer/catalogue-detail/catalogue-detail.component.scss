@@ -1,4 +1,4 @@
-$primary:     #069b8f;
+$primary:     #006F78;
 $primary-lt:  #e6f7f5;
 $success:     #16a34a;
 $success-lt:  #dcfce7;
@@ -17,17 +17,17 @@ $shadow-lg:   0 10px 30px rgba(0,0,0,.10), 0 4px 12px rgba(0,0,0,.06);
 $transition:  all .2s ease;
 
 
-$primary:      #069b8f;
+$primary:      #006F78;
 $primary-lt:   #e6f7f5;
-$primary-dk:   #047a6f;
+$primary-dk:   #00565D;
 $success:      #10b981;
 $success-lt:   #f0fdf4;
 $warning:      #f59e0b;
 $warning-lt:   #fffbeb;
 $danger:       #ef4444;
 $danger-lt:    #fef2f2;
-$indigo:       #4f46e5;
-$indigo-lt:    #eef2ff;
+$indigo:       #006F78;
+$indigo-lt:    #E5F1F2;
 $dark:         #0f172a;
 $gray-50:      #f8fafc;
 $gray-100:     #f1f5f9;
@@ -213,10 +213,10 @@ $t:            all .2s ease;
 
   &--assigned    { background: rgba(22,163,74,.25); color: #86efac; border: 1px solid rgba(134,239,172,.3); }
   &--cat         { background: rgba(255,255,255,.12); color: rgba(255,255,255,.9); border: 1px solid rgba(255,255,255,.2); }
-  &--count       { background: rgba(6,155,143,.3); color: #a7f3d0; border: 1px solid rgba(167,243,208,.3); }
-  &--demande     { background: rgba(6,155,143,.35); color: #a7f3d0; border: 1px solid rgba(167,243,208,.4); }
+  &--count       { background: rgba(0,111,120,.3); color: #a7f3d0; border: 1px solid rgba(167,243,208,.3); }
+  &--demande     { background: rgba(0,111,120,.35); color: #a7f3d0; border: 1px solid rgba(167,243,208,.4); }
   &--prog-done   { background: rgba(22,163,74,.3); color: #86efac; border: 1px solid rgba(134,239,172,.4); }
-  &--prog-ongoing{ background: rgba(6,155,143,.3); color: #a7f3d0; border: 1px solid rgba(167,243,208,.3); }
+  &--prog-ongoing{ background: rgba(0,111,120,.3); color: #a7f3d0; border: 1px solid rgba(167,243,208,.3); }
   &--prog-todo   { background: rgba(255,255,255,.1); color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.15); }
   &--expired     { background: rgba(239,68,68,.3); color: #fca5a5; border: 1px solid rgba(252,165,165,.4); }
 }
@@ -400,12 +400,14 @@ $t:            all .2s ease;
     &:hover:not(:disabled) { background: darken($primary, 8%); transform: translateY(-1px); }
 
     &--resume {
-      background: #0284c7; box-shadow: 0 2px 8px rgba(2,132,199,.3);
-      &:hover:not(:disabled) { background: darken(#0284c7, 8%); }
+      background: #006f78; box-shadow: 0 2px 8px rgba(2,132,199,.3);
+      &:hover:not(:disabled) { background: darken(#006f78, 8%); }
     }
     &--done {
-      background: $success; box-shadow: 0 2px 8px rgba($success, .3);
-      &:hover:not(:disabled) { background: darken($success, 8%); }
+      background: #E6F4F5;
+      border: 1.5px solid #9DD4D8;
+      color: #006F78; box-shadow: 0 2px 8px rgba($success, .3);
+      &:hover:not(:disabled) { background: #D5ECEE; }
     }
 
     // ── Expiré : bouton gris verrouillé ──────────────────

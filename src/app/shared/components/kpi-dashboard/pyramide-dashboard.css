@@ -1,6 +1,6 @@
 
 :host{display:block;
-  --ink:#0E2A2E; --deep:#063B41; --teal:#006F78; --teal2:#0B8E96; --tealbg:#E5F1F2;
+  --ink:#0E2A2E; --deep:#063B41; --teal:#006F78; --teal2:#0B8E96; --tealbg:#E5F1F2; --deep2:#0A4D55; --deep3:#04262B; --teal3:#0B5B63; --tealpale:#8FC3C7;
   --gold:#D4AF37; --goldl:#E9CB66; --gold2:#9A7A16; --goldbg:#F8EFCF;
   --paper:#F2F5F5; --card:#FFFFFF; --line:#DCE6E7; --line2:#EBF1F1;
   --txt:#0E2A2E; --txt2:#4E6569; --txt3:#7F9599;
@@ -23,7 +23,7 @@ button{font-family:inherit}
 .sb{width:268px;flex-shrink:0;align-self:flex-start;color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;
   background:
    url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='268' height='300' viewBox='0 0 268 300'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='.09'%3E%3Cpath d='M134 30 268 300H0Z'/%3E%3Cpath d='M134 100 223 300H45Z'/%3E%3Cpath d='M134 170 178 300H90Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center bottom/100% auto,
-   linear-gradient(180deg,#0A4D55 0%,#063B41 38%,#042A2F 100%)}
+   linear-gradient(180deg,var(--deep2) 0%,var(--deep) 38%,var(--deep3) 100%)}
 .sb-brand{padding:26px 24px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
 .sb-brand .wordmark{font-family:var(--serif);font-size:26px;font-weight:700;white-space:nowrap}
 .sb-brand .wordmark::before{content:"";display:inline-block;margin-right:10px;vertical-align:-1px;width:24px;height:22px;background:linear-gradient(160deg,#F1D77A,var(--gold) 60%,#B8921E);clip-path:polygon(50% 0,100% 100%,0 100%)}
@@ -45,7 +45,7 @@ button{font-family:inherit}
 
 /* ───────── En-tête de page ───────── */
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
-.demo-ribbon{background:#F8EFCF;color:#6D5410;font-size:12px;font-weight:500;text-align:center;padding:7px 10px;border-bottom:1px solid #EBDDA8}
+.demo-ribbon{background:var(--goldbg);color:#6D5410;font-size:12px;font-weight:500;text-align:center;padding:7px 10px;border-bottom:1px solid #EBDDA8}
 .topbar{background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding:16px 36px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
 .tb-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:linear-gradient(150deg,var(--teal2),var(--teal) 55%,var(--deep)) !important;color:#fff;box-shadow:inset 0 -2px 0 rgba(212,175,55,.7)}
 .tb-title{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.012em;line-height:1.12;color:var(--ink)}
@@ -66,7 +66,7 @@ button{font-family:inherit}
   background:
    url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='420' height='220' viewBox='0 0 420 220'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='.16'%3E%3Cpath d='M300 6 420 220H180Z'/%3E%3Cpath d='M300 66 386 220H214Z'/%3E%3Cpath d='M300 126 352 220H248Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat right -40px bottom -30px/auto 120%,
    radial-gradient(700px 300px at 85% 0%,rgba(212,175,55,.16),transparent 60%),
-   linear-gradient(135deg,#0A4D55 0%,#063B41 55%,#04262B 100%);
+   linear-gradient(135deg,var(--deep2) 0%,var(--deep) 55%,var(--deep3) 100%);
   box-shadow:0 18px 36px -24px rgba(4,38,43,.9)}
 .pl-pct{font-family:var(--serif);font-size:20px;font-weight:700;fill:#fff}
 .pl-k{font-size:12.5px;font-weight:600;color:var(--goldl)}
@@ -156,7 +156,7 @@ button{font-family:inherit}
 /* carte mise en avant : premier indicateur dans le seuil */
 .hcard.feat{border-color:transparent;color:#fff;background:
    url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='200' height='160' viewBox='0 0 200 160'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='.22'%3E%3Cpath d='M140 10 200 160H80Z'/%3E%3Cpath d='M140 60 180 160H100Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat right -24px bottom -20px/auto 100%,
-   linear-gradient(150deg,#0B5B63 0%,#006F78 45%,#063B41 100%);box-shadow:0 16px 30px -20px rgba(0,111,120,.9)}
+   linear-gradient(150deg,var(--teal3) 0%,var(--teal) 45%,var(--deep) 100%);box-shadow:0 16px 30px -20px rgba(0,111,120,.9)}
 .hcard.feat .hlbl{color:rgba(255,255,255,.8)}
 .hcard.feat .hc-val{color:#fff}
 .hcard.feat .hc-val small,.hcard.feat .hc-sub,.hcard.feat .hc-unit,.hcard.feat .hc-note{color:rgba(255,255,255,.72)}
@@ -339,8 +339,8 @@ button{font-family:inherit}
 .hc-grid{stroke:#E6EEEF;stroke-width:1}
 .hc-ax{font-size:13px;fill:#7F9599;font-family:var(--sans)}
 .hc-last{font-size:14px;font-weight:700;fill:var(--ink);font-family:var(--sans)}
-.hc-thr{stroke:#D4AF37;stroke-width:1.6;stroke-dasharray:5 4}
-.hc-thrl{font-size:13px;font-weight:700;fill:#9A7A16;font-family:var(--sans)}
+.hc-thr{stroke:var(--gold);stroke-width:1.6;stroke-dasharray:5 4}
+.hc-thrl{font-size:13px;font-weight:700;fill:var(--gold2);font-family:var(--sans)}
 .cd-stats{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px;font-size:12px;color:var(--txt3)}
 .cd-stats b{color:var(--ink);font-weight:700;margin-left:4px}
 @container pyrdash (max-width:668px){.crow-main{grid-template-columns:8px minmax(0,1fr) 100px 28px 14px}.crow-viz{grid-column:2 / -1;grid-row:2}.crow-detail{padding-left:18px}}
@@ -466,7 +466,7 @@ tr.bad .th-in{border-color:#EDB5A8}
 .rpv{background:#fff;border:1px solid var(--line);border-radius:6px;padding:30px 34px;box-shadow:0 10px 30px -18px rgba(4,38,43,.4);font-size:13px}
 .rpv-top{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:2px solid var(--gold);margin-bottom:8px}
 .rpv-top b{display:block;font-family:var(--serif);font-size:19px;color:var(--ink)}.rpv-top small{color:var(--txt3)}
-.rpv-logo{font-family:var(--serif);font-weight:700;font-size:20px;color:#fff;background:linear-gradient(150deg,#0A4D55,#063B41);padding:10px 14px;border-radius:10px}
+.rpv-logo{font-family:var(--serif);font-weight:700;font-size:20px;color:#fff;background:linear-gradient(150deg,var(--deep2),var(--deep));padding:10px 14px;border-radius:10px}
 .rpv-logo span{color:var(--goldl)}
 .rpv h3{font-family:var(--serif);font-size:15.5px;color:var(--teal);margin:20px 0 8px}
 .rpv-syn{padding-left:18px;display:grid;gap:5px;line-height:1.55}

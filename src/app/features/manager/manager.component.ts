@@ -17,6 +17,8 @@ import { EspaceOrigine, espaceOrigine } from './common/manager-ui.utils';
   imports: [CommonModule, RouterOutlet, RouterModule, ManagerSidebarComponent],
 })
 export class ManagerComponent implements OnInit, OnDestroy {
+  /** Année affichée dans le pied de page. */
+  readonly annee = new Date().getFullYear();
   public routes = routes;
   currentUser: any = null;
   statut: ManagerStatut | null = null;

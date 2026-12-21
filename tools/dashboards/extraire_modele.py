@@ -29,6 +29,16 @@ def rep(old, new, text, count=1):
 
 
 css = rep(':root{', ':host{display:block;', css)
+
+# ── Thèmes : les couleurs de marque passent par des variables CSS de l'hôte, que le composant fixe selon le thème
+#    choisi dans le menu (thème « Pyramide nuit » par défaut = couleurs du modèle, inchangées).
+css = rep('--tealbg:#E5F1F2;', '--tealbg:#E5F1F2; --deep2:#0A4D55; --deep3:#04262B; --teal3:#0B5B63; --tealpale:#8FC3C7;', css)
+fin_host = css.index('}', css.index(':host{')) + 1
+COULEURS_THEME = {'#063B41': 'var(--deep)', '#0A4D55': 'var(--deep2)', '#04262B': 'var(--deep3)', '#042A2F': 'var(--deep3)',
+                  '#0B5B63': 'var(--teal3)', '#006F78': 'var(--teal)', '#0B8E96': 'var(--teal2)', '#E5F1F2': 'var(--tealbg)',
+                  '#D4AF37': 'var(--gold)', '#E9CB66': 'var(--goldl)', '#9A7A16': 'var(--gold2)', '#F8EFCF': 'var(--goldbg)'}
+reste = re.sub(r'#[0-9A-Fa-f]{6}\b', lambda m: COULEURS_THEME.get(m.group(0).upper(), m.group(0)), css[fin_host:])
+css = css[:fin_host] + reste
 # Agent IA retiré des dashboards : ses styles (trois blocs en fin de feuille) ne sont pas repris
 css = css[:css.index('/* ───────── Agent IA ───────── */')]
 css = rep('html{height:100%}\n', '', css)
@@ -73,6 +83,21 @@ fin = js.index('/* ════════════════════�
 js = js[:fin]
 
 js = sub1(r'var PY_CONFIG = \{[^\n]*\};', "var PY_CONFIG = {mode:'prod',realm:'',profiles:[]};", js)
+
+# ── Vocabulaire entreprise (pas de termes scolaires dans les interfaces) ──
+js = rep("(classe virtuelle ou présentiel)", "(visioconférence ou présentiel)", js)
+
+# ── Thèmes : couleurs des graphiques lues dans les variables CSS de l'hôte à chaque rendu ──
+PALETTE = {'#006F78': 'teal', '#0B8E96': 'teal2', '#8FC3C7': 'tealpale', '#D4AF37': 'gold', '#E9CB66': 'goldl', '#9A7A16': 'gold2'}
+for hexa, nom in PALETTE.items():
+    js = re.sub(r"'" + hexa + r"'", 'PAL.' + nom, js, flags=re.I)               # littéraux JS : '#006F78' -> PAL.teal
+    js = re.sub(hexa, "'+PAL." + nom + "+'", js, flags=re.I)                    # dans une chaîne HTML/SVG entre apostrophes
+js = rep("var PY_CONFIG = {mode:'prod',realm:'',profiles:[]};",
+         "var PY_CONFIG = {mode:'prod',realm:'',profiles:[]};\n"
+         "/* Couleurs du thème : variables CSS de l'hôte (fixées par le composant selon le thème choisi), relues à chaque rendu. */\n"
+         "var PAL={teal:'#006F78',teal2:'#0B8E96',tealpale:'#8FC3C7',gold:'#D4AF37',goldl:'#E9CB66',gold2:'#9A7A16'};\n"
+         "function lirePalette(){ try{ var cs=getComputedStyle(shadow.host); Object.keys(PAL).forEach(function(k){ var v=cs.getPropertyValue('--'+k).trim(); if(/^#[0-9a-fA-F]{6}$/.test(v)) PAL[k]=v; }); }catch(e){} }", js)
+js = rep("  render:function(){\n    var p=App.payload, m=p.meta;", "  render:function(){\n    lirePalette();\n    var p=App.payload, m=p.meta;", js)
 
 # ── Indicateurs dont la donnée n'est pas encore collectée (« na ») : statut neutre, jamais « Dans le seuil » ──
 js = rep("widget:cleanWidget(k.widget),titulaire:",
@@ -170,6 +195,8 @@ export interface TransportDashboard {
 export interface MoteurDashboard {
   demarrer(): Promise<void>;
   detruire(): void;
+  /** Nouveau rendu, après un changement de thème (couleurs relues dans les variables CSS de l'hôte). */
+  rafraichir(): void;
 }
 
 export function creerMoteurDashboard(shadow: ShadowRoot, racine: HTMLElement, transport: TransportDashboard, libelleUtilisateur: string): MoteurDashboard {
@@ -200,6 +227,9 @@ export function creerMoteurDashboard(shadow: ShadowRoot, racine: HTMLElement, tr
       };
       App.session = { userLabel: libelleUtilisateur };
       return App.load();
+    },
+    rafraichir: function () {
+      if (App.payload) App.render();
     },
     detruire: function () {
       __ecouteurs.forEach(function (x) { x[0].removeEventListener(x[1], x[2], x[3]); });

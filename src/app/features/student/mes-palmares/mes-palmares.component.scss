@@ -1,5 +1,5 @@
-$primary:    #069b8f;
-$primary-lt: rgba(6, 155, 143, 0.12);
+$primary:    #006F78;
+$primary-lt: rgba(0,111,120, 0.12);
 $success:    #16a34a;
 $success-lt: #f0fdf4;
 $warning:    #d97706;
@@ -107,7 +107,7 @@ $transition: all .2s ease;
 
   &--active {
     background: $primary; color: #fff;
-    box-shadow: 0 4px 12px rgba(6,155,143,.3);
+    box-shadow: 0 4px 12px rgba(0,111,120,.3);
   }
 
   &__count {
@@ -222,7 +222,7 @@ $transition: all .2s ease;
   display: flex; align-items: center; justify-content: center; gap: 6px;
   transition: background .2s;
 
-  &:hover:not(:disabled) { background: rgba(6,155,143,.2); }
+  &:hover:not(:disabled) { background: rgba(0,111,120,.2); }
   &--disabled, &:disabled { background: $gray-100; color: $gray-400; cursor: not-allowed; }
 }
 

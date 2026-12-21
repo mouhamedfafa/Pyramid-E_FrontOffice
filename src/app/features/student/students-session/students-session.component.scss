@@ -1,21 +1,21 @@
 // ================================================
 // VARIABLES
 // ================================================
-$primary:    #069b8f;
+$primary:    #006F78;
 $primary-lt: #e6f7f5;
-$primary-dk: #047a6f;
+$primary-dk: #00565D;
 $success:    #16a34a;
 $success-lt: #f0fdf4;
 $warning:    #d97706;
 $warning-lt: #fffbeb;
 $danger:     #dc2626;
 $danger-lt:  #fef2f2;
-$purple:     #7c3aed;
+$purple:     #8a6d12;
 $purple-lt:  #f5f3ff;
-$orange:     #D4AF37;
-$orange-lt:  #fdf8e7;
-$blue:       #3b82f6;
-$blue-lt:    #dbeafe;
+$orange:     #9A7A16;
+$orange-lt:  #FBF7EB;
+$blue:       #2f8a92;
+$blue-lt:    #e5f1f2;
 $gray-50:    #f9fafb;
 $gray-100:   #f3f4f6;
 $gray-200:   #e5e7eb;
@@ -37,17 +37,17 @@ $transition: all .2s ease;
 @keyframes toast-progress { from { width: 100%; } to { width: 0%; } }
 @keyframes fadeIn         { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-$primary:      #069b8f;
+$primary:      #006F78;
 $primary-lt:   #e6f7f5;
-$primary-dk:   #047a6f;
+$primary-dk:   #00565D;
 $success:      #10b981;
 $success-lt:   #f0fdf4;
 $warning:      #f59e0b;
 $warning-lt:   #fffbeb;
 $danger:       #ef4444;
 $danger-lt:    #fef2f2;
-$indigo:       #4f46e5;
-$indigo-lt:    #eef2ff;
+$indigo:       #006F78;
+$indigo-lt:    #E5F1F2;
 $dark:         #0f172a;
 $gray-50:      #f8fafc;
 $gray-100:     #f1f5f9;
@@ -681,4 +681,4 @@ $t:            all .2s ease;
 @media (max-width: 575px) { .sc-grid { grid-template-columns: 1fr; } }
 
 .sc-motif-tooltip__responsable { padding: 8px 14px; background: rgba(#d97706, .07); border-top: 1px solid rgba(#d97706, .15); font-size: 12px; color: #d97706; display: flex; align-items: center; strong { font-weight: 700; margin-left: 4px; } }
-.lms-detail-section--info { background: #eff6ff; border-color: rgba(#3b82f6, .2); .lms-detail-section__title { color: #3b82f6; i { color: #3b82f6; } } }
+.lms-detail-section--info { background: #eff6ff; border-color: rgba(#2f8a92, .2); .lms-detail-section__title { color: #2f8a92; i { color: #2f8a92; } } }

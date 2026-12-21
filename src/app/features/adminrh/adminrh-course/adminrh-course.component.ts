@@ -314,9 +314,9 @@ export class AdminrhCourseComponent implements OnInit {
   wizardForm!: FormGroup;
 
   readonly domains = [
-    { key: 'management',   label: 'Management',         icon: 'isax-briefcase',     color: '#534AB7' },
-    { key: 'technologie',  label: 'Technologie',        icon: 'isax-cpu',           color: '#185FA5' },
-    { key: 'rh',           label: 'Ressources humaines',icon: 'isax-people',        color: '#0F6E56' },
+    { key: 'management',   label: 'Management',         icon: 'isax-briefcase',     color: '#006F78' },
+    { key: 'technologie',  label: 'Technologie',        icon: 'isax-cpu',           color: '#006F78' },
+    { key: 'rh',           label: 'Ressources humaines',icon: 'isax-people',        color: '#00565D' },
     { key: 'finance',      label: 'Finance',            icon: 'isax-chart-2',       color: '#854F0B' },
     { key: 'conformite',   label: 'Conformité',         icon: 'isax-shield-tick',   color: '#3B6D11' },
     { key: 'commercial',   label: 'Commercial',         icon: 'isax-trend-up',      color: '#993C1D' },

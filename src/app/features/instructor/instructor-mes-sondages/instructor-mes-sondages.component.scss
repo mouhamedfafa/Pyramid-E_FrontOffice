@@ -170,7 +170,7 @@ $shadow:  0 4px 24px rgba(0,0,0,.07);
 .ms-scale-btn {
   width: 48px; height: 48px; border-radius: 10px; border: 1.5px solid #e5e7eb; background: #fff;
   font-size: 15px; font-weight: 600; cursor: pointer; transition: all .15s; color: #374151;
-  &.selected { background: $primary; border-color: $primary; color: #fff; }
+  &.selected { background: linear-gradient(135deg, #00565D 0%, #006F78 100%); border-color: #00565D; color: #fff; }
   &:hover:not(.selected) { border-color: $primary; color: $primary; }
 }
 .ms-scale-labels { display: flex; justify-content: space-between; font-size: 12px; color: #9ca3af; }
@@ -181,8 +181,8 @@ $shadow:  0 4px 24px rgba(0,0,0,.07);
   display: flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 10px;
   font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: opacity .2s;
   &--ghost   { background: #f3f4f6; color: #374151; &:hover:not(:disabled) { background: #e5e7eb; } &:disabled { opacity: .4; cursor: default; } }
-  &--primary { background: $primary; color: #fff; margin-left: auto; &:hover { opacity: .88; } }
-  &--success { background: $success; color: #fff; margin-left: auto; &:hover { opacity: .88; } &:disabled { opacity: .5; cursor: default; } }
+  &--primary { background: linear-gradient(135deg, #00565D 0%, #006F78 100%); color: #fff; margin-left: auto; &:hover { opacity: .88; } }
+  &--success { background: linear-gradient(135deg, #00565D 0%, #006F78 100%); color: #fff; margin-left: auto; &:hover { opacity: .88; } &:disabled { opacity: .5; cursor: default; } }
 }
 .ms-mini-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .6s linear infinite; }
 

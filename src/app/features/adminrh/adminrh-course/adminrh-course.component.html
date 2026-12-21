@@ -172,10 +172,8 @@
 
             <div class="card-body">
               <div class="mb-2" *ngIf="$any(f).categorie?.nom">
-                <span class="badge rounded-pill"
-                      [style.background-color]="$any(f).categorie?.couleur || '#6c757d'"
-                      style="color: white; font-size: 11px;">
-                  {{ $any(f).categorie?.nom }}
+                <span class="pyr-categorie">
+                  <i class="pyr-categorie__point" [style.background]="$any(f).categorie?.couleur || '#80B7BC'"></i>{{ $any(f).categorie?.nom }}
                 </span>
               </div>
 
@@ -202,7 +200,7 @@
                   <span>{{ $any(f).nb_participants || 0 }}/{{ f.nb_max_participants || '∞' }} participants</span>
                 </div>
                 <div *ngIf="$any(f).est_certifiante">
-                  <span class="badge bg-warning"><i class="isax isax-award me-1"></i> Certifiante</span>
+                  <span class="pyr-certifiante"><i class="isax isax-award"></i> Certifiante</span>
                 </div>
               </div>
 

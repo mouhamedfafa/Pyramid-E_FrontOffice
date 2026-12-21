@@ -358,7 +358,7 @@ $t:            all .2s ease;
 
   &.qq-type-badge--mcq  { background: rgba($primary,.1);  color: $primary-dk; }
   &.qq-type-badge--tf   { background: rgba($warning,.12); color: darken($warning,8%); }
-  &.qq-type-badge--text { background: rgba(#6366f1,.1);   color: #6366f1; }
+  &.qq-type-badge--text { background: rgba(#006F78,.1);   color: #006F78; }
 }
 
 // ── Texte question ────────────────────────────────────
@@ -476,14 +476,14 @@ $t:            all .2s ease;
   border: none; transition: $t; text-decoration: none;
 
   &--primary {
-    background: linear-gradient(135deg, $primary, $primary-dk);
+    background: linear-gradient(135deg, #00565D 0%, #006F78 100%);
     color: #fff;
     box-shadow: 0 4px 14px rgba($primary,.35);
     &:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba($primary,.45); }
   }
 
   &--success {
-    background: linear-gradient(135deg, $success, darken($success,8%));
+    background: linear-gradient(135deg, #00565D 0%, #006F78 100%);
     color: #fff;
     box-shadow: 0 4px 14px rgba($success,.3);
     &:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba($success,.4); }

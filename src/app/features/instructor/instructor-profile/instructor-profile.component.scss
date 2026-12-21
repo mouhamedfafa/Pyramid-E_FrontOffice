@@ -183,7 +183,7 @@ $accent-lt: #FDF6E7;
   &:active { transform: scale(.98); }
 
   &--primary {
-    background: $primary; color: #fff;
+    background: linear-gradient(135deg, #00565D 0%, #006F78 100%); color: #fff;
     &:disabled { opacity: .5; cursor: not-allowed; }
   }
 

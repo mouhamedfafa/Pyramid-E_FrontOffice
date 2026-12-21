@@ -1,4 +1,4 @@
-$blue:      #185FA5;
+$blue:      #006F78;
 $gray-50:   #f9fafb;
 $gray-100:  #f3f4f6;
 $gray-200:  #e5e7eb;
@@ -232,7 +232,7 @@ $text-muted:#6C757D;
   &:hover { background: $gray-100; color: $gray-900; }
   &--warn { color: #D97706; border-color: #FDE68A; &:hover { background: #FFFBEB; } }
   &--ok   { color: #059669; border-color: #A7F3D0; &:hover { background: #ECFDF5; } }
-  &--people { color: #2563EB; border-color: #BFDBFE; &:hover { background: #EFF6FF; } }
+  &--people { color: #006F78; border-color: #CCE2E4; &:hover { background: #EFF6FF; } }
   &--arch   { color: $gray-400; &:hover { color: #D97706; background: #FFFBEB; } }
 }
 
@@ -256,7 +256,7 @@ $text-muted:#6C757D;
   display: flex;
   flex-direction: column;
   transition: border-color .15s;
-  &:hover { border-color: #aec6e4; }
+  &:hover { border-color: #cce2e4; }
 }
 
 .ac-fcard__thumb {
@@ -352,7 +352,7 @@ $text-muted:#6C757D;
 
   &__icon {
     width: 40px; height: 40px; border-radius: 8px;
-    background: #DBEAFE; color: #2563EB;
+    background: #E5F1F2; color: #006F78;
     display: flex; align-items: center; justify-content: center;
     font-size: 18px; flex-shrink: 0;
   }
@@ -410,7 +410,7 @@ $text-muted:#6C757D;
   input {
     width: 100%; padding: 5px 8px 5px 26px; font-size: 12px;
     border: 1px solid $border; border-radius: 6px; background: #F9FAFB; outline: none;
-    &:focus { border-color: #2563EB; background: #fff; }
+    &:focus { border-color: #006F78; background: #fff; }
   }
 }
 
@@ -423,7 +423,7 @@ $text-muted:#6C757D;
 
 .pm-spin {
   display: inline-block; width: 14px; height: 14px;
-  border: 2px solid $border; border-top-color: #2563EB;
+  border: 2px solid $border; border-top-color: #006F78;
   border-radius: 50%; animation: pm-spin .7s linear infinite; flex-shrink: 0;
   &--sm { width: 11px; height: 11px; }
 }
@@ -447,7 +447,7 @@ $text-muted:#6C757D;
   font-size: 13px; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0; text-transform: uppercase;
-  &--blue { background: #DBEAFE; color: #2563EB; }
+  &--blue { background: #E5F1F2; color: #006F78; }
 }
 
 .pm-user-info { flex: 1; min-width: 0; }

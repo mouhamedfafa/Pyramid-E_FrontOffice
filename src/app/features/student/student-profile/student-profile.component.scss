@@ -9,7 +9,7 @@
 // ── HERO ────────────────────────────────────────────
 .sp-hero {
   position: relative;
-  background: linear-gradient(135deg, #0d9488 0%, #0891b2 50%, #6366f1 100%);
+  background: linear-gradient(135deg, #0d9488 0%, #0891b2 50%, #006F78 100%);
   border-radius: 20px;
   margin-bottom: 28px;
   overflow: hidden;
@@ -100,7 +100,7 @@
     width: 80px;
     height: 80px;
     font-size: 26px;
-    background: linear-gradient(135deg, #0d9488, #6366f1);
+    background: linear-gradient(135deg, #0d9488, #006F78);
     border: none;
     margin: 0 auto 12px;
   }
@@ -281,8 +281,8 @@
   font-weight: 600;
 
   &--role {
-    background: #e0e7ff;
-    color: #4338ca;
+    background: #CCE2E4;
+    color: #00565D;
   }
 
   &--active {
@@ -353,7 +353,7 @@
   }
 
   &--primary {
-    background: #0d9488;
+    background: linear-gradient(135deg, #00565D 0%, #006F78 100%);
     color: #fff;
     &:disabled { opacity: .5; cursor: not-allowed; }
   }

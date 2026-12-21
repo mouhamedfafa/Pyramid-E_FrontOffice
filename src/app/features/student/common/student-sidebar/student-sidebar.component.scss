@@ -18,6 +18,32 @@ $transition:    all 0.25s ease;
   --sb-text-muted:   rgba(255,255,255,.75);
   --sb-border:       rgba(255,255,255,.08);
 
+  // Pyramide nuit (par défaut) : couleurs des dashboards KPI, vert nuit #063B41 et or #D4AF37
+  &.theme-nuit {
+    --sb-bg:           #063B41;
+    --sb-hover:        rgba(255,255,255,.07);
+    --sb-active:       #0B5B63;
+    --sb-accent:       #D4AF37;
+    --sb-accent-light: #E9CB66;
+    --sb-text:         #ffffff;
+    --sb-text-sub:     rgba(255,255,255,.92);
+    --sb-text-muted:   rgba(255,255,255,.7);
+    --sb-border:       rgba(255,255,255,.08);
+  }
+
+  // Pyramide : charte graphique, vert #006F78 et or #D4AF37
+  &.theme-pyramide {
+    --sb-bg:           #006F78;
+    --sb-hover:        rgba(255,255,255,.08);
+    --sb-active:       #00565D;
+    --sb-accent:       #D4AF37;
+    --sb-accent-light: #E9CB66;
+    --sb-text:         #ffffff;
+    --sb-text-sub:     rgba(255,255,255,.95);
+    --sb-text-muted:   rgba(255,255,255,.75);
+    --sb-border:       rgba(255,255,255,.08);
+  }
+
   &.theme-navy {
     --sb-bg:           #161637;
     --sb-hover:        rgba(255,255,255,.06);
@@ -116,8 +142,8 @@ $transition:    all 0.25s ease;
   gap: 8px;
   margin: 10px 10px 4px;
   padding: 8px 10px;
-  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
-  border: 1px solid #a5b4fc;
+  background: linear-gradient(135deg, #E5F1F2, #CCE2E4);
+  border: 1px solid #80B7BC;
   border-radius: $radius;
 
   &__label {
@@ -130,7 +156,7 @@ $transition:    all 0.25s ease;
     text-transform: uppercase;
     letter-spacing: .04em;
 
-    i { font-size: 14px; color: #4f46e5; }
+    i { font-size: 14px; color: #006F78; }
   }
 
   &__count {
@@ -147,7 +173,7 @@ $transition:    all 0.25s ease;
     align-items: center;
     gap: 4px;
     padding: 4px 10px;
-    background: #4f46e5;
+    background: #006F78;
     color: #fff;
     border-radius: 20px;
     font-size: 11px;
@@ -157,7 +183,7 @@ $transition:    all 0.25s ease;
     transition: background .15s;
 
     i { font-size: 11px; }
-    &:hover { background: #4338ca; color: #fff; }
+    &:hover { background: #00565D; color: #fff; }
   }
 }
 
@@ -296,6 +322,8 @@ $transition:    all 0.25s ease;
     &:hover { transform: scale(1.15); }
     &.active { border-color: #fff; transform: scale(1.15); }
 
+    &--nuit { background: linear-gradient(135deg, #063B41 0 55%, #D4AF37 55% 100%); }
+    &--pyramide { background: linear-gradient(135deg, #006F78 0 55%, #D4AF37 55% 100%); }
     &--teal   { background: #006F78; }
     &--navy   { background: #161637; }
     &--indigo { background: #1e1b4b; }
@@ -354,3 +382,6 @@ $transition:    all 0.25s ease;
     border-radius: 4px;
   }
 }
+
+// Thème Pyramide nuit : même dégradé que les dashboards KPI
+.settings-sidebar.theme-nuit { background: linear-gradient(180deg, #0A4D55 0%, #063B41 38%, #042A2F 100%); background-color: #063B41; }

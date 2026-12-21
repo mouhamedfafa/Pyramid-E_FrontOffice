@@ -131,7 +131,7 @@ $text-muted: #6C757D;
   &--ghost   { background:transparent; color:$text-muted; border:1px solid $border; &:hover { background:#F8F9FA; color:#1A1A2E; } }
 }
 
-.ip-modal-dialog { max-width:540px; }
+.ip-modal-dialog { max-width:860px; }
 .ip-modal-content { border:none; border-radius:16px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.12); }
 .ip-cert-accent { height:5px; }
 .ip-modal-header { display:flex; align-items:center; gap:14px; padding:20px 24px; }

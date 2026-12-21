@@ -110,10 +110,10 @@ export class InstructorQuizResultsComponent implements OnInit {
 
   getAvatarStyle(userId: number): { bg: string; color: string } {
     const colors = [
-      { bg: '#EDE9FE', color: '#7C3AED' },
+      { bg: '#FBF7EB', color: '#8A6D12' },
       { bg: '#D1FAE5', color: '#059669' },
       { bg: '#FEF3C7', color: '#D97706' },
-      { bg: '#DBEAFE', color: '#2563EB' },
+      { bg: '#E5F1F2', color: '#006F78' },
       { bg: '#FCE7F3', color: '#DB2777' },
     ];
     return colors[userId % colors.length];

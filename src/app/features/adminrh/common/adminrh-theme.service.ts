@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
-export type AdminrhTheme = 'navy' | 'teal' | 'plum';
+export type AdminrhTheme = 'nuit' | 'pyramide' | 'navy' | 'teal' | 'plum';
 
 @Injectable({ providedIn: 'root' })
 export class AdminrhThemeService {
@@ -10,7 +10,7 @@ export class AdminrhThemeService {
   theme$ = new BehaviorSubject<AdminrhTheme>(this.loadTheme());
 
   private loadTheme(): AdminrhTheme {
-    return (localStorage.getItem(this.STORAGE_KEY) as AdminrhTheme) || 'navy';
+    return (localStorage.getItem(this.STORAGE_KEY) as AdminrhTheme) || 'nuit';
   }
 
   setTheme(theme: AdminrhTheme): void {

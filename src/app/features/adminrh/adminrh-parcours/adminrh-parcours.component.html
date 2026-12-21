@@ -284,7 +284,7 @@
           <div style="margin-top:18px;">
             <div class="wz-label" style="margin-bottom:8px;">
               Formations du parcours <span class="wz-req">*</span>
-              <span *ngIf="selectedFormations.length > 0" style="font-weight:400;color:#185fa5;margin-left:4px;">({{ selectedFormations.length }} sélectionnée{{ selectedFormations.length > 1 ? 's' : '' }})</span>
+              <span *ngIf="selectedFormations.length > 0" style="font-weight:400;color:#006F78;margin-left:4px;">({{ selectedFormations.length }} sélectionnée{{ selectedFormations.length > 1 ? 's' : '' }})</span>
             </div>
 
             <!-- Chips sélectionnées -->
@@ -357,7 +357,7 @@
     <div class="wz-modal modal-content">
       <ng-container *ngIf="selectedParcours">
         <div class="wz-head">
-          <div class="wz-head__icon" style="background:#e1f5ee;color:#0f6e56;"><i class="isax isax-eye"></i></div>
+          <div class="wz-head__icon" style="background:#e1f5ee;color:#00565D;"><i class="isax isax-eye"></i></div>
           <div class="wz-head__text">
             <div class="wz-head__title">{{ selectedParcours.nom }}</div>
             <div class="wz-head__sub">Détails du parcours</div>
@@ -393,7 +393,7 @@
             <label class="wz-label">Objectifs ({{ selectedParcours.objectifs.length }})</label>
             <div class="wz-list">
               <div class="wz-list-item" *ngFor="let obj of selectedParcours.objectifs">
-                <i class="isax isax-tick-circle" style="color:#0f6e56;"></i>{{ obj }}
+                <i class="isax isax-tick-circle" style="color:#00565D;"></i>{{ obj }}
               </div>
             </div>
           </div>
@@ -402,7 +402,7 @@
             <label class="wz-label">Prérequis ({{ selectedParcours.prerequis.length }})</label>
             <div class="wz-list">
               <div class="wz-list-item" *ngFor="let pre of selectedParcours.prerequis">
-                <i class="isax isax-info-circle" style="color:#185fa5;"></i>{{ pre }}
+                <i class="isax isax-info-circle" style="color:#006F78;"></i>{{ pre }}
               </div>
             </div>
           </div>
@@ -570,7 +570,7 @@
   <div class="modal-dialog" style="max-width:420px;">
     <div class="wz-modal modal-content">
       <div class="wz-head">
-        <div class="wz-head__icon" style="background:#FAEEDA;color:#BA7517;"><i class="isax isax-archive"></i></div>
+        <div class="wz-head__icon" style="background:#FAEEDA;color:#9A7A16;"><i class="isax isax-archive"></i></div>
         <div class="wz-head__text">
           <div class="wz-head__title">Archiver le parcours</div>
           <div class="wz-head__sub" *ngIf="selectedParcours">{{ selectedParcours.nom }}</div>

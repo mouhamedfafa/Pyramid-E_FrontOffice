@@ -230,8 +230,9 @@ export class StudentQuizComponent implements OnInit {
   }
 
   getNoteColor(note: number): string {
-    if (note >= 75) return '#10b981';
-    if (note >= 50) return '#f59e0b';
-    return '#ef4444';
+    // Couleurs lisibles sur fond clair (le score est affiché en texte) : vert, ambre, rouge foncés.
+    if (note >= 75) return '#047857';
+    if (note >= 50) return '#B45309';
+    return '#DC2626';
   }
 }

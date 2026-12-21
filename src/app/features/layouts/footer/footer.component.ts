@@ -15,6 +15,8 @@ import { FooterTopContainerComponent } from './footer-top-container/footer-top-c
 export class FooterComponent implements OnInit {
   public base = '';
   public routes = routes;
+  /** Année affichée dans le pied de page. */
+  readonly annee = new Date().getFullYear();
   constructor(private common: CommonService) {
     this.common.base.subscribe((res: string) => {
       this.base = res;

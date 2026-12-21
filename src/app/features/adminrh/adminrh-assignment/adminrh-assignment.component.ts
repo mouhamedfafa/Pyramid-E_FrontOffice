@@ -157,8 +157,8 @@ export class AdminrhAssignmentComponent implements OnInit {
     const counts: Record<string, number> = { actif: 0, certifie: 0, difficulte: 0, inactif: 0 };
     this.employees.forEach(e => counts[this.getStatut(e)]++);
     return [
-      { label: 'Actifs',       count: counts['actif'],      pct: Math.round(counts['actif']      / t * 100), color: '#0F6E56' },
-      { label: 'Certifiés',    count: counts['certifie'],   pct: Math.round(counts['certifie']   / t * 100), color: '#3B82F6' },
+      { label: 'Actifs',       count: counts['actif'],      pct: Math.round(counts['actif']      / t * 100), color: '#00565D' },
+      { label: 'Certifiés',    count: counts['certifie'],   pct: Math.round(counts['certifie']   / t * 100), color: '#2F8A92' },
       { label: 'En difficulté',count: counts['difficulte'], pct: Math.round(counts['difficulte'] / t * 100), color: '#EF4444' },
       { label: 'Inactifs',     count: counts['inactif'],    pct: Math.round(counts['inactif']    / t * 100), color: '#94A3B8' },
     ];
@@ -188,17 +188,16 @@ export class AdminrhAssignmentComponent implements OnInit {
   loadData(): void {
     this.loading = true;
 
+    // La progression de tous les employés arrive en une seule requête (/progression-employes).
+    // Si le serveur ne la propose pas encore, on revient à l'ancienne méthode (un appel par employé).
     forkJoin({
-      users:      this.http.get<any>(`${environment.apiUrl}/mes-utilisateurs-rh`,  { headers: this.headers }).pipe(catchError(() => of({ users: [] }))),
+      progression: this.http.get<any>(`${environment.apiUrl}/progression-employes`, { headers: this.headers }).pipe(catchError(() => of(null))),
       formations: this.http.get<any>(`${environment.apiUrl}/adminrh/formations`,    { headers: this.headers }).pipe(catchError(() => of({ formations: [] }))),
       certificats:this.http.get<any>(`${environment.apiUrl}/certificats`,           { headers: this.headers }).pipe(catchError(() => of([]))),
     }).subscribe({
-      next: ({ users, formations, certificats }) => {
-
-        const userList: any[]  = users.users || users.data || (Array.isArray(users) ? users : []);
+      next: ({ progression, formations, certificats }) => {
         const formList: any[]  = formations.formations || formations.data || (Array.isArray(formations) ? formations : []);
         const certList: any[]  = Array.isArray(certificats) ? certificats : (certificats.certificats || certificats.data || []);
-
         this.certificats = certList;
         this.formations  = formList.map(f => ({
           id:       f.id,
@@ -207,6 +206,24 @@ export class AdminrhAssignmentComponent implements OnInit {
           termines: f.nombre_termines || 0,
           taux:     f.taux_completion ?? (f.nombre_inscrits ? Math.round((f.nombre_termines || 0) / f.nombre_inscrits * 100) : 0),
         }));
+
+        if (progression && Array.isArray(progression.employes)) {
+          this.employees = progression.employes as EmpProgression[];
+          this.currentPage = 1;
+          this.loading = false;
+          return;
+        }
+        this.chargerEmployeUnParUn();
+      },
+      error: () => { this.loading = false; }
+    });
+  }
+
+  /** Ancienne méthode, gardée en secours : liste des utilisateurs puis un appel par employé. */
+  private chargerEmployeUnParUn(): void {
+    this.http.get<any>(`${environment.apiUrl}/mes-utilisateurs-rh`, { headers: this.headers }).pipe(catchError(() => of({ users: [] }))).subscribe({
+      next: (users) => {
+        const userList: any[]  = users.users || users.data || (Array.isArray(users) ? users : []);
 
         if (!userList.length) {
           this.loading = false;

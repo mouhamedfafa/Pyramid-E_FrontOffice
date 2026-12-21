@@ -4,12 +4,12 @@
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  border: 1px solid #c7d2fe;
-  background: #eef2ff;
+  border: 1px solid #B3D4D7;
+  background: #E5F1F2;
   border-radius: 8px;
   font-size: 13px;
 
-  i { color: #4f46e5; font-size: 16px; }
+  i { color: #006F78; font-size: 16px; }
   small { color: #6b7280; }
 }
 
@@ -41,7 +41,7 @@
 
   strong { display: block; color: #1a1a2e; }
   small { color: #6b7280; }
-  &:hover { background: #eef2ff; }
+  &:hover { background: #E5F1F2; }
 }
 
 .ua-manager-empty { padding: 10px 12px; font-size: 12px; color: #6b7280; }
@@ -58,7 +58,7 @@
   background: #f3f4f6;
   color: #374151;
 
-  i { font-size: 12px; color: #4f46e5; }
+  i { font-size: 12px; color: #006F78; }
 }
 
 // ── Mode du N+1 (automatique selon la direction / manuel) ──
@@ -80,7 +80,7 @@
     color: #6b7280;
     cursor: pointer;
 
-    &.on { background: #eef2ff; color: #4f46e5; font-weight: 600; }
+    &.on { background: #E5F1F2; color: #006F78; font-weight: 600; }
     & + button { border-left: 1px solid #e5e7eb; }
   }
 }

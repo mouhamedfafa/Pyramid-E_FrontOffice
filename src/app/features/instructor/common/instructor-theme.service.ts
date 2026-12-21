@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
-export type InstructorTheme = 'caramel' | 'ember' | 'slate';
+export type InstructorTheme = 'nuit' | 'pyramide' | 'caramel' | 'ember' | 'slate';
 
 @Injectable({ providedIn: 'root' })
 export class InstructorThemeService {
@@ -10,7 +10,7 @@ export class InstructorThemeService {
   theme$ = new BehaviorSubject<InstructorTheme>(this.loadTheme());
 
   private loadTheme(): InstructorTheme {
-    return (localStorage.getItem(this.STORAGE_KEY) as InstructorTheme) || 'caramel';
+    return (localStorage.getItem(this.STORAGE_KEY) as InstructorTheme) || 'nuit';
   }
 
   setTheme(theme: InstructorTheme): void {

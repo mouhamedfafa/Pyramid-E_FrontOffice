@@ -1,18 +1,18 @@
 // ══════════════════════════════════════════════════
 // VARIABLES
 // ══════════════════════════════════════════════════
-$teal:     #069b8f;
+$teal:     #006F78;
 $teal-lt:  #e6f7f6;
 $green:    #10b981;
 $green-lt: #d1fae5;
 $red:      #ef4444;
 $red-lt:   #fee2e2;
-$orange:   #f59e0b;
-$orange-lt:#fef3c7;
-$blue:     #3b82f6;
-$blue-lt:  #dbeafe;
-$purple:   #7c3aed;
-$purple-lt:#ede9fe;
+$orange:   #9A7A16;
+$orange-lt:#F8EFCF;
+$blue:     #2f8a92;
+$blue-lt:  #e5f1f2;
+$purple:   #8a6d12;
+$purple-lt:#fbf7eb;
 
 $gray-50:  #f9fafb;
 $gray-100: #f3f4f6;
@@ -28,17 +28,17 @@ $shadow-sm: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05);
 $shadow-md: 0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
 
 
-$primary:      #069b8f;
+$primary:      #006F78;
 $primary-lt:   #e6f7f5;
-$primary-dk:   #047a6f;
+$primary-dk:   #00565D;
 $success:      #10b981;
 $success-lt:   #f0fdf4;
 $warning:      #f59e0b;
 $warning-lt:   #fffbeb;
 $danger:       #ef4444;
 $danger-lt:    #fef2f2;
-$indigo:       #4f46e5;
-$indigo-lt:    #eef2ff;
+$indigo:       #006F78;
+$indigo-lt:    #E5F1F2;
 $dark:         #0f172a;
 $gray-50:      #f8fafc;
 $gray-100:     #f1f5f9;
@@ -423,8 +423,8 @@ $t:            all .2s ease;
 
     &:hover { background: darken($teal, 8%); }
 
-    &--reussi   { background: $green;  &:hover { background: darken($green, 8%); } }
-    &--reprendre{ background: $orange; &:hover { background: darken($orange, 8%); } }
+    &--reussi   { background: #E6F4F5; border: 1.5px solid #9DD4D8; color: #006F78;  &:hover { background: #D5ECEE; } }
+    &--reprendre{ background: linear-gradient(135deg, #00565D 0%, #006F78 100%); color: #fff; &:hover { background: linear-gradient(135deg, #004A50 0%, #00565D 100%); } }
   }
 }
 

@@ -48,7 +48,7 @@ export class AdminrhSidebarComponent implements OnInit, OnDestroy {
   employes               = 0;
   tauxCompletion         = 73;
 
-  sidebarTheme: AdminrhTheme = 'navy';
+  sidebarTheme: AdminrhTheme = 'nuit';
 
   quotaUsed  = 18;
   quotaTotal = 25;

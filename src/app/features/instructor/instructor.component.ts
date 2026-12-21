@@ -24,10 +24,12 @@ import { InstructorThemeService, InstructorTheme } from './common/instructor-the
     ],
 })
 export class InstructorComponent implements OnInit, OnDestroy {
+  /** Année affichée dans le pied de page. */
+  readonly annee = new Date().getFullYear();
   public routes = routes;
   public last: string = '';
   instructorProfile: User | null = null;
-  currentTheme: InstructorTheme = 'caramel';
+  currentTheme: InstructorTheme = 'nuit';
   private themeSub?: Subscription;
 
   headerStats = { formations: 0, apprenants: 0, enDifficulte: 0, sessionsAVenir: 0 };

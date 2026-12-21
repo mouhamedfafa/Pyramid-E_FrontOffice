@@ -225,76 +225,8 @@
       </button>
     </div>
 
-    <!-- Certificate card preview -->
-    <div class="ip-cert-card" [style.background]="config.bg_couleur">
-      <div class="ip-cert-card__bar" [style.background]="config.couleur_principale"></div>
-
-      <div class="ip-cert-card__header">
-        <div class="ip-cert-card__logo-wrap">
-          <img *ngIf="config.logo_url && !previewLogoError"
-               [src]="config.logo_url"
-               class="ip-cert-card__logo-img"
-               alt="logo"
-               (error)="onPreviewLogoError()">
-          <div *ngIf="!config.logo_url || previewLogoError"
-               class="ip-cert-card__logo-mark"
-               [style.background]="config.couleur_principale">
-            {{ getInitials(config.entreprise_nom || 'E') }}
-          </div>
-        </div>
-        <div class="ip-cert-card__header-text">
-          <div class="ip-cert-card__company">{{ config.entreprise_nom || 'Votre Entreprise' }}</div>
-          <div class="ip-cert-card__company-sub">{{ config.entreprise_sous_titre }}</div>
-        </div>
-        <div *ngIf="config.show_numero" class="ip-cert-card__num">N° CERT-2025-0091</div>
-      </div>
-
-      <div class="ip-cert-card__body">
-        <div class="ip-cert-card__label">CERTIFICAT DE RÉUSSITE</div>
-        <div class="ip-cert-card__name">Moussa Ndiaye</div>
-        <div class="ip-cert-card__accroche">{{ config.accroche }}</div>
-        <div class="ip-cert-card__formation" [style.color]="config.couleur_principale">
-          Cybersécurité &amp; protection des données
-        </div>
-
-        <div class="ip-cert-card__stats" *ngIf="config.show_score || config.show_duree">
-          <div *ngIf="config.show_score" class="ip-cert-card__stat">
-            <div class="ip-cert-card__stat-val" [style.color]="config.couleur_principale">87%</div>
-            <div class="ip-cert-card__stat-label">Score obtenu</div>
-          </div>
-          <div *ngIf="config.show_score && config.show_duree" class="ip-cert-card__stat-sep"></div>
-          <div *ngIf="config.show_duree" class="ip-cert-card__stat">
-            <div class="ip-cert-card__stat-val">8h</div>
-            <div class="ip-cert-card__stat-label">Durée totale</div>
-          </div>
-        </div>
-
-        <div class="ip-cert-card__sig-row">
-          <div *ngIf="config.signataire_nom || config.signataire_role" class="ip-cert-card__sig">
-            <div class="ip-cert-card__sig-line"></div>
-            <div class="ip-cert-card__sig-name">{{ config.signataire_nom || 'Signataire' }}</div>
-            <div class="ip-cert-card__sig-role">{{ config.signataire_role }}</div>
-          </div>
-          <div *ngIf="config.show_formateur" class="ip-cert-card__sig">
-            <div class="ip-cert-card__sig-line"></div>
-            <div class="ip-cert-card__sig-name">Ibrahima Sow</div>
-            <div class="ip-cert-card__sig-role" [style.color]="config.couleur_principale">
-              Formateur · Cybersécurité
-            </div>
-          </div>
-          <div *ngIf="config.show_qr" class="ip-cert-card__qr">
-            <i class="isax isax-scan-barcode"></i>
-          </div>
-        </div>
-
-        <div class="ip-cert-card__validity">
-          Délivré le 15 janvier 2025
-          <ng-container *ngIf="config.show_date_expiration">
-            · Valide jusqu'au 15 janvier 2026 ({{ config.duree_validite }})
-          </ng-container>
-        </div>
-      </div>
-    </div>
+    <!-- Aperçu du certificat : même gabarit que le PDF -->
+    <app-certificat-apercu [certificat]="certificatExemple" [config]="config"></app-certificat-apercu>
 
     <!-- Recently issued -->
     <div class="ip-recent-head">CERTIFICATS RÉCEMMENT DÉLIVRÉS</div>

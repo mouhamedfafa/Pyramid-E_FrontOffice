@@ -240,11 +240,11 @@ export class MesCataloguesComponent implements OnInit, OnDestroy {
 
   getTypeColor(type: string): string {
     const colors: Record<string, string> = {
-      certifiant:  '#7c3aed',
-      technique:   '#0369a1',
+      certifiant:  '#8a6d12',
+      technique:   '#00565d',
       management:  '#b45309',
       soft_skills: '#0d9488',
-      specialise:  '#6d28d9',
+      specialise:  '#8a6d12',
       general:     '#374151',
     };
     return colors[type] ?? '#374151';

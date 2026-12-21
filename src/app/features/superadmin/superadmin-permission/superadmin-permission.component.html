@@ -26,13 +26,13 @@
   <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
     <i class="isax isax-tick-circle me-2"></i>
     {{ successMessage }}
-    <button type="button" class="btn-close" (click)="successMessage = ''" aria-label="Close"></button>
+    <button type="button" class="btn-close" (click)="successMessage = ''" aria-label="Fermer"></button>
   </div>
 
   <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
     <i class="isax isax-close-circle me-2"></i>
     {{ errorMessage }}
-    <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Close"></button>
+    <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Fermer"></button>
   </div>
 
   <!-- Recherche et contrôles -->

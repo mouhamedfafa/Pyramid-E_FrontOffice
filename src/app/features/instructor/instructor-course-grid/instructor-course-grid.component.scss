@@ -1,4 +1,4 @@
-$primary:    #534AB7;
+$primary:    #006F78;
 $border:     #E9ECEF;
 $text-muted: #6C757D;
 $radius:     10px;
@@ -27,9 +27,9 @@ $radius:     10px;
 
 .ki-green  { background: #ECFDF5; color: #059669; }
 .ki-amber  { background: #FFFBEB; color: #D97706; }
-.ki-blue   { background: #EFF6FF; color: #2563EB; }
+.ki-blue   { background: #EFF6FF; color: #006F78; }
 .ki-teal   { background: #F0FDFA; color: #0D9488; }
-.ki-purple { background: #F5F3FF; color: #7C3AED; }
+.ki-purple { background: #F5F3FF; color: #8A6D12; }
 
 // ── Card image ────────────────────────────────────────────────────────────────
 .icg-card-img {
@@ -64,7 +64,7 @@ $radius:     10px;
   background: #fff; color: $text-muted; cursor: pointer;
   font-size: 12px; transition: all .12s; padding: 0 8px;
 
-  &:hover:not(:disabled) { border-color: $primary; color: $primary; background: #EEF2FF; }
+  &:hover:not(:disabled) { border-color: $primary; color: $primary; background: #E5F1F2; }
   &.active { background: $primary; border-color: $primary; color: #fff; }
   &:disabled { opacity: .4; cursor: not-allowed; }
 }
@@ -90,7 +90,7 @@ $radius:     10px;
 
   &__icon {
     width: 40px; height: 40px; border-radius: 8px;
-    background: #DBEAFE; color: #2563EB;
+    background: #E5F1F2; color: #006F78;
     display: flex; align-items: center; justify-content: center;
     font-size: 18px; flex-shrink: 0;
   }
@@ -149,7 +149,7 @@ $radius:     10px;
   input {
     width: 100%; padding: 5px 8px 5px 26px; font-size: 12px;
     border: 1px solid $border; border-radius: 6px; background: #F9FAFB; outline: none;
-    &:focus { border-color: #2563EB; background: #fff; }
+    &:focus { border-color: #006F78; background: #fff; }
   }
 }
 
@@ -162,7 +162,7 @@ $radius:     10px;
 
 .pm-spin {
   display: inline-block; width: 14px; height: 14px;
-  border: 2px solid $border; border-top-color: #2563EB;
+  border: 2px solid $border; border-top-color: #006F78;
   border-radius: 50%; animation: pm-spin .7s linear infinite; flex-shrink: 0;
   &--sm { width: 11px; height: 11px; }
 }
@@ -186,7 +186,7 @@ $radius:     10px;
   font-size: 13px; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0; text-transform: uppercase;
-  &--blue { background: #DBEAFE; color: #2563EB; }
+  &--blue { background: #E5F1F2; color: #006F78; }
 }
 
 .pm-user-info { flex: 1; min-width: 0; }

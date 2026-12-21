@@ -3,10 +3,10 @@
 // Importé via @use dans chaque page de features/manager
 // ═══════════════════════════════════════════════════════════════════════════════
 
-$mgr-accent:       #4F46E5;
-$mgr-accent-dark:  #4338CA;
-$mgr-accent-light: #EEF2FF;
-$mgr-accent-border:#C7D2FE;
+$mgr-accent:       #006F78;
+$mgr-accent-dark:  #00565D;
+$mgr-accent-light: #E5F1F2;
+$mgr-accent-border:#B3D4D7;
 $text-dark:        #1a1a2e;
 $text-muted:       #6b7280;
 $border:           #e5e7eb;
@@ -102,7 +102,7 @@ $radius:           12px;
 
   &--niveau   { background: $mgr-accent-light; color: $mgr-accent-dark; border: 1px solid $mgr-accent-border; }
   &--manager  { background: #fef3c7; color: #92400e; }
-  &--rh       { background: #e0f2fe; color: #075985; }
+  &--rh       { background: #e5f1f2; color: #063b41; }
   &--validee  { background: #d1fae5; color: #065f46; }
   &--refusee  { background: #fee2e2; color: #991b1b; }
   &--annulee  { background: #f3f4f6; color: #6b7280; }
@@ -149,7 +149,7 @@ $radius:           12px;
     border: 1px solid $border;
     border-radius: 8px;
     font-size: 13px;
-    &:focus { outline: none; border-color: $mgr-accent; box-shadow: 0 0 0 3px rgba(79,70,229,.12); }
+    &:focus { outline: none; border-color: $mgr-accent; box-shadow: 0 0 0 3px rgba(0,111,120,.12); }
   }
 }
 
@@ -238,7 +238,7 @@ $radius:           12px;
   &:disabled { opacity: .55; cursor: not-allowed; }
 
   &--primary { background: $mgr-accent; border-color: $mgr-accent; color: #fff; &:hover:not(:disabled) { background: $mgr-accent-dark; color: #fff; } }
-  &--success { background: #059669; border-color: #059669; color: #fff; &:hover:not(:disabled) { background: #047857; border-color: #047857; color: #fff; } }
+  &--success { background: linear-gradient(135deg, #00565D 0%, #006F78 100%); border-color: #00565D; color: #fff; &:hover:not(:disabled) { background: linear-gradient(135deg, #004A50 0%, #00565D 100%); border-color: #047857; color: #fff; } }
   &--danger  { background: #fff; border-color: #fca5a5; color: #b91c1c; &:hover:not(:disabled) { background: #fee2e2; border-color: #dc2626; color: #991b1b; } }
   &--sm      { font-size: 12px; padding: 5px 10px; i { font-size: 13px; } }
 }

@@ -1,4 +1,4 @@
-$primary: #1D6EBF;
+$primary: #006F78;
 $success: #059669;
 $danger:  #DC2626;
 $radius:  14px;
@@ -132,7 +132,7 @@ $shadow:  0 4px 24px rgba(0,0,0,.07);
 // ─── Progress ─────────────────────────────────────────────────────────────────
 .ms-progress-wrap { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
 .ms-progress-bar  { flex: 1; height: 8px; background: #e5e7eb; border-radius: 99px; overflow: hidden; }
-.ms-progress-fill { height: 100%; background: linear-gradient(90deg, $primary, #60a5fa); border-radius: 99px; transition: width .4s ease; }
+.ms-progress-fill { height: 100%; background: linear-gradient(90deg, $primary, #80b7bc); border-radius: 99px; transition: width .4s ease; }
 .ms-progress-label { font-size: 13px; color: #6b7280; white-space: nowrap; }
 
 // ─── Question Card ────────────────────────────────────────────────────────────
@@ -157,7 +157,7 @@ $shadow:  0 4px 24px rgba(0,0,0,.07);
   border: 1.5px solid #e5e7eb; cursor: pointer; transition: border-color .15s, background .15s;
   font-size: 14px; color: #374151;
   &.selected { border-color: $primary; background: #eff6ff; color: $primary; font-weight: 600; }
-  &:hover:not(.selected) { border-color: #93c5fd; background: #f8faff; }
+  &:hover:not(.selected) { border-color: #cce2e4; background: #f8faff; }
   &-input { display: none; }
   &-dot   { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #d1d5db; flex-shrink: 0;
     .ms-option.selected & { border-color: $primary; background: $primary; } }
@@ -182,7 +182,7 @@ $shadow:  0 4px 24px rgba(0,0,0,.07);
   font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: opacity .2s;
   &--ghost   { background: #f3f4f6; color: #374151; &:hover:not(:disabled) { background: #e5e7eb; } &:disabled { opacity: .4; cursor: default; } }
   &--primary { background: $primary; color: #fff; margin-left: auto; &:hover { opacity: .88; } }
-  &--success { background: $success; color: #fff; margin-left: auto; &:hover { opacity: .88; } &:disabled { opacity: .5; cursor: default; } }
+  &--success { background: linear-gradient(135deg, #00565D 0%, #006F78 100%); color: #fff; margin-left: auto; &:hover { opacity: .88; } &:disabled { opacity: .5; cursor: default; } }
 }
 .ms-mini-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .6s linear infinite; }
 
