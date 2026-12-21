@@ -177,10 +177,13 @@ $card:   #FFFFFF;
 
   td { padding: 13px 16px; vertical-align: middle; font-size: 13px; }
 
-  &__name-cell {
-    display: flex; align-items: center; gap: 10px; min-width: 180px;
+  // Les cellules restent des cellules de tableau : la mise en flex se fait à l'intérieur.
+  // (Un <td> en display:flex sort du tableau, et la colonne Formations passait sous le nom.)
+  &__name-cell  { min-width: 180px; }
+  &__name {
+    display: flex; align-items: center; gap: 10px;
   }
-  &__count-cell {
+  &__count {
     display: flex; flex-direction: column; gap: 1px; white-space: nowrap;
   }
   &__progress-cell { min-width: 180px; }

@@ -96,15 +96,19 @@
             @for (emp of pagedEmployees; track emp.id) {
               <tr class="emp-row">
                 <td class="emp-row__name-cell">
-                  <div class="emp-av">{{ getInitials(emp.nom) }}</div>
-                  <div class="emp-info">
-                    <span class="emp-info__name">{{ emp.nom }}</span>
-                    <span class="emp-info__email">{{ emp.email }}</span>
+                  <div class="emp-row__name">
+                    <div class="emp-av">{{ getInitials(emp.nom) }}</div>
+                    <div class="emp-info">
+                      <span class="emp-info__name">{{ emp.nom }}</span>
+                      <span class="emp-info__email">{{ emp.email }}</span>
+                    </div>
                   </div>
                 </td>
                 <td class="emp-row__count-cell">
-                  <span class="emp-count">{{ emp.formations_en_cours }}</span>
-                  <span class="emp-count__label">en cours / {{ emp.formations_total }} total</span>
+                  <div class="emp-row__count">
+                    <span class="emp-count">{{ emp.formations_en_cours }}</span>
+                    <span class="emp-count__label">en cours / {{ emp.formations_total }} total</span>
+                  </div>
                 </td>
                 <td class="emp-row__progress-cell">
                   <div class="emp-progress">
