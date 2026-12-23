@@ -460,17 +460,30 @@
 
 .why-section {
   padding: 80px 0;
-  background-color: #063B41;
+  background-color: #F0F9FA;   // couleurs de la maquette « Le défi », propres à cette section
   scroll-margin-top: 70px;
 
   .why-header {
     margin-bottom: 48px;
   }
 
+  .why-badge {
+    display: inline-block;
+    background: #E6F5F6;
+    border: 1px solid #006F78;
+    color: #006F78;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 20px;
+    border-radius: 30px;
+    margin-bottom: 16px;
+  }
+
   .why-title {
     font-size: 36px;
     font-weight: 700;
-    color: #fff;
+    color: #111827;
     margin-bottom: 16px;
 
     @media (max-width: 767px) {
@@ -480,27 +493,56 @@
 
   .why-description {
     font-size: 15px;
-    color: rgba(255, 255, 255, 0.7);
+    color: #4B5563;
     line-height: 1.7;
     max-width: 800px;
     margin: 0 auto;
   }
 
+  // Dès la tablette : les cartes d'une même ligne partagent les lignes de la grille (icône / texte / chiffre),
+  // si bien que les encadrés chiffrés démarrent à la même hauteur et ont la même taille.
+  .why-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 992px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   .why-card {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(90deg, #FFFFFF 0%, #F0F9FA 100%);
+    border: 1px solid #E8EBEE;
     border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06);
     padding: 32px 28px;
-    height: 100%;
     display: flex;
     flex-direction: column;
+
+    @media (min-width: 768px) {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+
+  .why-card-body {
+    flex-grow: 1;
+    margin-bottom: 24px;
   }
 
   .why-card-icon {
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.08);
+    background: #E6F5F6;
+    border: 1px solid #006F78;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -508,29 +550,31 @@
 
     i {
       font-size: 22px;
-      color: #E9CB66;
+      color: #006F78;
     }
   }
 
   .why-card-title {
     font-size: 18px;
     font-weight: 600;
-    color: #fff;
+    color: #000000;
     margin-bottom: 12px;
   }
 
   .why-card-text {
     font-size: 14px;
-    color: rgba(255, 255, 255, 0.65);
+    color: #1F1F1F;
     line-height: 1.7;
-    margin-bottom: 24px;
-    flex-grow: 1;
+    margin-bottom: 0;
   }
 
   .why-card-stat {
-    background: #006F78;
+    background: #0F766E;
     border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
     padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
 
     .stat-number {
       display: block;
@@ -541,8 +585,19 @@
     }
 
     .stat-label {
+      display: block;
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    // Référence de la statistique : discrète, sous le libellé
+    .stat-source {
+      display: block;
+      margin-top: auto;   // reste en bas de l'encadré, aligné d'une carte à l'autre
+      padding-top: 12px;
+      font-size: 10.5px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.85);   // lisible malgré la petite taille (contraste ≥ 4,5:1)
     }
   }
 }
